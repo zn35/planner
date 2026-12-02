@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorado Tailwater Fly Fishing Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working tool for a data-minded angler, calm and exact like a timetable
+   IDEA: a Swiss rail timetable for rivers: stations (rivers) down the side, hours across
+   PICTURE: the stacked hourly charts, flow on top, with a crosshair shared across panels
+   COLOUR and TYPE: white, black ink, khaki for the chosen fishing window; Archivo wide display + Archivo
+   LAYOUT: strict left edge, thick top rule, controls in rows above the charts, summary table below */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#121212,#efefef);--ink2:light-dark(#5c5c5c,#a3a3a3);
+ --rule:light-dark(#121212,#efefef);--grid:light-dark(#ececec,#262626);--panel:light-dark(#f4f4f2,#181818);--line:light-dark(#d6d6d2,#3a3a3a);
+ --red:light-dark(#e4002b,#ff4d63);
+ --hl:light-dark(rgba(189,166,120,.30),rgba(189,166,120,.20));--hledge:light-dark(#a89060,#8f7a50);
+ --past:light-dark(rgba(0,0,0,.035),rgba(255,255,255,.04));
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00a383,#00a888);--s4:light-dark(#7a52d6,#9887ef);
+ --s5:light-dark(#f2a600,#d28e05);--s6:light-dark(#ee7fac,#e24d8b);--s7:light-dark(#008a17,#0aac23);--s8:light-dark(#ec4647,#eb6263)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header{border-top:8px solid var(--rule);padding-top:18px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:800;font-stretch:112%;letter-spacing:-.01em;text-wrap:balance}
+.meta{color:var(--ink2);font-size:14px;margin:8px 0 0}
+.meta b{color:var(--ink);font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lab{width:92px;flex:none;font-size:13px;font-weight:700;color:var(--ink2)}
+.chip,.seg button,select{font:500 14px Archivo,sans-serif;min-height:36px;padding:5px 13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:6px}
+.chip:hover,.seg button:hover,.pre:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0;outline:1.5px solid var(--bg)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:0}
+.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}.seg button:last-child{border-radius:0 6px 6px 0}.seg button:only-child{border-radius:6px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);position:relative}
+.seg button[aria-pressed=true]+button[aria-pressed=true]{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--bg) 35%,transparent)}
+.days button[data-k=__all]{font-weight:600}
+.ghost{border-style:dashed;font-weight:500}
+select{padding:5px 30px 5px 13px;font-size:15px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:right 15px center,right 10px center;background-size:5px 5px;background-repeat:no-repeat}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.controls{margin-top:24px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.ctl-body{border-radius:0 0 8px 8px}.grp:last-child{border-bottom-right-radius:8px}
+.jump{position:sticky;top:0;z-index:20;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:18px calc(-1*max(5vw,16px)) 0;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;font:600 14px Archivo,sans-serif;color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:6px}
+.jump a:hover{color:var(--ink);background:var(--panel)}
+.jump a[aria-current=true]{color:var(--bg);background:var(--ink)}
+.jump .jtop{margin-left:auto}
+html{scroll-behavior:smooth}
+#sec-plan,#sec-charts,h3[id]{scroll-margin-top:64px}
+.anchor{display:block;height:0}
+.ctl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+.ctl-title{font-weight:800;font-size:17px;font-stretch:112%}
+.ctl-sum{font-size:13.5px;color:var(--ink2);margin-top:1px}
+.ctl-tog{font:600 13.5px Archivo,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 14px;min-height:34px;color:var(--ink);cursor:pointer;flex:none}
+.ctl-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1.05fr) minmax(0,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.ctl-body[hidden]{display:none}
+.grp{background:var(--bg);padding:14px 16px 16px;min-width:0}
+.field{margin-top:14px}.field:first-of-type{margin-top:0}
+.fsrc{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.gh{min-height:22px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:9px}
+.acts{display:flex;gap:12px;text-transform:none;letter-spacing:0}
+.lnk{font:600 13px Archivo,sans-serif;background:none;border:0;padding:2px 0;color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.lnk:hover{color:var(--ink)}
+.grouped{display:grid;gap:10px}
+.dd{position:relative}
+.dd>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font:500 14px Archivo,sans-serif;min-height:38px;padding:6px 12px 6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.dd>summary::-webkit-details-marker{display:none}
+.dd>summary:hover,.dd[open]>summary{border-color:var(--ink)}
+.dd .car{width:7px;height:7px;border-right:1.5px solid var(--ink2);border-bottom:1.5px solid var(--ink2);transform:rotate(45deg) translateY(-2px);flex:none;transition:transform .15s}
+.dd[open] .car{transform:rotate(-135deg) translateY(-2px)}
+.ddp{position:absolute;z-index:15;left:0;right:0;top:calc(100% + 4px);background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;max-height:min(360px,60vh);overflow-y:auto;overscroll-behavior:contain}
+.ck{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:7px;cursor:pointer;font-size:14px}
+.ck:hover{background:var(--panel)}
+.ck input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:1.5px solid var(--ink2);border-radius:4px;display:grid;place-content:center;flex:none;cursor:pointer}
+.ck input:checked{background:var(--ink);border-color:var(--ink)}
+.ck input:checked::after{content:"";width:5px;height:9px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ddf{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:4px;padding:6px 8px 2px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal .dw{font-size:11px;font-weight:700;color:var(--ink2);text-align:center;text-transform:uppercase;letter-spacing:.04em;padding-bottom:2px}
+.cal button{font:500 14px Archivo,sans-serif;aspect-ratio:1;min-height:34px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer;padding:0;position:relative}
+.cal button:hover{border-color:var(--ink)}
+.cal button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cal button.today::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.cal .off{aspect-ratio:1;min-height:34px;display:grid;place-items:center;font-size:13px;color:var(--line)}
+.cal .m1{font-size:11px;letter-spacing:-.02em;line-height:1.1}
+.hseg{display:flex}.hseg button{flex:1;padding:5px 8px;font-size:13.5px}
+#hcustom{margin-top:8px}#hcustom[hidden]{display:none}
+.subl .lnk{margin-left:auto;font-size:12.5px}
+.controls select.full{width:100%}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.g-riv .crow{flex-wrap:nowrap;gap:5px}
+.g-riv .chip{flex:none;padding:4px 10px;font-size:13px;min-height:33px}.g-riv .chip .sw{margin-right:6px}
+@media(max-width:600px){.g-riv .crow{flex-wrap:wrap}}
+.subl{font-size:12.5px;color:var(--ink2);width:100%;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.subl{font-size:12.5px;color:var(--ink2);width:100%;margin-bottom:1px}
+.days{display:grid;grid-template-columns:repeat(3,1fr)}
+.days button,.days button:first-child,.days button:last-child,.days button:only-child{border-radius:0;margin:-1px 0 0 -1px;min-height:34px;padding:4px 6px}
+.days button:nth-child(3){border-top-right-radius:10px}.days button:nth-last-child(3){border-bottom-left-radius:10px}.days button:last-child{border-bottom-right-radius:10px}
+.days{padding:1px 0 0 1px}
+.rng{display:flex;align-items:center;gap:6px}.rng select{flex:1;min-width:0;padding-left:10px;padding-right:24px;background-position:right 13px center,right 8px center}
+.to{color:var(--ink2)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pre{font:500 13px Archivo,sans-serif;padding:3px 11px;min-height:28px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink2);cursor:pointer}
+.pre[aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:600}
+.srcrow{display:flex;flex-wrap:wrap;gap:6px}.srcrow select{flex:1;min-width:150px}
+@media(max-width:900px){.ctl-body{grid-template-columns:1fr}}
+.hlsw{display:inline-block;width:18px;height:18px;background:var(--hl);border:1.5px solid var(--hledge);vertical-align:-4px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 4px;font-size:14px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}.legend i{width:22px;height:3px;border-radius:2px}
+.legend .lg{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:4px 6px;border:1.5px solid transparent;min-height:32px}.legend .lg[aria-pressed=true]{border-color:var(--ink)}.legend .lg:focus-visible{outline:3px solid var(--red)}.legend .hint{font-size:13px;font-style:italic}
+.legend .win{width:16px;height:14px;background:var(--hl);border:1px solid var(--hledge)}
+.panel{margin-top:22px}
+.panel h2{font-size:17px;margin:0;font-weight:700;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.panel h2 small{font-weight:400;font-size:13px;color:var(--ink2)}
+.key{font-size:13px;color:var(--ink2);margin:2px 0 0;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.key svg{vertical-align:-2px}
+.fig{position:relative;height:230px;margin-top:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:8px 10px;white-space:nowrap;z-index:2;display:none}
+.tip b{font-weight:700}.tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.empty{padding:40px 0;color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:2px solid var(--rule);font-size:13px}
+td small{color:var(--ink2)}
+h3{font-size:22px;font-stretch:112%;font-weight:800;margin:40px 0 0;border-top:3px solid var(--rule);padding-top:12px}
+.scroll{overflow-x:auto}
+.tag{margin:2px 0 6px;color:var(--ink2);font-size:15px}
+.about{max-width:76ch;margin-top:8px}
+.about details{border-bottom:1px solid var(--rule);padding:4px 0}
+.about summary{cursor:pointer;font-weight:700;font-size:15px;padding:8px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.about summary::-webkit-details-marker{display:none}
+.about summary::after{content:"+";font-size:20px;font-weight:400;color:var(--ink2);line-height:1}
+.about details[open]>summary::after{content:"−"}
+.about p{font-size:14px;color:var(--ink2);margin:4px 0 8px}
+.about p.fn{font-size:12.5px}
+.about .notes{margin:0 0 8px;padding-left:20px}
+table.at{border-collapse:collapse;font-size:13.5px;margin:6px 0 8px;width:100%}
+table.at th,table.at td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink2);white-space:normal}
+table.at th{color:var(--ink);font-weight:700}
+table.at td:first-child{color:var(--ink);white-space:nowrap}
+@media(max-width:700px){table.at td:first-child{white-space:normal}}
+.notes{font-size:14px;color:var(--ink2);max-width:76ch}
+.notes li{margin:5px 0}
+.flyctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.flytabs{display:flex;flex-wrap:wrap;gap:0;margin-top:16px}
+.flytabs button{font:600 15px Archivo,sans-serif;min-height:40px;padding:6px 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.flytabs button+button{border-left:0}.flytabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.flytabs i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1.5px solid var(--bg)}
+table.flyt{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;table-layout:fixed}
+table.flyt th,table.flyt td{text-align:left;white-space:normal;vertical-align:top;padding:10px 12px 12px 0;border-bottom:1px solid var(--grid)}
+table.flyt th{font-size:13px;border-bottom:2px solid var(--rule)}
+table.flyt th small{font-weight:400;color:var(--ink2)}
+table.flyt col.cs{width:26%}
+.shopn{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}.shopn:hover{text-decoration:underline}
+.fd{display:block;font-size:13px;color:var(--ink2);margin-top:2px}.fd.old{color:var(--red);font-weight:600}
+.cond{font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cond.full{-webkit-line-clamp:unset;display:block}
+.lnk{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);text-decoration:underline;margin-top:4px;display:inline-block}
+.lnk:focus-visible{outline:3px solid var(--red)}
+ul.fl{list-style:none;margin:0;padding:0}ul.fl li{padding:3px 0;line-height:1.3}
+ul.fl li small{color:var(--ink2);white-space:nowrap}
+.none{color:var(--ink2)}
+.flab{display:none}
+tr.toprow td{background:var(--panel);padding-left:10px;border-bottom:2px solid var(--rule)}
+tr.toprow td:first-child{padding-left:10px}
+.bdg{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:3px 5px;border:1.5px solid var(--ink);color:var(--ink);vertical-align:1px}
+.bdg.all{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){tr.toprow{background:var(--panel);padding:10px 10px 4px}tr.toprow td{padding-left:0;border:0}}
+.hot{margin-top:16px;padding:14px 16px 12px;background:var(--panel)}
+.hot h4{margin:0 0 10px;font-size:15px;font-weight:800}
+.hotg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hotc{background:var(--bg);padding:10px 12px;border-left:4px solid var(--ink)}
+.hotc .rk{font-size:12px;font-weight:700;color:var(--ink2)}
+.hotc b{display:block;font-size:17px;margin:2px 0 2px}
+.hotc .ty{display:inline-block;vertical-align:1px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border:1px solid var(--ink2);color:var(--ink2);margin-right:6px}
+.hotc .ct{font-size:13px;font-weight:600}
+.hotc .sh{font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.35}
+.hot .also{font-size:13px;color:var(--ink2);margin:10px 0 0;line-height:1.5}
+.hot .how{font-size:12px;color:var(--ink2);margin:6px 0 0}
+@media(max-width:700px){.hotg{grid-template-columns:1fr}}
+@media(max-width:700px){
+ table.flyt,table.flyt tbody,table.flyt tr,table.flyt td{display:block;width:auto}
+ table.flyt thead,table.flyt colgroup{display:none}
+ table.flyt tr{border-top:2px solid var(--rule);padding:10px 0 4px}
+ table.flyt td{border:0;padding:4px 0 8px}
+ .flab{display:block;font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+ td.empty-type{display:none}
+}
+@media(max-width:600px){.lab{width:100%}.fig{height:200px}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.chip,.seg button{transition:background .12s,color .12s}}
+</style>
+</head>
+<body>
+<div class="band">
+<header id="top">
+ <h1>Colorado Tailwater Fly Fishing Planner</h1>
+ <p class="tag">Flows, hour-by-hour weather and fly shop reports for nine tailwaters</p>
+ <p class="meta" id="meta"></p>
+</header>
+
+<nav class="jump" aria-label="Jump to section">
+ <a href="#sec-plan">Options</a><a href="#sec-charts">Flow &amp; weather charts</a><a href="#sec-summary">Flow &amp; weather summary</a><a href="#sec-flies">Fly reports</a><a href="#sec-about">About the data</a>
+ <a href="#top" class="jtop" aria-label="Back to top">↑ Top</a>
+</nav>
+<section class="controls" id="sec-plan" aria-label="Chart controls">
+ <div class="ctl-head">
+  <div><div class="ctl-title">Plan your day</div><div class="ctl-sum" id="ctlsum"></div></div>
+  <button class="ctl-tog" id="ctlTog" aria-expanded="true" aria-controls="ctlBody">Hide options</button>
+ </div>
+ <div class="ctl-body" id="ctlBody">
+  <div class="grp g-riv">
+   <div class="gh"><span>Rivers</span><span class="acts"><button class="lnk" id="locAll">Select all</button><button class="lnk" id="locDef">Reset</button></span></div>
+   <div id="locs" class="grouped"></div>
+  </div>
+  <div class="grp g-var">
+   <div class="gh"><span>Measures</span><span class="acts"><button class="lnk" id="varDef">Reset</button></span></div>
+   <div class="grouped">
+    <div class="sub"><span class="subl">Water</span>
+     <details class="dd" id="wadd"><summary><span id="wasum"></span><span class="car" aria-hidden="true"></span></summary>
+      <div class="ddp" id="walist" role="group" aria-label="Water measures"></div></details>
+    </div>
+    <div class="sub"><span class="subl">Weather</span>
+     <details class="dd" id="wxdd"><summary><span id="wxsum"></span><span class="car" aria-hidden="true"></span></summary>
+      <div class="ddp" id="wxlist" role="group" aria-label="Weather measures"></div></details>
+    </div>
+   </div>
+   <div class="field fsrc">
+    <div class="subl">Forecast source</div>
+    <select id="srcOne" class="full" aria-label="Forecast source">
+     <option value="ens">Ensemble median</option><option value="ecmwf">ECMWF</option><option value="gfs">GFS (U.S.)</option><option value="hrrr">HRRR (U.S. high-res)</option><option value="icon">ICON (German)</option><option value="gem">GEM (Canadian)</option><option value="nbm">NWS blend (NBM)</option><option value="bm">Open-Meteo best match</option><option value="nws">NWS office forecast (hand-edited)</option>
+    </select>
+   </div>
+  </div>
+  <div class="grp g-when">
+   <div class="gh"><span>When</span></div>
+   <div class="field">
+    <div class="subl">Days · <span id="calmon"></span><button class="lnk" id="dayAll"></button></div>
+    <div class="cal" id="days" role="group" aria-label="Days to show"></div>
+   </div>
+   <div class="field">
+    <div class="subl">Hours shown on the charts</div>
+    <div class="seg hseg" id="hmode"><button data-hm="all">All day</button><button data-hm="day" title="7 am to 5 pm">Daylight</button><button data-hm="custom">Custom</button></div>
+    <div class="rng" id="hcustom"><select id="h0" aria-label="Show from hour"></select><span class="to">–</span><select id="h1" aria-label="Show to hour"></select></div>
+   </div>
+   <div class="field">
+    <div class="subl">Fishing window <span class="hlsw" aria-hidden="true"></span></div>
+    <div class="rng"><select id="w0" aria-label="Fishing window from"></select><span class="to">–</span><select id="w1" aria-label="Fishing window to"></select></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<span id="sec-charts" class="anchor"></span><div class="legend" id="legend"></div>
+<div id="charts"></div>
+
+<h3 id="sec-summary">Summary for your highlighted hours</h3>
+<p class="notes" id="sumnote"></p>
+<div class="scroll"><table id="sum"></table></div>
+
+<h3 id="sec-flies">Fly shop reports</h3>
+<p class="notes" id="flynote">The latest report from each local fly shop, one river at a time (the tabs follow the rivers selected at the top). The first row shows the flies listed by the most shops for each type; below it, each row is a shop with its report date, conditions and recommended flies. A badge like 3/4 means three of the four shops list that fly. Tap a shop's name for the full report.</p>
+<div class="flyctl" id="flyctl"></div>
+<div id="flies"></div>
+
+<h3 id="sec-about">About the data</h3>
+<div class="about" id="about">
+<details open><summary>Rivers and flow gauges</summary>
+<p>Flow is measured, not forecast: the last 7 days plus today, hour by hour. The day and hour filters don't change it.</p>
+<table class="at"><thead><tr><th>River</th><th>Flow gauge</th><th>Weather</th></tr></thead><tbody>
+<tr><td>Deckers</td><td>USGS 06701900, below Brush Creek</td><td>Own point</td></tr>
+<tr><td>Cheesman Canyon</td><td>DWR PLACHECO, below Cheesman Dam</td><td>Same as Deckers<sup>1</sup></td></tr>
+<tr><td>Eleven Mile Canyon</td><td>DWR PLAGEOCO, below Elevenmile Dam</td><td>Own point</td></tr>
+<tr><td>Dream Stream</td><td>DWR PLAHARCO, below Spinney Dam</td><td>Own point</td></tr>
+<tr><td>Blue below Dillon</td><td>USGS 09050700, Silverthorne</td><td>Own point</td></tr>
+<tr><td>Williams Fork</td><td>USGS 09038500, below the reservoir</td><td>Own point</td></tr>
+<tr><td>Pueblo tailwater</td><td>DWR ARKPUECO, below Pueblo Dam</td><td>Own point</td></tr>
+<tr><td>South Boulder Creek</td><td>DWR BOCBGRCO, below Gross Dam<sup>2</sup></td><td>Own point</td></tr>
+<tr><td>Big Thompson</td><td>DWR BTBLESCO, below Olympus Dam</td><td>Own point</td></tr>
+</tbody></table>
+<p class="fn"><sup>1</sup> Cheesman's dashed line sits on top of Deckers' on the weather charts; only its flow differs. <sup>2</sup> Most of that water is diverted near Eldorado Springs, where the creek runs about 7 cfs.</p>
+</details>
+
+<details><summary>How each weather line is built</summary>
+<table class="at"><thead><tr><th>Measure</th><th>What the line shows</th></tr></thead><tbody>
+<tr><td>Air temperature</td><td>Median of 5 models: ECMWF, GFS, HRRR (first ~2.5 days), ICON, GEM</td></tr>
+<tr><td>Wind, gusts</td><td>Median of HRRR and the NWS blend (NBM); NBM alone once HRRR ends. Global models run low in canyons, so they're left out.</td></tr>
+<tr><td>Cloud cover</td><td>Average of the 5 models plus NBM, lightly smoothed. Reads roughly as the share of models calling it cloudy.</td></tr>
+<tr><td>Dew point, humidity</td><td>Dew point averages Open-Meteo and NBM; humidity is calculated from temperature and dew point.</td></tr>
+<tr><td>Pressure, sun, precipitation</td><td>Open-Meteo best-match forecast. Pressure is sea level, in inHg.</td></tr>
+<tr><td>Rain or snow</td><td>From the forecast temperature: ≤34°F snow, 34–38°F mix, &gt;38°F rain.</td></tr>
+</tbody></table>
+<p>Left of the “now” line are the models' own recent values: close to reality, but not station readings.</p>
+</details>
+
+<details><summary>NWS office forecast</summary>
+<ul class="notes">
+<li>The forecast the Boulder and Pueblo NWS offices edit by hand, starting from the NWS blend. About 7 days.</li>
+<li>Kept out of the ensemble on purpose: it shares NBM's starting point, and the useful part is where forecasters disagree with the models.</li>
+<li>Hover a chart to see the office value and its gap. Gaps turn red at 3°F, 3 mph (5 for gusts) or 25 points of cloud.</li>
+<li>Pick “NWS office forecast” in the model menu to chart it alone. The header shows when each office last updated.</li>
+</ul>
+</details>
+
+<details><summary>Reading the charts</summary>
+<ul class="notes">
+<li><b>Hover</b> for each river's median, with the range across models in brackets.</li>
+<li><b>Click a river</b> in the legend to fade the others and shade its model range.</li>
+<li><b>“Or one model”</b> shows any single source, including the global models' wind.</li>
+</ul>
+</details>
+
+<details><summary>Fly shop reports</summary>
+<ul class="notes">
+<li>From each shop's own published report: Flies &amp; Lies, Angler's Covey, Blue Quill Angler, Golden Fly Shop, Royal Gorge Anglers, Cutthroat Anglers, Front Range Anglers, Breckenridge Outfitters, Sunrise Anglers, and Rocky Mountain Anglers (Big Thompson only).</li>
+<li>Built into this page; a newer fly-reports.json next to the page is used instead if present.</li>
+<li>Dates are the shop's report date; anything over two weeks old is red. Patterns, sizes and colors are as each shop lists them.</li>
+</ul>
+</details>
+
+<details><summary>Updates</summary>
+<ul class="notes">
+<li>Fresh data from Open-Meteo, NWS, USGS and Colorado DWR on every open, then every 30 minutes; press Refresh any time.</li>
+<li>If the last download is under 6 hours old, the page opens with it right away and swaps in fresh data a few seconds later; the header says “updating…” meanwhile.</li>
+<li>If a source is down, the header says which. Offline, the page shows the last data it loaded.</li>
+</ul>
+</details>
+</div>
+</div>
+
+<script>
+// ================= LIVE DATA LOADER =================
+// Edit RIVERS to add or change a river: a forecast point (lat/lon) and a flow gauge (USGS site number or Colorado DWR abbreviation).
+const RIVERS = [
+ {id:'deckers', name:'Deckers', sub:'South Platte below Cheesman', lat:39.254, lon:-105.226,
+  gauge:{src:'usgs', id:'06701900', label:'USGS 06701900 · South Platte below Brush Creek near Trumbull',
+         fallback:{src:'dwr', id:'PLACHECO', label:'DWR PLACHECO · South Platte below Cheesman (backup gauge, ~3 mi upstream)'}}},
+ {id:'blue', name:'Blue below Dillon', sub:'Silverthorne', lat:39.632, lon:-106.071,
+  gauge:{src:'usgs', id:'09050700', label:'USGS 09050700 · Blue River below Dillon'}},
+ {id:'pueblo', name:'Pueblo tailwater', sub:'Arkansas below Pueblo Dam', lat:38.265, lon:-104.70,
+  gauge:{src:'dwr', id:'ARKPUECO', label:'DWR ARKPUECO · Arkansas below Pueblo Reservoir'}},
+ {id:'sbc', name:'South Boulder Creek', sub:'below Gross Reservoir', lat:39.935, lon:-105.335,
+  gauge:{src:'dwr', id:'BOCBGRCO', label:'DWR BOCBGRCO · South Boulder Creek below Gross Reservoir'}},
+ // wxFrom: use another river's weather (same forecast point); only the flow and fly reports differ.
+ {id:'cheesman', name:'Cheesman Canyon', sub:'South Platte below Cheesman Dam · weather = Deckers', wxFrom:'deckers', lat:39.254, lon:-105.226,
+  gauge:{src:'dwr', id:'PLACHECO', label:'DWR PLACHECO · South Platte below Cheesman Reservoir'}},
+ {id:'elevenmile', name:'Eleven Mile Canyon', sub:'South Platte below Elevenmile Dam', lat:38.9053, lon:-105.4733,
+  gauge:{src:'dwr', id:'PLAGEOCO', label:'DWR PLAGEOCO · South Platte above Lake George (below Elevenmile Dam)'}},
+ {id:'dreamstream', name:'Dream Stream', sub:'South Platte below Spinney Dam', lat:38.9675, lon:-105.5814,
+  gauge:{src:'dwr', id:'PLAHARCO', label:'DWR PLAHARCO · South Platte above Elevenmile Reservoir'}},
+ {id:'williamsfork', name:'Williams Fork', sub:'below Williams Fork Reservoir', lat:40.0359, lon:-106.2050,
+  gauge:{src:'usgs', id:'09038500', label:'USGS 09038500 · Williams Fork below Williams Fork Reservoir'}},
+ {id:'bigt', name:'Big Thompson', sub:'below Olympus Dam, Estes Park', lat:40.3764, lon:-105.4856,
+  gauge:{src:'dwr', id:'BTBLESCO', label:'DWR BTBLESCO · Big Thompson below Lake Estes'}},
+];
+// Rivers that need their own weather download (the rest borrow one through wxFrom).
+const WX = RIVERS.filter(r=>!r.wxFrom);
+const wxIndex = r => WX.findIndex(w => w.id === (r.wxFrom || r.id));
+const OM_MODELS = {ecmwf:'ecmwf_ifs025', gfs:'gfs_global', hrrr:'ncep_hrrr_conus', icon:'icon_global', gem:'gem_global', nbm:'ncep_nbm_conus'};
+const CACHE_KEY = 'rwp-live-cache-v1';
+// NWS office (hand-edited) forecast grid for each river. Leave nws out and it is looked up from lat/lon.
+const NWS_GRID = {deckers:'BOU/53,40', blue:'BOU/25,60', pueblo:'PUB/92,66'};  // others are looked up from lat/lon once and remembered
+const NWS_OFFICE = {BOU:'Boulder', PUB:'Pueblo', GJT:'Grand Junction'};
+async function nwsGrid(r){
+  let gp = NWS_GRID[r.id];
+  if (!gp){ const k='rwp-nws-gp-'+r.id; try { gp = localStorage.getItem(k); } catch(e){}
+    if (!gp){ const pt = await getJSON(`https://api.weather.gov/points/${r.lat.toFixed(4)},${r.lon.toFixed(4)}`);
+      gp = `${pt.properties.gridId}/${pt.properties.gridX},${pt.properties.gridY}`; try { localStorage.setItem(k, gp); } catch(e){} } }
+  return getJSON('https://api.weather.gov/gridpoints/'+gp);
+}
+// Expand NWS grid layers (values with ISO start/duration) onto the hourly Open-Meteo timeline, converting units.
+function nwsHourly(props, T0, N){
+  const conv = (uom, v) => { if (v==null) return null;
+    if (/degC/.test(uom)) return v*9/5+32;
+    if (/km_h-1/.test(uom)) return v*0.621371;
+    if (/m_s-1/.test(uom)) return v*2.23694;
+    if (/kt|knot/.test(uom)) return v*1.15078;
+    return v; };
+  const layer = name => { const out = Array(N).fill(null), L = props[name]; if (!L || !L.values) return out;
+    for (const it of L.values){ const [st, du] = it.validTime.split('/'); const t = new Date(st);
+      const mm = /P(?:(\d+)D)?(?:T(?:(\d+)H)?)?/.exec(du) || []; const hrs = (+(mm[1]||0))*24 + (+(mm[2]||0)) || 1;
+      const i0 = Math.round((t - T0)/3600e3), v = conv(L.uom||'', it.value);
+      for (let h=0; h<hrs; h++){ const i=i0+h; if (i>=0 && i<N) out[i] = v; } }
+    return out; };
+  return {t:layer('temperature'), td:layer('dewpoint'), rh:layer('relativeHumidity'), cc:layer('skyCover'),
+    ws:layer('windSpeed'), wg:layer('windGust'), pp:layer('probabilityOfPrecipitation')};
+}
+
+const pad2 = n => String(n).padStart(2,'0');
+const localStamp = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+
+// Fetch JSON with a timeout, no browser caching, and two quick retries (phones often drop the first request after waking).
+async function getJSON(url, ms=30000, tries=3){
+  let last;
+  for (let k=0; k<tries; k++){
+    const ac = new AbortController(); const t = setTimeout(()=>ac.abort(), ms);
+    try { const r = await fetch(url, {signal: ac.signal, cache:'no-store'}); if (!r.ok) throw new Error('HTTP '+r.status); return await r.json(); }
+    catch(e){ last = e.name==='AbortError' ? new Error('timed out') : e; }
+    finally { clearTimeout(t); }
+    if (k<tries-1) await new Promise(res=>setTimeout(res, [2000,5000][k]||5000));
+  }
+  throw last;
+}
+function omURL(hourly, models){
+  const p = new URLSearchParams({
+    latitude: WX.map(r=>r.lat).join(','), longitude: WX.map(r=>r.lon).join(','),
+    hourly, temperature_unit:'fahrenheit', wind_speed_unit:'mph', timezone:'America/Denver', forecast_days:'8'});
+  if (models) p.set('models', models);
+  return 'https://api.open-meteo.com/v1/forecast?' + p.toString();
+}
+
+async function loadLive(){
+  const status = {};
+  const now = new Date();
+  // flow window: midnight 7 days ago through the current hour
+  const f0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()-7);
+  const FNn = Math.floor((now - f0)/3600e3) + 1;
+  const usgsRivers = RIVERS.filter(r=>r.gauge.src==='usgs');
+  const dwrIds = [...new Set(RIVERS.flatMap(r=>[r.gauge, r.gauge.fallback].filter(g=>g && g.src==='dwr').map(g=>g.id)))];
+  const usgsURL = id => `https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&monitoring_location_id=USGS-${id}&parameter_code=00060&properties=time,value&limit=10000&time=${f0.toISOString().replace('.000','')}/..`;
+  const [bmR, mdR, dwR, ...usRs] = await Promise.allSettled([
+    getJSON(omURL('temperature_2m,dew_point_2m,cloud_cover,shortwave_radiation,wind_speed_10m,wind_gusts_10m,pressure_msl,precipitation_probability')),
+    getJSON(omURL('temperature_2m,dew_point_2m,cloud_cover,wind_speed_10m,wind_gusts_10m', Object.values(OM_MODELS).join(','))),
+    getJSON(`https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrytimeserieshour/?format=json&parameter=DISCHRG&fields=abbrev,measDate,measValue&abbrev=${dwrIds.join(',')}&startDate=${pad2(f0.getMonth()+1)}/${pad2(f0.getDate())}/${f0.getFullYear()}`),
+    ...usgsRivers.map(r => getJSON(usgsURL(r.gauge.id)))
+  ]);
+  const nwsP = Promise.allSettled(WX.map(r => nwsGrid(r)));
+  status.forecast = bmR.status==='fulfilled' ? 'ok' : 'failed';
+  status.models = mdR.status==='fulfilled' ? 'ok' : 'failed';
+  status.dwr = dwR.status==='fulfilled' ? 'ok' : 'failed';
+  const usOK = {}; usgsRivers.forEach((r,i)=>{ usOK[r.gauge.id] = usRs[i].status==='fulfilled'; });
+  status.usgs = Object.values(usOK).every(Boolean) ? 'ok' : (Object.values(usOK).some(Boolean) ? 'partial' : 'failed');
+  if (bmR.status!=='fulfilled' && mdR.status!=='fulfilled') throw new Error('Open-Meteo ' + (bmR.reason && bmR.reason.message || 'failed'));
+
+  const arr = x => Array.isArray(x) ? x : [x];
+  const bmA = bmR.status==='fulfilled' ? arr(bmR.value) : null;
+  const mdA = mdR.status==='fulfilled' ? arr(mdR.value) : null;
+  const timesStr = (bmA||mdA)[0].hourly.time;
+  const N = timesStr.length, nulls = () => Array(N).fill(null);
+  const T0l = new Date(timesStr[0] + ':00');
+  const nwsR = await nwsP;
+  const nwsOK = nwsR.filter(x=>x.status==='fulfilled').length;
+  status.nws = nwsOK===WX.length ? 'ok' : nwsOK ? 'partial' : 'failed';
+  const num = a => a ? a.map(v => v==null ? null : +v) : nulls();
+
+  // flow buckets: hourly mean of the readings in each hour
+  const flowFor = {};
+  const bucket = (id, t, v) => { const i = Math.floor((t - f0)/3600e3); if (i<0 || i>=FNn || !(v>=0)) return;
+    const b = (flowFor[id] ||= Array.from({length:FNn}, ()=>[])); b[i].push(v); };
+  usgsRivers.forEach((r,i)=>{ if (usRs[i].status!=='fulfilled') return;
+    for (const f of (usRs[i].value.features||[])){ const p=f.properties||{}; bucket(r.gauge.id, new Date(p.time), parseFloat(p.value)); } });
+  if (dwR.status==='fulfilled'){
+    for (const p of (dwR.value.ResultList||[])) bucket(p.abbrev, new Date(p.measDate), p.measValue==null?NaN:+p.measValue);
+  }
+  const meanArr = id => { const b = flowFor[id]; if (!b) return Array(FNn).fill(null);
+    return b.map(x => x.length ? x.reduce((a,c)=>a+c,0)/x.length : null); };
+
+  const locs = RIVERS.map(r => { const li = wxIndex(r);
+    const bh = bmA ? bmA[li].hourly : null, mh = mdA ? mdA[li].hourly : null;
+    const g = (h,k) => h && h[k] ? num(h[k]) : nulls();
+    const ens = {};
+    for (const [m, om] of Object.entries(OM_MODELS)){
+      ens[m] = {t:g(mh,'temperature_2m_'+om), td:g(mh,'dew_point_2m_'+om), cc:g(mh,'cloud_cover_'+om), ws:g(mh,'wind_speed_10m_'+om), wg:g(mh,'wind_gusts_10m_'+om)};
+    }
+    const nbm = ens.nbm; delete ens.nbm;
+    const bm = {t:g(bh,'temperature_2m'), td:g(bh,'dew_point_2m'), cc:g(bh,'cloud_cover'), sw:g(bh,'shortwave_radiation'),
+      ws:g(bh,'wind_speed_10m'), wg:g(bh,'wind_gusts_10m'), p:g(bh,'pressure_msl').map(v=>v==null?null:v*0.02953), pp:g(bh,'precipitation_probability')};
+    const has = id => (flowFor[id]||[]).some(x=>x.length);
+    let g0 = r.gauge;
+    if (!has(g0.id) && g0.fallback && has(g0.fallback.id)) g0 = g0.fallback;
+    let nws = null;
+    if (nwsR[li].status==='fulfilled'){ const pr = nwsR[li].value.properties || {};
+      nws = Object.assign(nwsHourly(pr, T0l, N), {office: NWS_OFFICE[pr.gridId] || pr.gridId || 'NWS', updated: pr.updateTime || null}); }
+    return {id:r.id, name:r.name, sub:r.sub, bm, nbm, ens, nws, hrrrw:{ws:ens.hrrr.ws, wg:ens.hrrr.wg},
+      flow:{gauge: g0.label + (has(g0.id) ? '' : ' (unavailable right now)'), v: meanArr(g0.id)}};
+  });
+  return {start: timesStr[0], pulled: localStamp(now), flowStart: localStamp(f0), status, locs};
+}
+
+const loadMsg = t => { const el = document.getElementById('charts'); if (el && !window.__booted) el.innerHTML = '<p class="empty">'+t+'</p>'; };
+const saveCache = D => { try { localStorage.setItem(CACHE_KEY, JSON.stringify(D)); } catch(e){} };
+const readCache = () => { try { return JSON.parse(localStorage.getItem(CACHE_KEY)||'null'); } catch(e){ return null; } };
+async function getData(){
+  // A background retry that succeeded saves fresh data and reloads; use it straight away instead of downloading again.
+  try { const ts = +sessionStorage.getItem('rwp-fresh'); sessionStorage.removeItem('rwp-fresh');
+    if (ts && Date.now()-ts < 120e3){ const c = readCache(); if (c) return c; } } catch(e){}
+  // Open straight away with the last data if it's under 6 hours old, then update in the background.
+  const c0 = readCache();
+  if (c0 && c0.pulled && Date.now() - new Date(c0.pulled + ':00') < 6*3600e3){
+    c0.status = Object.assign({}, c0.status, {refreshing:true}); delete c0.status.cached; return c0; }
+  let err;
+  for (let a=1; a<=3; a++){
+    try { const D = await loadLive(); saveCache(D); return D; }
+    catch(e){ err = e; if (a<3){ loadMsg(`Couldn't reach the forecast service (${String(e.message).replace(/[<>&]/g,'')}). Trying again, ${a+1} of 3…`); await new Promise(r=>setTimeout(r, 3000*a)); } }
+  }
+  const c = readCache();
+  if (c){ c.status = Object.assign({}, c.status, {cached:true, err:String(err && err.message || 'unknown error')}); return c; }
+  throw err;
+}
+// When showing saved data, keep trying quietly every minute and reload as soon as fresh data arrives.
+function retryInBackground(first = 30e3){
+  let n = 0;
+  const go = async () => { if (document.visibilityState!=='visible'){ setTimeout(go, 60e3); return; }
+    try { const D = await loadLive(); saveCache(D);
+      try { sessionStorage.setItem('rwp-fresh', String(Date.now())); sessionStorage.setItem('rwp-scroll', String(window.scrollY)); } catch(e){}
+      location.reload(); }
+    catch(e){ n++; const el = document.getElementById('retrynote');
+      if (el) el.textContent = `couldn't update yet (${n} attempt${n>1?'s':''}, last: ${e.message}); trying again every minute`; setTimeout(go, 60e3); } };
+  setTimeout(go, first);
+}
+
+function boot(D){
+const N = D.locs[0].bm.t.length;
+const T0 = new Date(D.start + ':00');
+const times = Array.from({length:N}, (_,i) => new Date(T0.getTime() + i*3600e3));
+const NOW = new Date(D.pulled + ':00');
+const nowH = (NOW - T0)/3600e3;
+const COL = {deckers:'var(--s1)', blue:'var(--s2)', pueblo:'var(--s3)', sbc:'var(--s4)', cheesman:'var(--s1)', elevenmile:'var(--s5)', dreamstream:'var(--s6)', williamsfork:'var(--s7)', bigt:'var(--s8)'};
+// Cheesman shares Deckers' weather, so it shares Deckers' blue and is drawn dashed (hollow swatch) to tell the two apart.
+const DASH = {cheesman:'5 4'};
+const SW = id => DASH[id] ? `background:transparent;box-shadow:inset 0 0 0 2px ${COL[id]}` : `background:${COL[id]}`;
+// Flow gauge in plain words: drop the agency and station number (they're listed under About the data).
+const gaugeName = g => String(g).replace(/^(USGS|DWR)\s+\S+\s+·\s+/, '');
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtH = h => h===0?'12 am':h<12?h+' am':h===12?'12 pm':(h-12)+' pm';
+const fmtM = m => { const h=Math.floor(m/60), mm=m%60; return fmtH(h).replace(' ', mm?':'+String(mm).padStart(2,'0')+' ':' '); };
+
+const rhOf = (t,td) => { if (t==null||td==null) return null;
+  const c = (t-32)*5/9, d = (td-32)*5/9;
+  return Math.min(100, 100*Math.exp(17.625*d/(243.04+d))/Math.exp(17.625*c/(243.04+c))); };
+
+const VARS = [
+ {k:'flow', name:'Flow', unit:'cfs', dec:0, note:'measured at the gauge'},
+ {k:'t',  name:'Air temperature', unit:'°F', dec:0},
+ {k:'ws', name:'Wind', unit:'mph', dec:0, ref:10},
+ {k:'wg', name:'Gusts', unit:'mph', dec:0},
+ {k:'cc', name:'Cloud cover', unit:'%', dec:0, min:0, max:100},
+ {k:'rh', name:'Humidity', unit:'%', dec:0, min:0, max:100},
+ {k:'td', name:'Dew point', unit:'°F', dec:0},
+ {k:'p',  name:'Pressure', unit:'inHg', dec:2, note:'sea-level · Open-Meteo only'},
+ {k:'pp', name:'Chance of precipitation', unit:'%', dec:0, note:'Open-Meteo only', min:0, max:100},
+ {k:'sw', name:'Sun strength', unit:'W/m²', dec:0, note:'Open-Meteo only', min:0},
+];
+function pick(L,s,k,i){ const a=L[s]&&L[s][k]; return a?a[i]:null; }
+function avg(a){ const v=a.filter(x=>x!=null&&!Number.isNaN(x)); return v.length? v.reduce((x,y)=>x+y,0)/v.length : null; }
+const MODELS = {ecmwf:'ECMWF', gfs:'GFS', hrrr:'HRRR', icon:'ICON', gem:'GEM'};
+function median(a){ const v=a.filter(x=>x!=null&&!Number.isNaN(x)).sort((x,y)=>x-y); if(!v.length) return null; const m=v.length>>1; return v.length%2?v[m]:(v[m-1]+v[m])/2; }
+function members(L,k,i){
+  if (k==='t') return Object.keys(MODELS).map(m=>({n:MODELS[m], v:L.ens[m][k][i]})).filter(x=>x.v!=null);
+  if (k==='cc') return Object.keys(MODELS).map(m=>({n:MODELS[m], v:L.ens[m].cc[i]})).concat([{n:'NWS blend', v:pick(L,'nbm','cc',i)}]).filter(x=>x.v!=null);
+  if (k==='ws'||k==='wg') return [{n:'HRRR', v:L.hrrrw[k][i]},{n:'NWS blend', v:pick(L,'nbm',k,i)}].filter(x=>x.v!=null);
+  return [];
+}
+// Cloud: mean of 6 sources per hour (≈ share of models calling it cloudy), then 1-2-1 weighted smoothing over neighbouring hours.
+function ccEns(L,i){
+  if (!L._ccs){
+    const n = L.ens.ecmwf.cc.length;
+    const m = Array.from({length:n}, (_,j)=>{ const v=members(L,'cc',j).map(x=>x.v); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; });
+    L._ccs = m.map((_,j)=>{ let num=0, den=0; for (const [k,w] of [[j-1,1],[j,2],[j+1,1]]) if (k>=0 && k<n && m[k]!=null){ num+=w*m[k]; den+=w; } return den ? num/den : null; });
+  }
+  return L._ccs[i];
+}
+function tdBlend(L,i){ return avg([pick(L,'bm','td',i), pick(L,'nbm','td',i)]); }
+function raw(L, src, k, i){
+  if (k==='flow'){ const v=L.flow.v; return i<v.length? v[i] : null; }
+  if (src==='nws') return NWSK.includes(k) ? nwsV(L,k,i) : (k==='sw'||k==='p') ? pick(L,'bm',k,i) : null;
+  if (k==='sw'||k==='pp'||k==='p') return pick(L,'bm',k,i);
+  if (k==='rh'){ const t=raw(L,src,'t',i), td=raw(L,src,'td',i); return rhOf(t,td); }
+  if (src==='ens'){
+    if (k==='td') return tdBlend(L,i);
+    if (k==='cc') return ccEns(L,i);
+    return median(members(L,k,i).map(x=>x.v));
+  }
+  if (src in MODELS){
+    if (k==='t'||k==='cc') return L.ens[src][k][i];
+    if (k==='td') return tdBlend(L,i);
+    return L.ens[src][k] ? L.ens[src][k][i] : null;
+  }
+  return pick(L,src,k,i);
+}
+const NWSK = ['t','ws','wg','cc','rh','td','pp'];
+const nwsV = (L,k,i) => (L.nws && L.nws[k]) ? L.nws[k][i] : null;
+const showNws = (v, dom) => NWSK.includes(v.k) && dom.name==='wx' && D.locs.some(L=>L.nws);
+const DIFF_FLAG = {t:3, td:3, ws:3, wg:5, cc:25, rh:15, pp:20};
+const fmtD = (v,d) => { const r = +d.toFixed(v.dec); return r===0 ? '0' : (r>0?'+':'−') + Math.abs(r).toFixed(v.dec); };
+function ptype(L,i){ const t = raw(L,S.src,'t',i); if (t==null) return null; return t<=34?'snow':t<=38?'mix':'rain'; }
+
+// ---------- state ----------
+const dayKeys = [...new Set(times.map(d => d.toDateString()))];
+const todayKey = NOW.toDateString();
+let S = {locs:['deckers','blue','pueblo','sbc'].filter(id=>D.locs.some(L=>L.id===id)), vars:['flow','t','ws','wg','cc','pp'], days:dayKeys.slice(), h0:0, h1:23, w0:630, w1:900, src:'ens', focus:null, nws:true};
+try { const s = JSON.parse(localStorage.getItem('rwp-state3')||'null');
+  if (s) { const keep = (({vars,h0,h1,w0,w1,src,focus,nws})=>({vars,h0,h1,w0,w1,src,focus,nws}))(s); if (keep.nws===undefined) keep.nws=true; if (!['ens','ecmwf','gfs','hrrr','icon','gem','nbm','bm','nws'].includes(keep.src)) keep.src='ens';
+    if (s.locs) keep.locs = s.locs.filter(id=>D.locs.some(L=>L.id===id));
+    Object.assign(S, keep); if (!S.locs.length) S.locs = D.locs.map(L=>L.id); } } catch(e){}
+// One-time move of the old 10–3 default fishing window to 10:30–3.
+try { if (!localStorage.getItem('rwp-win1030')){ if (S.w0===600 && S.w1===900) S.w0 = 630; localStorage.setItem('rwp-win1030','1'); } } catch(e){}
+const save = () => { try { localStorage.setItem('rwp-state3', JSON.stringify(S)); } catch(e){} };
+
+// ---------- controls ----------
+const $ = id => document.getElementById(id);
+{ const st = D.status||{}; const bad = Object.entries({forecast:'forecast',models:'model runs',nws:'NWS office forecast',usgs:'USGS flows',dwr:'DWR flows'}).filter(([k])=>st[k]==='failed'||st[k]==='partial').map(([,v])=>v);
+$('meta').innerHTML = (st.cached?'<b style="color:var(--red)">Couldn\'t load new data ('+esc(st.err||'no connection')+'). Showing saved data from </b><b>':st.refreshing?'Showing data from <b>':'Live data loaded <b>') + esc(DOW[NOW.getDay()]+' '+NOW.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+NOW.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})) + '</b> · forecast through ' + esc(DOW[times[N-1].getDay()]+' '+times[N-1].toLocaleDateString('en-US',{month:'short',day:'numeric'})) +
+  (bad.length?' · <b style="color:var(--red)">not available right now: '+esc(bad.join(', '))+'</b>':'') +
+  (()=>{ const seen={}; D.locs.forEach(L=>{ if (L.nws && L.nws.updated && !seen[L.nws.office]) seen[L.nws.office]=new Date(L.nws.updated); });
+    const parts = Object.entries(seen).map(([o,d])=>{ const age=(NOW-d)/3600e3;
+      return esc(o)+' '+esc(d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}))+(d.toDateString()!==NOW.toDateString()?' '+esc(DOW[d.getDay()]):'')+(age>=9?' <b style="color:var(--red)">('+Math.round(age)+' h old)</b>':''); });
+    return parts.length ? '<br>NWS office forecasts updated: '+parts.join(' · ') : ''; })() +
+  (st.cached?' · <i id="retrynote">retrying automatically</i>':st.refreshing?' · <i id="retrynote">updating…</i>':'') +
+  ' · <button id="refresh" class="chip ghost" style="min-height:30px;padding:2px 10px;font-size:13px">Refresh</button>';
+$('refresh').onclick = () => location.reload(); }
+
+const chip1 = (it, sel) => `<button class="chip" data-k="${esc(it.k)}" aria-pressed="${sel.includes(it.k)}">${it.sw?`<span class="sw" style="${it.sw}"></span>`:''}${esc(it.label)}</button>`;
+// Chips in labelled groups: groups = [[label, [keys]]]; anything not listed goes in a last group.
+function gchips(el, items, groups, sel, cb){
+  const by = Object.fromEntries(items.map(it=>[it.k,it])), used = new Set();
+  const html = groups.map(([g,ks]) => { const its = ks.filter(k=>by[k]); its.forEach(k=>used.add(k)); return its.length ? `<div class="sub" role="group" aria-label="${esc(g)}"><span class="subl">${esc(g)}</span><div class="crow">${its.map(k=>chip1(by[k],sel)).join('')}</div></div>` : ''; }).join('');
+  const rest = items.filter(it=>!used.has(it.k));
+  el.innerHTML = html + (rest.length ? `<div class="sub">${rest.map(it=>chip1(it,sel)).join('')}</div>` : '');
+  el.onclick = e => { const b = e.target.closest('button'); if(!b) return; cb(b.dataset.k); };
+}
+const RIVER_GROUPS = [['South Platte',['deckers','cheesman','elevenmile','dreamstream']],['Colorado headwaters',['blue','williamsfork']],['Front Range',['sbc','bigt']],['Arkansas',['pueblo']]];
+const WX_VARS = ['t','ws','wg','cc','pp','rh','td','p','sw'], WA_VARS = ['flow'];
+const SHORT = {cheesman:'Cheesman', elevenmile:'Eleven Mile', blue:'Blue below Dillon', sbc:'South Boulder Creek', pueblo:'Pueblo tailwater'};
+const DEF_LOCS = ['deckers','blue','pueblo','sbc'], DEF_VARS = ['flow','t','ws','wg','cc','pp'];
+function chips(el, items, sel, cb){
+  el.innerHTML = items.map(it => `<button class="chip" data-k="${esc(it.k)}" aria-pressed="${sel.includes(it.k)}">${it.sw?`<span class="sw" style="${it.sw}"></span>`:''}${esc(it.label)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if(!b) return; cb(b.dataset.k); };
+}
+function toggle(arr, k){ const i = arr.indexOf(k); if (i>=0) { if (arr.length>1) arr.splice(i,1); } else arr.push(k); }
+
+function renderControls(){
+  gchips($('locs'), D.locs.map(L=>({k:L.id,label:SHORT[L.id]||L.name,sw:SW(L.id)})), RIVER_GROUPS, S.locs, k=>{toggle(S.locs,k);update();});
+  const ddFill = (sumId, listId, keys, allTxt) => { const on = keys.filter(k=>S.vars.includes(k)), nm = k => VARS.find(v=>v.k===k).name;
+    $(sumId).textContent = on.length===0 ? 'None selected' : on.length===keys.length && keys.length>1 ? allTxt : on.length<=3 ? on.map(nm).join(', ') : `${on.length} of ${keys.length}: ${on.slice(0,2).map(nm).join(', ')} +${on.length-2}`;
+    $(listId).innerHTML = keys.map(k=>`<label class="ck"><input type="checkbox" data-k="${k}" ${S.vars.includes(k)?'checked':''}>${esc(nm(k))}</label>`).join('') +
+      (keys.length>1 ? '<div class="ddf"><button class="lnk" data-wx="all">Select all</button><button class="lnk" data-wx="none">Clear</button></div>' : ''); };
+  ddFill('wasum','walist',WA_VARS,'Flow'); ddFill('wxsum','wxlist',WX_VARS,'All weather measures');
+  { // calendar: weekday columns, from the Sunday before the first day to the Saturday after the last
+    const first = new Date(dayKeys[0]), last = new Date(dayKeys[dayKeys.length-1]);
+    const st = new Date(first); st.setDate(st.getDate()-st.getDay());
+    const en = new Date(last); en.setDate(en.getDate()+(6-en.getDay()));
+    const MON = d => d.toLocaleDateString('en-US',{month:'long'});
+    let h = ['S','M','T','W','T','F','S'].map((x,i)=>`<span class="dw" aria-hidden="true">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][i].slice(0,2)}</span>`).join('');
+    for (let d = new Date(st); d <= en; d.setDate(d.getDate()+1)){
+      const k = d.toDateString();
+      const lab = d.getDate();
+      if (dayKeys.includes(k)) h += `<button data-k="${esc(k)}" class="${k===todayKey?'today':''}" aria-pressed="${S.days.includes(k)}" aria-label="${esc(DOW[d.getDay()]+' '+MON(d)+' '+d.getDate())}${k===todayKey?' (today)':''}">${lab}</button>`;
+      else h += `<span class="off">${lab}</span>`;
+    }
+    $('days').innerHTML = h;
+    $('calmon').textContent = MON(st)===MON(en) ? MON(st)+' '+st.getFullYear() : MON(first)===MON(last) ? MON(first)+' '+first.getFullYear() : MON(first)+' – '+MON(last)+' '+last.getFullYear();
+    $('dayAll').textContent = S.days.length===dayKeys.length ? 'Today only' : 'Select all'; }
+  const opts = Array.from({length:24},(_,h)=>`<option value="${h}">${fmtH(h)}</option>`).join('');
+  $('h0').innerHTML = opts; $('h1').innerHTML = opts; $('h0').value = S.h0; $('h1').value = S.h1;
+  { const m = S.h0===0&&S.h1===23 ? 'all' : S.h0===7&&S.h1===17 ? 'day' : 'custom', show = m==='custom' || hCustom;
+    for (const b of $('hmode').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.hm===(show?'custom':m));
+    $('hcustom').hidden = !show; }
+  const wopts = '<option value="-1">None</option>' + Array.from({length:48},(_,i)=>`<option value="${i*30}">${fmtM(i*30)}</option>`).join('');
+  $('w0').innerHTML = wopts; $('w1').innerHTML = wopts.replace('<option value="0">12 am</option>','') + '<option value="1440">midnight</option>';
+  $('w0').value = S.w0; $('w1').value = S.w1;
+  $('srcOne').value = S.src;
+  const nd = S.days.length, win = hasHL() ? fmtM(S.w0)+'–'+fmtM(S.w1) : 'no window';
+  $('ctlsum').textContent = `${S.locs.length} river${S.locs.length>1?'s':''} · ${S.vars.length} measure${S.vars.length>1?'s':''} · ${nd===dayKeys.length?'all '+nd+' days':nd+' day'+(nd>1?'s':'')} · ${S.h0===0&&S.h1===23?'all day':fmtH(S.h0)+'–'+fmtH(S.h1)} · window ${win} · ${S.src==='ens'?'ensemble':($('srcOne').selectedOptions[0]||{}).textContent}`;
+}
+{ const links = [...document.querySelectorAll('.jump a[href^="#sec-"]')];
+  const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.setAttribute('aria-current', l.getAttribute('href')==='#'+e.target.id)); }); }, {rootMargin:'-70px 0px -70% 0px'});
+  links.forEach(l => { const t = document.querySelector(l.getAttribute('href')); if (t) io.observe(t); }); }
+$('locAll').onclick = () => { S.locs = D.locs.map(L=>L.id); update(); };
+$('locDef').onclick = () => { S.locs = DEF_LOCS.filter(id=>D.locs.some(L=>L.id===id)); update(); };
+let hCustom = false;
+$('varDef').onclick = () => { S.vars = DEF_VARS.slice(); update(); };
+{ const tog = $('ctlTog'), body = $('ctlBody');
+  const set = open => { body.hidden = !open; tog.setAttribute('aria-expanded', open); tog.textContent = open ? 'Hide options' : 'Change'; };
+  let open = true; try { const v = localStorage.getItem('rwp-ctl-open'); open = v===null ? !matchMedia('(max-width:820px)').matches : v==='1'; } catch(e){}
+  set(open);
+  tog.onclick = () => { const o = body.hidden; set(o); try { localStorage.setItem('rwp-ctl-open', o?'1':'0'); } catch(e){} }; }
+$('h0').onchange = e => { S.h0 = +e.target.value; if (S.h1<S.h0) S.h1=S.h0; update(); };
+$('h1').onchange = e => { S.h1 = +e.target.value; if (S.h0>S.h1) S.h0=S.h1; update(); };
+$('w0').onchange = e => { S.w0 = +e.target.value; if (S.w0<0) S.w1=-1; else if (S.w1<=S.w0) S.w1=Math.min(1440,S.w0+60); update(); };
+$('w1').onchange = e => { S.w1 = +e.target.value; if (S.w1<0) S.w0=-1; else if (S.w0<0||S.w0>=S.w1) S.w0=Math.max(0,S.w1-60); update(); };
+$('hmode').onclick = e => { const b = e.target.closest('button'); if (!b) return; const m = b.dataset.hm;
+  hCustom = m==='custom'; if (m==='all') [S.h0,S.h1]=[0,23]; if (m==='day') [S.h0,S.h1]=[7,17]; update(); };
+$('days').onclick = e => { const b = e.target.closest('button'); if (!b) return; toggle(S.days, b.dataset.k); S.days.sort((a,b)=>new Date(a)-new Date(b)); update(); };
+$('dayAll').onclick = () => { S.days = S.days.length===dayKeys.length ? [todayKey] : dayKeys.slice(); update(); };
+[['wadd','walist',WA_VARS],['wxdd','wxlist',WX_VARS]].forEach(([dd,list,keys]) => {
+  const reopen = () => { $(dd).open = true; };
+  $(list).onclick = e => { const a = e.target.closest('[data-wx]'); if (!a) return; e.preventDefault();
+    const keep = S.vars.filter(k=>!keys.includes(k)); S.vars = a.dataset.wx==='all' ? keep.concat(keys) : (keep.length ? keep : S.vars); update(); reopen(); };
+  $(list).onchange = e => { const c = e.target; if (!c.dataset.k) return;
+    if (c.checked){ if (!S.vars.includes(c.dataset.k)) S.vars.push(c.dataset.k); } else if (S.vars.length>1) S.vars = S.vars.filter(k=>k!==c.dataset.k);
+    S.vars.sort((a,b)=>VARS.findIndex(v=>v.k===a)-VARS.findIndex(v=>v.k===b)); update(); reopen(); };
+  $(dd).addEventListener('toggle', () => { if ($(dd).open) document.querySelectorAll('details.dd[open]').forEach(o => { if (o.id!==dd) o.open = false; }); });
+});
+document.addEventListener('click', e => { document.querySelectorAll('details.dd[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+document.addEventListener('keydown', e => { if (e.key==='Escape') document.querySelectorAll('details.dd[open]').forEach(d => d.open = false); });
+$('srcOne').onchange = e => { S.src = e.target.value || 'ens'; update(); };
+
+// ---------- charts ----------
+let sel = [], hoverI = null;
+const figs = [];
+const hasHL = () => S.w0>=0 && S.w1>S.w0;
+const inHL = i => { if (!hasHL()) return false; const m = times[i].getHours()*60; return m>=S.w0 && m<S.w1; };
+
+function selection(){
+  const days = new Set(S.days);
+  return times.map((d,i)=>i).filter(i => days.has(times[i].toDateString()) && times[i].getHours()>=S.h0 && times[i].getHours()<=S.h1);
+}
+function niceTicks(lo, hi, n){
+  const span = hi-lo || 1, step0 = span/n, mag = 10**Math.floor(Math.log10(step0));
+  const step = [1,2,2.5,5,10].map(m=>m*mag).find(s=>span/s<=n) || 10*mag;
+  const out=[]; for (let v=Math.ceil(lo/step-1e-9)*step; v<=hi+1e-9; v+=step) out.push(+v.toFixed(6)); return out;
+}
+const snowPath = (x,y,c) => { const r=4.5; let d=''; for (let a=0;a<3;a++){ const t=a*Math.PI/3; d+=`M${(x-r*Math.cos(t)).toFixed(1)} ${(y-r*Math.sin(t)).toFixed(1)}L${(x+r*Math.cos(t)).toFixed(1)} ${(y+r*Math.sin(t)).toFixed(1)}`; } return `<path d="${d}" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`; };
+const mark = (type,x,y,c) => type==='snow' ? snowPath(x,y,c)
+  : type==='mix' ? `<rect x="${x-3.5}" y="${y-3.5}" width="7" height="7" transform="rotate(45 ${x} ${y})" fill="var(--bg)" stroke="${c}" stroke-width="1.8"/>`
+  : `<circle cx="${x}" cy="${y}" r="3.6" fill="${c}"/>`;
+
+// ---- time domains: weather (forecast days chosen by the user) and flow (past 7 days + today) ----
+const FT0 = new Date(D.flowStart + ':00');
+const FN = Math.max(...D.locs.map(L=>L.flow.v.length));
+const ftimes = Array.from({length:FN}, (_,i) => new Date(FT0.getTime() + i*3600e3));
+const fNowH = (NOW - FT0)/3600e3;
+const hShort = h => h===0?'12a':h<12?h+'a':h===12?'12p':(h-12)+'p';
+function domains(){
+  return { wx:{name:'wx', times, sel, nowH},
+           flow:{name:'flow', times:ftimes, sel:ftimes.map((_,i)=>i), nowH:fNowH} };
+}
+let hover = null; // {dom, j}
+
+function drawFig(f){
+  const s = f.svg, W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const v = f.v, dom = f.dom, TT = dom.times, SEL = dom.sel, NH = dom.nowH, n = SEL.length, narrow = W < 520;
+  const m = {l: narrow?40:52, r: v.k==='flow'?(narrow?44:60):12, t:14, b:40};
+  const locs = D.locs.filter(L=>S.locs.includes(L.id));
+  const series = locs.map(L => ({L, y: SEL.map(i => raw(L,S.src,v.k,i))}));
+  const office = showNws(v, dom);
+  // second value for the hover tooltip: the office forecast, or the ensemble when the office forecast is the chart line
+  if (office) series.forEach(sr => { sr.ny = SEL.map(i => S.src==='nws' ? raw(sr.L,'ens',v.k,i) : nwsV(sr.L, v.k, i)); });
+  const vals = series.flatMap(x=>x.y).filter(x=>x!=null);
+  if (!n){ s.innerHTML=''; return; }
+  let lo, hi;
+  if (vals.length){ lo = v.min ?? Math.min(...vals); hi = v.max ?? Math.max(...vals);
+    if (v.ref!=null){ lo=Math.min(lo,0); hi=Math.max(hi,v.ref*1.15); }
+    if (v.k==='flow'){ lo=0; hi=Math.max(...vals)*1.15; }
+    if (v.min==null && v.k!=='flow' && v.ref==null){ const pad=(hi-lo)*.08||(v.dec?0.05:1); lo-=pad; }
+    if (v.max==null){ const pad=(hi-lo)*.08||(v.dec?0.05:1); hi+=pad; }
+  } else { lo=0; hi=1; }
+  const pw = W-m.l-m.r, ph = H-m.t-m.b;
+  const X = j => m.l + (n===1 ? pw/2 : j*pw/(n-1));
+  const Y = y => m.t + ph - (y-lo)/(hi-lo)*ph;
+  const ppp = n>1 ? pw/(n-1) : pw;           // pixels per hour
+  const half = Math.min(ppp/2, 8);
+  let g = '';
+  // earlier-today tint + highlight window (continuous within each contiguous run)
+  for (let j=0;j<n;j++){
+    const i=SEL[j], contNext = j<n-1 && SEL[j+1]-SEL[j]===1;
+    const x0 = X(j), x1 = contNext ? X(j+1) : x0;
+    if (dom.name==='wx' && i < NH && contNext){ const xe = i+1<=NH ? x1 : x0+(x1-x0)*(NH-i); g+=`<rect x="${x0}" y="${m.t}" width="${Math.max(0,xe-x0)}" height="${ph}" fill="var(--past)"/>`; }
+    if (hasHL()){
+      const h0 = TT[i].getHours()*60, h1 = h0 + 60, a = Math.max(h0, S.w0), b = Math.min(h1, S.w1);
+      if (contNext && b>a){ const xa = x0+(x1-x0)*(a-h0)/60, xb = x0+(x1-x0)*(b-h0)/60;
+        g+=`<rect x="${xa.toFixed(1)}" y="${m.t}" width="${Math.max(0,xb-xa).toFixed(1)}" height="${ph}" fill="var(--hl)"/>`; }
+      if (!contNext && h0>=S.w0 && h0<S.w1) g+=`<rect x="${(x0-half).toFixed(1)}" y="${m.t}" width="${(2*half).toFixed(1)}" height="${ph}" fill="var(--hl)"/>`;
+    } }
+  // grid + y ticks
+  for (const tv of niceTicks(lo,hi,narrow?3:4)){ const y=Y(tv);
+    g += `<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/>`;
+    g += `<text x="${m.l-6}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--ink2)">${tv.toFixed(v.dec && (hi-lo)<1 ? 2 : (Number.isInteger(tv)?0:1))}</text>`; }
+  if (v.ref!=null && v.ref<hi) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v.ref)}" y2="${Y(v.ref)}" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W-m.r-2}" y="${Y(v.ref)-5}" text-anchor="end" font-size="12" font-weight="600" fill="var(--red)">${v.ref} mph</text>`;
+  if ((v.k==='t'||v.k==='td') && 32>lo && 32<hi) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(32)}" y2="${Y(32)}" stroke="var(--ink2)" stroke-dasharray="2 4"/><text x="${W-m.r}" y="${Y(32)-4}" text-anchor="end" font-size="11" fill="var(--ink2)">32°F</text>`;
+  // ---- x axis: hour ticks every hour (when room), hour labels at a step that fits, day labels centred under each day ----
+  const base = m.t+ph;
+  g += `<line x1="${m.l}" x2="${W-m.r}" y1="${base}" y2="${base}" stroke="var(--ink2)" stroke-opacity=".6"/>`;
+  const labW = narrow ? 22 : 26;
+  const step = [1,2,3,4,6,12].find(st => st*ppp >= labW) || 24;
+  const runs = []; // contiguous day runs
+  SEL.forEach((i,j)=>{ const key = TT[i].toDateString(), last = runs[runs.length-1];
+    if (last && last.key===key && SEL[j]-SEL[j-1]===1) last.j1 = j; else runs.push({key, j0:j, j1:j, d:TT[i]}); });
+  runs.forEach((r,ri)=>{
+    const xs = r.j0===0 ? X(r.j0) : (X(r.j0)+X(r.j0-1))/2;
+    if (ri>0) g += `<line x1="${xs}" x2="${xs}" y1="${m.t}" y2="${base+28}" stroke="var(--ink2)" stroke-opacity=".45"/>`;
+    for (let j=r.j0;j<=r.j1;j++){ const h = TT[SEL[j]].getHours(), x = X(j);
+      if (ppp>=3) g += `<line x1="${x}" x2="${x}" y1="${base}" y2="${base+(h%step===0?5:3)}" stroke="var(--ink2)" stroke-opacity="${h%step===0?.9:.45}"/>`;
+      if (step<24 && h%step===0 && !(h===0 && step>=6)) g += `<text x="${x}" y="${base+16}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${hShort(h)}</text>`; }
+    const xe = r.j1===n-1 ? X(r.j1) : (X(r.j1)+X(r.j1+1))/2, w = xe - xs;
+    const isToday = r.key===todayKey;
+    const long = (isToday?'Today ':DOW[r.d.getDay()]+' ')+r.d.getDate(), short = isToday?'Today':DOW[r.d.getDay()];
+    const lab = w > long.length*7.2 ? long : w > short.length*7.5 ? short : w > 14 ? String(r.d.getDate()) : '';
+    if (lab) g += `<text x="${(xs+xe)/2}" y="${base+31}" text-anchor="middle" font-size="12" font-weight="${isToday?800:600}" fill="var(--ink)">${lab}</text>`;
+  });
+  // now line
+  const jn = SEL.findIndex(i=>i>NH);
+  if (jn>0 && SEL[jn]-SEL[jn-1]===1){ const xn = X(jn-1)+(X(jn)-X(jn-1))*(NH-SEL[jn-1]);
+    g += `<line x1="${xn}" x2="${xn}" y1="${m.t-6}" y2="${base}" stroke="var(--ink)" stroke-width="1.5"/><text x="${xn-4}" y="${m.t-3}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">now</text>`; }
+  else if (dom.name==='flow'){ const xn = X(n-1); g += `<text x="${xn}" y="${m.t-3}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">latest</text>`; }
+  // uncertainty band: only for the focused river, ensemble mode, member variables
+  const ENSK = ['t','cc','ws','wg'];
+  if (S.focus && S.src==='ens' && ENSK.includes(v.k) && dom.name==='wx'){
+    const Lf = locs.find(L=>L.id===S.focus);
+    if (Lf){ let run=[];
+      const flush=()=>{ if (run.length>1){ const top=run.map(p=>`${p.x.toFixed(1)},${Y(p.hi).toFixed(1)}`), bot=run.slice().reverse().map(p=>`${p.x.toFixed(1)},${Y(p.lo).toFixed(1)}`);
+          g+=`<polygon points="${top.concat(bot).join(' ')}" fill="${COL[Lf.id]}" fill-opacity=".18" stroke="none"/>`; } run=[]; };
+      SEL.forEach((i,j)=>{ const mv=members(Lf,v.k,i).map(x=>x.v); const gap=j>0&&SEL[j]-SEL[j-1]>1; if (gap) flush();
+        if (mv.length>1) run.push({x:X(j), lo:Math.min(...mv), hi:Math.max(...mv)}); else flush(); });
+      flush(); } }
+  // lines (break across gaps in time)
+  for (const sr of series){ let d='', pen=false, lastJ=-1; const op = (S.focus && S.focus!==sr.L.id) ? .22 : 1;
+    sr.y.forEach((y,j)=>{ const gap = j>0 && SEL[j]-SEL[j-1]>1;
+      if (y==null || gap) pen=false; if (y==null) return;
+      d += (pen?'L':'M') + X(j).toFixed(1) + ' ' + Y(y).toFixed(1) + ' '; pen=true; lastJ=j; });
+    if (n===1 && sr.y[0]!=null) g += `<circle cx="${X(0)}" cy="${Y(sr.y[0])}" r="5" fill="${COL[sr.L.id]}"/>`;
+    g += `<path d="${d}" fill="none" stroke="${COL[sr.L.id]}"${DASH[sr.L.id]?` stroke-dasharray="${DASH[sr.L.id]}"`:''} stroke-opacity="${op}" stroke-width="${S.focus===sr.L.id?2.5:2}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (v.k==='flow' && lastJ>=0){ sr.endX = X(lastJ); sr.endY = Y(sr.y[lastJ]); sr.endV = sr.y[lastJ]; }
+    if (v.k==='pp'){ const st = n>96?3:n>48?2:1;
+      sr.y.forEach((y,j)=>{ if (y!=null && y>=10 && j%st===0){ const t=ptype(sr.L,SEL[j]); if (t) g+=mark(t,X(j),Y(y),COL[sr.L.id]); } }); } }
+  if (v.k==='flow'){ const ends = series.filter(s=>s.endV!=null).sort((a,b)=>a.endY-b.endY); let prev=-1e9;
+    for (const e of ends){ const y=Math.max(e.endY, prev+14); prev=y;
+      g += `<circle cx="${e.endX}" cy="${e.endY}" r="3.5" fill="${COL[e.L.id]}"/><text x="${e.endX+7}" y="${y+4}" font-size="12" font-weight="600" fill="var(--ink)">${Math.round(e.endV)}</text>`; } }
+  // hover layer
+  if (hover && hover.dom===dom.name && hover.j<n){ const x=X(hover.j);
+    g += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${base}" stroke="var(--ink)" stroke-width="1"/>`;
+    for (const sr of series){ const y=sr.y[hover.j]; if (y!=null) g+=`<circle cx="${x}" cy="${Y(y)}" r="4.5" fill="${COL[sr.L.id]}" stroke="var(--bg)" stroke-width="2"/>`; } }
+  s.innerHTML = g;
+  f.geo = {X, n, m, pw, series, W};
+}
+
+function fmtV(v,y){ if (y==null) return '–'; return y.toFixed(v.dec)+(v.unit==='°F'||v.unit==='%'?v.unit:' '+v.unit); }
+
+function showTip(f, j){
+  const t = f.tip;
+  if (j==null || !f.geo){ t.style.display='none'; return; }
+  const i = f.dom.sel[j], d = f.dom.times[i];
+  const dayLab = d.toDateString()===todayKey ? 'Today' : DOW[d.getDay()]+' '+(d.getMonth()+1)+'/'+d.getDate();
+  t.innerHTML = `<b>${esc(dayLab+', '+fmtH(d.getHours()))}</b>${f.dom.name==='wx'&&i<f.dom.nowH?' <small>(earlier)</small>':''}<br>` +
+    f.geo.series.map(sr=>{ let extra=''; if (f.v.k==='pp' && sr.y[j]!=null && sr.y[j]>0){ const tp=ptype(sr.L,i); if (tp) extra=' · '+(tp==='mix'?'rain/snow':tp); }
+      const mem = (S.src==='ens' && f.dom.name==='wx') ? members(sr.L,f.v.k,i) : [];
+      if (mem.length>1){ const vs=mem.map(x=>x.v); extra += ` (${Math.min(...vs).toFixed(f.v.dec)}–${Math.max(...vs).toFixed(f.v.dec)})`; }
+      let row = `<i style="${SW(sr.L.id)}"></i>${esc(sr.L.name)}: <b>${esc(fmtV(f.v, sr.y[j]))}</b>${esc(extra)}`;
+      const oy = sr.ny ? sr.ny[j] : null;
+      if (oy!=null){ const off = S.src==='nws' ? sr.y[j] : oy, ref = S.src==='nws' ? oy : sr.y[j];
+        const dd = (off!=null && ref!=null) ? off - ref : null, big = dd!=null && Math.abs(dd) >= DIFF_FLAG[f.v.k];
+        const gap = dd!=null ? ` · <span style="${big?'font-weight:700;color:var(--red)':''}">office ${esc(fmtD(f.v,dd))} vs ${esc(S.src==='nws'||S.src==='ens'?'ensemble':SRCNAME[S.src])}</span>` : '';
+        row += `<br><small style="padding-left:14px">${S.src==='nws' ? 'Ensemble '+esc(fmtV(f.v, oy)) : 'NWS office '+esc(fmtV(f.v, oy))}${gap}</small>`; }
+      if (S.focus===sr.L.id && mem.length) row += '<br><small>' + mem.map(x=>esc(x.n+' '+x.v.toFixed(f.v.dec))).join(' · ') + '</small>';
+      return row; }).join('<br>');
+  t.style.display='block';
+  const x = f.geo.X(j), tw = t.offsetWidth;
+  let left = x + 14; if (left + tw > f.geo.W) left = x - tw - 14;
+  t.style.left = Math.max(0,left) + 'px'; t.style.top = '8px';
+}
+
+const SRCNAME = {ens:'ensemble', ecmwf:'ECMWF', gfs:'GFS', hrrr:'HRRR', icon:'ICON', gem:'GEM', nbm:'NWS blend (NBM)', bm:'Open-Meteo best match', nws:'NWS office forecast'};
+function srcNote(v){ if (v.note) return v.note;
+  if (S.src==='ens'){
+    if (v.k==='t') return 'median of ECMWF, GFS, HRRR, ICON, GEM';
+    if (v.k==='cc') return 'average of ECMWF, GFS, HRRR, ICON, GEM and NWS blend, smoothed over 3 hours';
+    if (v.k==='ws'||v.k==='wg') return 'median of HRRR and NWS blend (NWS blend alone after ~2.5 days)';
+    if (v.k==='td') return 'average of Open-Meteo and NWS blend';
+    if (v.k==='rh') return 'from ensemble temperature and dew point';
+  }
+  if (S.src in MODELS && (v.k==='td')) return 'average of Open-Meteo and NWS blend';
+  if (S.src==='nws') return NWSK.includes(v.k) ? 'NWS office forecast, edited by hand (Boulder and Pueblo offices)' : 'Open-Meteo (not in the NWS office forecast)';
+  return SRCNAME[S.src]; }
+const KEY_PP = `<p class="key"><span><svg width="12" height="12"><circle cx="6" cy="6" r="3.6" fill="var(--ink2)"/></svg> rain</span><span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="var(--bg)" stroke="var(--ink2)" stroke-width="1.8"/></svg> rain/snow mix</span><span><svg width="12" height="12"><path d="M1.5 6H10.5M3.75 2.1L8.25 9.9M3.75 9.9L8.25 2.1" stroke="var(--ink2)" stroke-width="1.8" stroke-linecap="round"/></svg> snow</span><span>marked where the chance is 10% or more</span></p>`;
+
+function buildCharts(){
+  const wrap = $('charts'); wrap.innerHTML=''; figs.length=0;
+  const DM = domains();
+  const order = VARS.map(v=>v.k).filter(k=>S.vars.includes(k));
+  if (!sel.length && order.some(k=>k!=='flow')) wrap.insertAdjacentHTML('beforeend','<p class="empty">No forecast hours match these days and times. Widen the hour range or pick another day.</p>');
+  for (const k of order){ const v = VARS.find(x=>x.k===k);
+    if (k!=='flow' && !sel.length) continue;
+    const p = document.createElement('section'); p.className='panel';
+    const sub = k==='flow' ? `cfs · measured · last 7 days and today, all hours` : `${v.unit} · ${srcNote(v)}`;
+    p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2>${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
+    wrap.appendChild(p);
+    const f = {v, dom: k==='flow'?DM.flow:DM.wx, svg:p.querySelector('.fig svg'), tip:p.querySelector('.tip')}; figs.push(f);
+    const move = e => { if (!f.geo) return; const r=f.svg.getBoundingClientRect(), x=e.clientX-r.left;
+      const {m,pw,n}=f.geo; let j = n===1?0:Math.round((x-m.l)/pw*(n-1)); j=Math.max(0,Math.min(n-1,j));
+      if (!hover || hover.dom!==f.dom.name || hover.j!==j){ hover={dom:f.dom.name, j}; figs.forEach(drawFig); } showTip(f,j); };
+    f.svg.addEventListener('pointermove', move);
+    f.svg.addEventListener('pointerdown', move);
+    f.svg.addEventListener('pointerleave', ()=>{ hover=null; figs.forEach(drawFig); showTip(f,null); });
+  }
+  requestAnimationFrame(()=>figs.forEach(drawFig));
+}
+const ro = new ResizeObserver(()=>figs.forEach(drawFig)); ro.observe($('charts'));
+
+function legend(){
+  $('legend').innerHTML = D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<button class="lg" data-f="${esc(L.id)}" aria-pressed="${S.focus===L.id}" style="opacity:${S.focus&&S.focus!==L.id?.45:1}"><i style="${SW(L.id)}"></i>${esc(L.name)}</button>`).join('') +
+   (S.focus ? `<span class="hint">Showing ${esc(D.locs.find(L=>L.id===S.focus).name)}'s model range · click it again to clear</span>` : '');
+}
+
+$('legend').onclick = e => { const b=e.target.closest('[data-f]'); if(!b) return; S.focus = S.focus===b.dataset.f ? null : b.dataset.f; legend(); figs.forEach(drawFig); save(); };
+
+function summary(){
+  const locs = D.locs.filter(L=>S.locs.includes(L.id));
+  let use = hasHL() ? sel.filter(inHL) : sel;
+  if (!use.length){ use = sel; }
+  if (!use.length){ $('sum').innerHTML=''; $('sumnote').textContent=''; return; }
+  const a=times[use[0]], b=times[use[use.length-1]];
+  $('sumnote').textContent = `Average, with the lowest and highest hour in brackets, across ${use.length} hour${use.length>1?'s':''}` +
+    (hasHL()&&use!==sel?` inside the highlight (${fmtM(S.w0)}–${S.w1>=1440?'midnight':fmtM(S.w1)})`:'') +
+    ` on the chosen days (${DOW[a.getDay()]} ${a.getDate()} to ${DOW[b.getDay()]} ${b.getDate()}). Flow shows the latest gauge reading.`;
+  let h = '<thead><tr><th>Weather</th>'+locs.map(L=>`<th>${esc(L.name)}</th>`).join('')+'</tr></thead><tbody>';
+  const order = VARS.map(v=>v.k).filter(k=>S.vars.includes(k));
+  for (const k of order){ const v=VARS.find(x=>x.k===k);
+    if (k==='flow'){ h += `<tr><td>Flow (latest)</td>` + locs.map(L=>{ const vv=L.flow.v; let i=vv.length-1; while(i>=0&&vv[i]==null) i--; if (i<0) return '<td>–</td>';
+        return `<td><b>${esc(Math.round(vv[i]))} cfs</b> <small>${esc(fmtH(ftimes[i].getHours()))}</small></td>`; }).join('') + '</tr>'; continue; }
+    h += `<tr><td>${esc(v.name)}</td>` + locs.map(L=>{ const ys=use.map(i=>raw(L,S.src,k,i)).filter(y=>y!=null);
+      if (!ys.length) return '<td>–</td>';
+      const mean=ys.reduce((x,y)=>x+y,0)/ys.length;
+      return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
+}
+  $('sum').innerHTML = h + '</tbody>';
+}
+
+function update(){ renderControls(); sel = selection(); hover=null; legend(); buildCharts(); summary(); save(); FLY.render(S.locs, Object.fromEntries(D.locs.map(L=>[L.id, SW(L.id)]))); }
+update();
+}
+// ================= FLY SHOP REPORTS =================
+// Reads fly-reports.json (same folder as this page) and draws one block per selected river:
+// shop (date, age, link) > Nymphs / Dries / Streamers > pattern, size, color. Open/closed state is remembered.
+const FLY = (() => {
+  const TAB_KEY = 'rwp-fly-river', TYPES_KEY = 'rwp-fly-types', SHOW = 5;
+  const TYPES = [['Nymph','Nymphs'],['Dry','Dries'],['Streamer','Streamers']];
+  const e = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)||'null'); return v==null ? d : v; } catch(x){ return d; } };
+  const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(x){} };
+  // Built-in copy of the reports, so the section works with this one file. A fly-reports.json next to the page,
+  // if present and newer (its "updated" date), replaces it: that is where an automatic daily update would write.
+  const BUILTIN = {"updated": "2026-12-01", "rivers": {"deckers": [{"shop": "Flies & Lies", "date": "2026-11-27", "url": "https://www.flies-n-lies.com/fishing-report", "water": "38–40°F in the mornings", "conditions": "Clear and low. Bite slow until about 9:30–10 am. Midges are the main food, some Baetis on warmer days. Egg bites good in shelves, riffles and lighter pocket water. Browns spawning: watch for redds.", "flies": [{"type": "Nymph", "pattern": "Flash Tail Egg", "size": "#16–18", "color": "cheese or orange"}, {"type": "Nymph", "pattern": "BH Hare's Ear", "size": "#20", "color": null}, {"type": "Nymph", "pattern": "Jedi Master", "size": "#22–24", "color": "olive"}, {"type": "Nymph", "pattern": "Not Much", "size": "#20–24", "color": "black"}, {"type": "Nymph", "pattern": "Juan's Money Midge", "size": "#22–24", "color": null}, {"type": "Nymph", "pattern": "Zebra Midge", "size": "#20", "color": "red"}, {"type": "Nymph", "pattern": "Disco Midge", "size": "#22", "color": null}, {"type": "Nymph", "pattern": "WD-40", "size": "#22", "color": "brown"}, {"type": "Dry", "pattern": "Hackle Wing BWO", "size": "#22–24", "color": null}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": "#20–24", "color": null}, {"type": "Dry", "pattern": "Mole Fly", "size": "#22–24", "color": null}, {"type": "Streamer", "pattern": "BH Krystal Bugger", "size": "#10", "color": "black or white"}, {"type": "Streamer", "pattern": "Mini Peanut Envy", "size": "#10", "color": "cream or olive"}]}, {"shop": "Angler's Covey", "date": "2026-11-25", "url": "https://anglerscovey.com/fishing-locations/south-platte-river-deckers/", "water": null, "conditions": "Moderate winter release, clear. Guide note from Oct 30: slow morning, bite turned on around 1 pm.", "flies": [{"type": "Dry", "pattern": "Mole Fly", "size": "#20–22", "color": "brown"}, {"type": "Dry", "pattern": "Extended Body BWO", "size": "#18–22", "color": null}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": "#18–22", "color": null}, {"type": "Dry", "pattern": "Parachute Ant", "size": "#18–20", "color": "black"}, {"type": "Dry", "pattern": "Bionic Ant", "size": "#14", "color": null}, {"type": "Nymph", "pattern": "RS2", "size": "#20", "color": "grey"}, {"type": "Nymph", "pattern": "Juju Baetis", "size": "#18–22", "color": "black, olive or purple"}, {"type": "Nymph", "pattern": "CDC RS2", "size": "#20–24", "color": "grey or black"}, {"type": "Nymph", "pattern": "Bling Midge", "size": "#20–24", "color": null}, {"type": "Nymph", "pattern": "Buckskin", "size": "#18–20", "color": null}, {"type": "Nymph", "pattern": "San Juan Worm", "size": "#12–16", "color": "natural brown"}, {"type": "Streamer", "pattern": "Mini Dungeon", "size": "#6–8", "color": "yellow or brown"}, {"type": "Streamer", "pattern": "Slump Buster", "size": "#8–10", "color": "olive or black"}, {"type": "Streamer", "pattern": "Thin Mint Bugger", "size": "#8–10", "color": null}]}, {"shop": "Blue Quill Angler", "date": "2026-11-18", "url": "https://bluequillangler.com/pages/river-page-deckers", "water": null, "conditions": "Flows up from very low earlier in November. Keep the rig light and avoid weed snags. Pat Dorsey's guide report revised Nov 11.", "flies": [{"type": "Nymph", "pattern": "Mercury Black Beauty", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Mercury RS2", "size": "#20–24", "color": null}, {"type": "Nymph", "pattern": "Juju Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Top Secret Midge", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Manhattan Midge", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Top Secret Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Chocolate Foam Wing Emerger", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Micro San Juan Worm", "size": "#18", "color": null}, {"type": "Nymph", "pattern": "Pat's Rubber Legs", "size": "#10", "color": null}, {"type": "Nymph", "pattern": "Red Larva", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Mercury Blood Midge", "size": "#20", "color": null}, {"type": "Nymph", "pattern": "Flashback Mercury Black Beauty", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Buckskin", "size": "#18–20", "color": null}, {"type": "Dry", "pattern": "Sparkle Dun (BWO)", "size": "#18–20", "color": null}, {"type": "Dry", "pattern": "CDC Biot Trico Comparadun", "size": "#22–24", "color": null}, {"type": "Dry", "pattern": "Sparkle Dun (PMD)", "size": "#18", "color": null}, {"type": "Dry", "pattern": "Elk Hair Caddis", "size": "#14–16", "color": null}, {"type": "Dry", "pattern": "Amy's Ant", "size": "#10", "color": null}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": "#20–24", "color": null}, {"type": "Dry", "pattern": "Mole Fly", "size": "#18–22", "color": null}, {"type": "Dry", "pattern": "Parachute Adams", "size": "#20–22", "color": null}]}, {"shop": "Golden Fly Shop", "date": "2026-11-20", "url": "https://www.goldenflyshop.com/pages/deckers-south-platte", "water": null, "conditions": "Rated 3/5. Low water and heavy weed make it technical. Tiny bugs with small attractors; fish subtle drop-offs. Browns staging to spawn.", "flies": [{"type": "Dry", "pattern": "Mole Fly", "size": null, "color": null}, {"type": "Dry", "pattern": "Galloup's Goober Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "Bunny Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "Birchell's Hatch Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "Morgan's Para Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "Parachute Adams", "size": null, "color": null}, {"type": "Dry", "pattern": "Biot Sparkle Dun", "size": null, "color": null}, {"type": "Dry", "pattern": "Keller's Rocky Mountain Mint", "size": null, "color": null}, {"type": "Dry", "pattern": "Quigley's Hackle Stacker", "size": null, "color": null}, {"type": "Dry", "pattern": "Carlson's Olive Haze", "size": null, "color": null}, {"type": "Nymph", "pattern": "Juan's Bling Midge 2.0", "size": null, "color": null}, {"type": "Nymph", "pattern": "Black Beauty", "size": null, "color": null}, {"type": "Nymph", "pattern": "Boroff's Foamie Homie", "size": null, "color": null}, {"type": "Nymph", "pattern": "Hare's Ear", "size": null, "color": null}, {"type": "Nymph", "pattern": "Tungsten BH Flashback Pheasant Tail", "size": null, "color": null}, {"type": "Nymph", "pattern": "Dorsey's UV Scud", "size": null, "color": null}, {"type": "Nymph", "pattern": "Hilbert's Day Saver May", "size": null, "color": null}, {"type": "Nymph", "pattern": "Juan's Slim Shady", "size": null, "color": null}, {"type": "Nymph", "pattern": "Krueger's Clear Choice May", "size": null, "color": null}, {"type": "Nymph", "pattern": "Frenchdipity", "size": null, "color": null}, {"type": "Streamer", "pattern": "Jig Slum Lord", "size": null, "color": null}, {"type": "Streamer", "pattern": "Rowley's Pitching Leech", "size": null, "color": null}, {"type": "Streamer", "pattern": "Galloup's Barred Micro Dungeon", "size": null, "color": null}]}], "pueblo": [{"shop": "Angler's Covey", "date": "2026-11-25", "url": "https://anglerscovey.com/fishing-locations/arkansas-river-pueblo", "water": null, "conditions": "Winter storage flows. Guides (Nov 17): visibility off from lake turnover; eggs, worms and small Baetis working; BWO dries late morning to afternoon. Avoid redds.", "flies": [{"type": "Nymph", "pattern": "Eggs (no pattern named)", "size": null, "color": null}, {"type": "Nymph", "pattern": "Jedi", "size": null, "color": null}, {"type": "Nymph", "pattern": "Sniper", "size": null, "color": null}, {"type": "Nymph", "pattern": "RS2", "size": "#20–24", "color": "grey or black"}, {"type": "Nymph", "pattern": "Massacre Midge", "size": "#18–22", "color": "brown"}, {"type": "Nymph", "pattern": "Silverman Cranefly Larva", "size": "#8", "color": null}, {"type": "Nymph", "pattern": "Black Beauty", "size": "#20–24", "color": null}, {"type": "Nymph", "pattern": "Juju Baetis", "size": "#18–22", "color": "black or olive"}, {"type": "Nymph", "pattern": "San Juan Worm", "size": "#12–14", "color": "red or brown"}, {"type": "Dry", "pattern": "Sparkle Dun BWO", "size": "#18–22", "color": null}, {"type": "Dry", "pattern": "Parachute Adams", "size": "#18–24", "color": null}, {"type": "Dry", "pattern": "Tan Elk Hair Caddis", "size": "#16–18", "color": null}, {"type": "Dry", "pattern": "Stubby Chubby", "size": "#14–18", "color": "light yellow or UV tan"}, {"type": "Dry", "pattern": "Amy's Ant", "size": "#14–16", "color": "olive/red"}, {"type": "Streamer", "pattern": "Mayer's Mini Leech", "size": "#12–14", "color": "black"}, {"type": "Streamer", "pattern": "Fish Whacker Mini", "size": "#6", "color": "white"}, {"type": "Streamer", "pattern": "Humdinger", "size": "#2", "color": "brown/tan"}]}, {"shop": "Royal Gorge Anglers", "date": "2026-11-25", "url": "https://www.royalgorgeanglers.com/fishing-reports/arkansas-river-tailwater-report/", "water": null, "conditions": "Stained, about 2 ft visibility. Midges dominant; BWOs on overcast afternoons. Best 9 am–3 pm. Indicator or tight-line nymphing in deeper runs, tailouts and soft seams.", "flies": [{"type": "Nymph", "pattern": "RS2", "size": "#20–22", "color": "black"}, {"type": "Nymph", "pattern": "BH Emerging Sparkle Caddis Pupa", "size": "#16", "color": "olive"}, {"type": "Nymph", "pattern": "Slim Shady PMD", "size": "#18", "color": null}, {"type": "Nymph", "pattern": "Eggs (no pattern named)", "size": null, "color": null}, {"type": "Nymph", "pattern": "Aquatic worms (no pattern named)", "size": null, "color": null}, {"type": "Nymph", "pattern": "Midges, full lifecycle", "size": null, "color": null}, {"type": "Nymph", "pattern": "Small BWO nymphs", "size": null, "color": null}, {"type": "Nymph", "pattern": "Caddis larva", "size": null, "color": null}, {"type": "Dry", "pattern": "Sparkle Dun", "size": "#22", "color": "black"}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": "#22", "color": "peacock"}, {"type": "Dry", "pattern": "Sparkle Dun", "size": "#24", "color": "grey"}, {"type": "Dry", "pattern": "Trico Spinner", "size": "#22", "color": "black"}, {"type": "Streamer", "pattern": "Micro Leech", "size": "#16", "color": "black"}]}], "blue": [{"shop": "Cutthroat Anglers", "date": "2026-11-28", "url": "https://www.fishcolorado.com/pages/blue-river-silverthorne", "water": "40°F out of the dam", "conditions": "Low, clear and technical. Mysis near the dam; Baetis and midges #18–24 downstream through town. Sight-fish in town.", "flies": [{"type": "Nymph", "pattern": "Mirror Mysis", "size": "#18–22", "color": null}, {"type": "Nymph", "pattern": "Mayer's Mysis", "size": "#18–22", "color": null}, {"type": "Nymph", "pattern": "Pheasant Tail", "size": "#18–22", "color": "natural or black"}, {"type": "Nymph", "pattern": "Tungsten Camo JuJu Baetis", "size": "#22", "color": null}, {"type": "Nymph", "pattern": "Tungsten Split Case Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "RS2", "size": "#22–24", "color": "dun or olive"}, {"type": "Nymph", "pattern": "Smith's Tidbit", "size": "#22–24", "color": null}, {"type": "Nymph", "pattern": "Bling Midge", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Top Secret Midge", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Befus Glass Bead Midge", "size": "#22", "color": "grey"}, {"type": "Nymph", "pattern": "Borroff's Gooey Midge Pupa", "size": "#22–24", "color": null}, {"type": "Dry", "pattern": "Extended Body BWO", "size": "#18–22", "color": null}, {"type": "Dry", "pattern": "Matthew's Sparkle Dun BWO", "size": "#22", "color": null}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": "#18–24", "color": null}, {"type": "Dry", "pattern": "Umpqua Adult Midge", "size": "#20–24", "color": "dark"}, {"type": "Dry", "pattern": "Trailing Shuck Midge", "size": "#22", "color": null}, {"type": "Dry", "pattern": "Antonio's Quill Midge", "size": "#20–22", "color": null}, {"type": "Streamer", "pattern": "Jig Pine Squirrel Leech", "size": null, "color": "brown, black, olive or white"}, {"type": "Streamer", "pattern": "Crystal Bugger", "size": null, "color": "white"}, {"type": "Streamer", "pattern": "Thin Mint Bugger", "size": null, "color": null}]}, {"shop": "Front Range Anglers", "date": "2026-11-25", "url": "https://frontrangeanglers.com/pages/blue-river", "water": "45.1°F", "conditions": "Rated 4/5. Fish in deeper holes and runs; sight fishing back in play. Midges and BWOs.", "flies": [{"type": "Nymph", "pattern": "HDA Variant", "size": null, "color": null}, {"type": "Nymph", "pattern": "BTS Mysis", "size": null, "color": null}, {"type": "Nymph", "pattern": "Jigged Mysis", "size": null, "color": null}, {"type": "Nymph", "pattern": "Black Beauty", "size": null, "color": null}, {"type": "Nymph", "pattern": "Barr's Emerger", "size": null, "color": null}, {"type": "Nymph", "pattern": "AR's Perdigon", "size": null, "color": null}, {"type": "Nymph", "pattern": "Poudre Pupa", "size": null, "color": null}, {"type": "Nymph", "pattern": "RS-2", "size": null, "color": null}, {"type": "Nymph", "pattern": "Lil Bit", "size": null, "color": null}, {"type": "Nymph", "pattern": "Hogan's S&M Nymph", "size": null, "color": null}, {"type": "Nymph", "pattern": "Juju Baetis", "size": null, "color": null}, {"type": "Nymph", "pattern": "Bling Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "Sparkle Dun BWO", "size": null, "color": null}, {"type": "Dry", "pattern": "Hanging Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "AR's BWO Adult", "size": null, "color": null}, {"type": "Dry", "pattern": "AR's BWO Emerger", "size": null, "color": null}, {"type": "Dry", "pattern": "Ms. Tickle Cripple (BWO)", "size": null, "color": null}, {"type": "Dry", "pattern": "Steve's Sipper Dun", "size": null, "color": null}, {"type": "Dry", "pattern": "No See Um Hi Vis BWO", "size": null, "color": null}, {"type": "Dry", "pattern": "Parachute Adams", "size": null, "color": null}, {"type": "Dry", "pattern": "Mole Fly", "size": null, "color": null}, {"type": "Dry", "pattern": "Film Critic", "size": null, "color": null}, {"type": "Dry", "pattern": "Chubby Chernobyl", "size": null, "color": null}, {"type": "Dry", "pattern": "Dry Humper", "size": null, "color": null}, {"type": "Dry", "pattern": "Hi Viz Beetle", "size": null, "color": null}, {"type": "Streamer", "pattern": "Baby Gonga", "size": null, "color": null}, {"type": "Streamer", "pattern": "Sculpzilla", "size": null, "color": null}]}, {"shop": "Breckenridge Outfitters", "date": "2026-11-23", "url": "https://fishingreports.orvis.com/west/colorado/blue-river", "water": null, "conditions": "Fishing well below Dillon Dam and north of Silverthorne. Via the Orvis report page.", "flies": [{"type": "Nymph", "pattern": "TH Zebra Midge", "size": "#20–24", "color": "black or red"}, {"type": "Nymph", "pattern": "WD-40", "size": "#20–24", "color": "black or brown"}, {"type": "Nymph", "pattern": "I Can See It Midge", "size": "#20–22", "color": "olive/black"}, {"type": "Nymph", "pattern": "RS2", "size": "#20–24", "color": "olive or gray"}, {"type": "Nymph", "pattern": "Disco Midge Larva", "size": "#18–22", "color": "red"}, {"type": "Nymph", "pattern": "Mysis Shrimp", "size": "#18–20", "color": "white"}, {"type": "Nymph", "pattern": "Radiation Baetis", "size": "#18–20", "color": "orange/black"}, {"type": "Nymph", "pattern": "Egg pattern", "size": "#12–14", "color": "pink, orange or yellow"}, {"type": "Streamer", "pattern": "BH Woolly Bugger", "size": "#10", "color": "black"}]}, {"shop": "Blue Quill Angler", "date": "2026-11-18", "url": "https://bluequillangler.com/pages/river-page-blue-river", "water": null, "conditions": "Technical and clear: stealth, depth control and drag-free drifts. Fish deeper slots and soft seams. Pat Dorsey's guide report Nov 11.", "flies": [{"type": "Nymph", "pattern": "Dorsey's Mercury Black Beauty", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Mercury RS2", "size": "#20–24", "color": null}, {"type": "Nymph", "pattern": "Juju Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Mysis imitation", "size": null, "color": null}, {"type": "Nymph", "pattern": "Top Secret Midge", "size": null, "color": null}, {"type": "Nymph", "pattern": "Manhattan Midge", "size": null, "color": null}, {"type": "Nymph", "pattern": "Top Secret Baetis", "size": null, "color": null}, {"type": "Nymph", "pattern": "Chocolate Foam Wing Emerger", "size": null, "color": null}, {"type": "Nymph", "pattern": "Micro San Juan Worm", "size": null, "color": null}, {"type": "Nymph", "pattern": "Red Larva", "size": null, "color": null}, {"type": "Nymph", "pattern": "Mercury Blood Midge", "size": null, "color": null}, {"type": "Nymph", "pattern": "Buckskin", "size": null, "color": null}, {"type": "Dry", "pattern": "Mathew's Sparkle Dun", "size": null, "color": null}, {"type": "Dry", "pattern": "Mole Fly", "size": null, "color": null}, {"type": "Dry", "pattern": "Parachute Adams", "size": null, "color": null}]}], "sbc": [{"shop": "Golden Fly Shop", "date": "2026-11-20", "url": "https://www.goldenflyshop.com/pages/south-boulder-creek-fishing-report", "water": null, "conditions": "Rated 5/5. Midges and BWOs; nymph until a hatch. Browns staging: avoid redds.", "flies": [{"type": "Nymph", "pattern": "Sunny Side Up", "size": null, "color": null}, {"type": "Nymph", "pattern": "Otter's Embryo Egg", "size": null, "color": null}, {"type": "Nymph", "pattern": "Jig Fullback Napoleon", "size": null, "color": null}, {"type": "Nymph", "pattern": "Hilbert's Sexi Top May", "size": null, "color": null}, {"type": "Nymph", "pattern": "Boroff's Gooey Midge Pupa", "size": null, "color": null}, {"type": "Nymph", "pattern": "Tungsten Zebra Midge", "size": null, "color": null}, {"type": "Nymph", "pattern": "Poly Wing RS2", "size": null, "color": null}, {"type": "Nymph", "pattern": "Crystal Bender", "size": null, "color": null}, {"type": "Nymph", "pattern": "Jig Duracell", "size": null, "color": null}, {"type": "Nymph", "pattern": "Juan's Bling Midge 2.0", "size": null, "color": null}, {"type": "Dry", "pattern": "Mole Fly", "size": null, "color": null}, {"type": "Dry", "pattern": "Galloup's Goober Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "Bunny Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "Comparadun", "size": null, "color": null}, {"type": "Dry", "pattern": "Ms. Tickle Cripple", "size": null, "color": null}, {"type": "Dry", "pattern": "Zelon Cripple", "size": null, "color": null}, {"type": "Dry", "pattern": "Double Stack Chubby", "size": null, "color": null}, {"type": "Dry", "pattern": "Donkey Kong Hopper", "size": null, "color": null}, {"type": "Dry", "pattern": "Jake's Gulp Beetle", "size": null, "color": null}, {"type": "Streamer", "pattern": "Jig Slum Lord", "size": null, "color": null}, {"type": "Streamer", "pattern": "Rowley's Pitching Leech", "size": null, "color": null}, {"type": "Streamer", "pattern": "Galloup's Barred Micro Dungeon", "size": null, "color": null}]}, {"shop": "Sunrise Anglers", "date": "2026-11-24", "url": "https://fishingreports.orvis.com/west/colorado/boulder-creek", "water": null, "conditions": "Flows below Gross ideal. Via the Orvis report page.", "flies": [{"type": "Nymph", "pattern": "I Can See It Midge", "size": "#18–24", "color": "black"}, {"type": "Nymph", "pattern": "RS2", "size": "#18–20", "color": "dark"}, {"type": "Nymph", "pattern": "Soft Hackle", "size": "#18–20", "color": null}, {"type": "Nymph", "pattern": "Prince", "size": "#16–22", "color": null}, {"type": "Nymph", "pattern": "Pheasant Tail", "size": "#18", "color": "dark"}, {"type": "Nymph", "pattern": "\"It\" bug", "size": "#16", "color": null}, {"type": "Dry", "pattern": "Blue Wing Olive Parachute", "size": "#18", "color": "gray"}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": "#18", "color": null}]}, {"shop": "Front Range Anglers", "date": "2026-11-25", "url": "https://frontrangeanglers.com/pages/south-boulder-creek", "water": "Upper 40s°F", "conditions": "Fish more spread out. Start in deeper water with a dry dropper. Wade carefully: slick rocks.", "flies": [{"type": "Nymph", "pattern": "Good Speed Caddis", "size": null, "color": null}, {"type": "Nymph", "pattern": "Juju Baetis", "size": null, "color": null}, {"type": "Nymph", "pattern": "AR's Perdigon", "size": null, "color": null}, {"type": "Nymph", "pattern": "Tung Sassi's Solution", "size": null, "color": null}, {"type": "Nymph", "pattern": "BTS Mysis", "size": null, "color": null}, {"type": "Nymph", "pattern": "RS-2", "size": null, "color": null}, {"type": "Nymph", "pattern": "Crust Nymph", "size": null, "color": null}, {"type": "Nymph", "pattern": "Sow Bug", "size": null, "color": null}, {"type": "Nymph", "pattern": "Tung Poudre Pupa", "size": null, "color": null}, {"type": "Nymph", "pattern": "Poison Tung", "size": null, "color": null}, {"type": "Nymph", "pattern": "Juggernaut Chocolate Baetis", "size": null, "color": null}, {"type": "Nymph", "pattern": "Tailwater Tiny", "size": null, "color": null}, {"type": "Nymph", "pattern": "Remote Control", "size": null, "color": null}, {"type": "Nymph", "pattern": "BTS Mayfly", "size": null, "color": null}, {"type": "Nymph", "pattern": "Lil Bit", "size": null, "color": null}, {"type": "Nymph", "pattern": "Puparazi", "size": null, "color": null}, {"type": "Dry", "pattern": "Steve's Sipper Dun BWO", "size": null, "color": null}, {"type": "Dry", "pattern": "Mole Fly", "size": null, "color": null}, {"type": "Dry", "pattern": "Superman Caddis", "size": null, "color": null}, {"type": "Dry", "pattern": "AR's BWO Adult", "size": null, "color": null}, {"type": "Dry", "pattern": "AR's BWO Emerger", "size": null, "color": null}, {"type": "Dry", "pattern": "Roza's Red Butt Caddis", "size": null, "color": null}, {"type": "Dry", "pattern": "Grumpy Frumpy", "size": null, "color": null}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": null, "color": null}, {"type": "Dry", "pattern": "Film Critic", "size": null, "color": null}, {"type": "Dry", "pattern": "Big Boned Caddis", "size": null, "color": null}, {"type": "Dry", "pattern": "Dry Humper", "size": null, "color": null}, {"type": "Dry", "pattern": "All Season Caddis", "size": null, "color": null}, {"type": "Dry", "pattern": "CDC Caddis", "size": null, "color": null}]}], "cheesman": [{"shop": "Angler's Covey", "date": "2026-11-25", "url": "https://anglerscovey.com/fishing-locations/south-platte-river-cheesman-canyon/", "water": "Upper 30s°F mornings, low 40s midday", "conditions": "83 cfs, low and very clear. Trout stacked in deep pools, tailouts and troughs. Redds on shallow gravel bars: don't wade them.", "flies": [{"type": "Dry", "pattern": "Sparkle Dun / Comparadun", "size": "#18–22", "color": "olive"}, {"type": "Dry", "pattern": "Organza Trico Spinner", "size": "#20–24", "color": null}, {"type": "Dry", "pattern": "Sparkle Dun (PMD)", "size": "#16–20", "color": null}, {"type": "Dry", "pattern": "Parachute BWO", "size": "#20–24", "color": null}, {"type": "Dry", "pattern": "Micro Chubby", "size": "#12–16", "color": "cinnamon"}, {"type": "Nymph", "pattern": "Top Secret Midge", "size": "#20–24", "color": null}, {"type": "Nymph", "pattern": "Bling Midge", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Split Back PMD", "size": "#18–20", "color": null}, {"type": "Nymph", "pattern": "Massacre Midge", "size": "#20–22", "color": "brown"}, {"type": "Nymph", "pattern": "UV Scud", "size": "#16", "color": "orange/olive"}, {"type": "Nymph", "pattern": "Bloodworm", "size": "#8", "color": "red"}, {"type": "Streamer", "pattern": "Baby Gonga", "size": null, "color": "black"}, {"type": "Streamer", "pattern": "Woolly Bugger", "size": "#8–10", "color": "olive or black"}, {"type": "Streamer", "pattern": "Pine Squirrel Leech", "size": "#10–12", "color": "natural tan"}]}, {"shop": "Flies & Lies", "date": "2026-11-27", "url": "https://www.flies-n-lies.com/fishing-report", "water": "38–40°F in the mornings", "conditions": "Combined Deckers / Cheesman report. Clear and low. Bite slow until about 9:30–10 am. Midges are the main food, some Baetis on warmer days. Egg bites good in shelves, riffles and lighter pocket water. Browns spawning: watch for redds.", "flies": [{"type": "Nymph", "pattern": "Flash Tail Egg", "size": "#16–18", "color": "cheese or orange"}, {"type": "Nymph", "pattern": "BH Hare's Ear", "size": "#20", "color": null}, {"type": "Nymph", "pattern": "Jedi Master", "size": "#22–24", "color": "olive"}, {"type": "Nymph", "pattern": "Not Much", "size": "#20–24", "color": "black"}, {"type": "Nymph", "pattern": "Juan's Money Midge", "size": "#22–24", "color": null}, {"type": "Nymph", "pattern": "Zebra Midge", "size": "#20", "color": "red"}, {"type": "Nymph", "pattern": "Disco Midge", "size": "#22", "color": null}, {"type": "Nymph", "pattern": "WD-40", "size": "#22", "color": "brown"}, {"type": "Dry", "pattern": "Hackle Wing BWO", "size": "#22–24", "color": null}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": "#20–24", "color": null}, {"type": "Dry", "pattern": "Mole Fly", "size": "#22–24", "color": null}, {"type": "Streamer", "pattern": "BH Krystal Bugger", "size": "#10", "color": "black or white"}, {"type": "Streamer", "pattern": "Mini Peanut Envy", "size": "#10", "color": "cream or olive"}]}, {"shop": "Blue Quill Angler", "date": "2026-11-18", "url": "https://bluequillangler.com/pages/river-page-cheesman-canyon-1", "water": null, "conditions": "About 80–82 cfs: low and technical but recovered from early-November cuts. Clear, steady midges, some Baetis. Pat Dorsey's guide report revised Nov 11.", "flies": [{"type": "Nymph", "pattern": "Mercury Black Beauty", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Mercury RS2", "size": "#20–24", "color": null}, {"type": "Nymph", "pattern": "Juju Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Top Secret Midge", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Manhattan Midge", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Top Secret Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Chocolate Foam Wing Emerger", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Micro San Juan Worm", "size": "#18", "color": null}, {"type": "Nymph", "pattern": "Red Larva", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Mercury Blood Midge", "size": "#20", "color": null}, {"type": "Nymph", "pattern": "Flashback Mercury Black Beauty", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Buckskin", "size": "#18–20", "color": null}, {"type": "Dry", "pattern": "Sparkle Dun (BWO)", "size": "#18–20", "color": null}, {"type": "Dry", "pattern": "CDC Biot Trico Comparadun", "size": "#22–24", "color": null}, {"type": "Dry", "pattern": "Sparkle Dun (PMD)", "size": "#18", "color": null}, {"type": "Dry", "pattern": "Elk Hair Caddis", "size": "#14–16", "color": null}, {"type": "Dry", "pattern": "Amy's Ant", "size": "#10", "color": null}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": "#20–24", "color": null}, {"type": "Dry", "pattern": "Mole Fly", "size": "#18–22", "color": null}, {"type": "Dry", "pattern": "Parachute Adams", "size": "#20–22", "color": null}]}], "elevenmile": [{"shop": "Angler's Covey", "date": "2026-11-25", "url": "https://anglerscovey.com/fishing-locations/south-platte-river-elevenmile-canyon/", "water": "Upper 30s°F mornings", "conditions": "103 cfs, very clear. Higher winter flow spreads fish into feeding lanes with deep cover. Redds on shallow gravel: target fish in deeper water.", "flies": [{"type": "Dry", "pattern": "Parachute Adams", "size": "#20–26", "color": "natural"}, {"type": "Dry", "pattern": "Mole Fly", "size": "#20–22", "color": "olive or brown"}, {"type": "Dry", "pattern": "Organza Trico Spinner", "size": "#18–22", "color": null}, {"type": "Dry", "pattern": "Sparkle Dun BWO", "size": "#18–22", "color": null}, {"type": "Dry", "pattern": "Sprout Midge", "size": "#20–24", "color": null}, {"type": "Dry", "pattern": "Bionic Ant", "size": "#16", "color": "black or brown"}, {"type": "Nymph", "pattern": "Black Beauty / Mercury Midge", "size": "#20–24", "color": null}, {"type": "Nymph", "pattern": "Rainbow Warrior", "size": "#18–22", "color": "silver or red"}, {"type": "Nymph", "pattern": "Flashback Pheasant Tail", "size": "#18–22", "color": null}, {"type": "Nymph", "pattern": "San Juan Worm", "size": "#12–16", "color": "tan or brown"}, {"type": "Nymph", "pattern": "Barr's Emerger (BWO)", "size": "#20", "color": null}, {"type": "Streamer", "pattern": "Mini Dungeon", "size": "#6–8", "color": "olive or black"}, {"type": "Streamer", "pattern": "Mayer's Mini Leech", "size": "#14–16", "color": "black, olive or brown"}]}, {"shop": "Blue Quill Angler", "date": "2026-11-18", "url": "https://bluequillangler.com/pages/river-page-11-mile-canyon", "water": null, "conditions": "Clear, low-to-moderate release; trout getting selective, favor deeper lanes. Midges and Baetis nymphs; some BWOs on overcast afternoons. Pat Dorsey's guide report revised Nov 11 (83 cfs then).", "flies": [{"type": "Nymph", "pattern": "Mercury Black Beauty", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Mercury RS2", "size": "#20–24", "color": null}, {"type": "Nymph", "pattern": "Juju Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Top Secret Midge", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Manhattan Midge", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Top Secret Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Chocolate Foam Wing Emerger", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Micro San Juan Worm", "size": "#18", "color": null}, {"type": "Nymph", "pattern": "Red Larva", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Mercury Blood Midge", "size": "#20", "color": null}, {"type": "Nymph", "pattern": "Flashback Mercury Black Beauty", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Buckskin", "size": "#18–20", "color": null}, {"type": "Dry", "pattern": "Improved Sparkle Dun BWO", "size": "#20–22", "color": null}, {"type": "Dry", "pattern": "Sparkle Dun", "size": "#18–20", "color": null}, {"type": "Dry", "pattern": "CDC Biot Trico Comparadun", "size": "#22–24", "color": null}, {"type": "Dry", "pattern": "Elk Hair Caddis", "size": "#14–16", "color": null}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": "#20–24", "color": null}, {"type": "Dry", "pattern": "Mole Fly", "size": "#18–22", "color": null}, {"type": "Dry", "pattern": "Parachute Adams", "size": "#20–22", "color": null}]}, {"shop": "Royal Gorge Anglers", "date": "2026-11-25", "url": "https://fishingreports.orvis.com/west/colorado/south-platte-river-11-mile-canyon", "water": "38°F", "conditions": "Tip of the week: don't forget the dry flies. Via the Orvis report page.", "flies": [{"type": "Nymph", "pattern": "RS2", "size": "#20–22", "color": "black"}, {"type": "Dry", "pattern": "PMD Thorax Dun", "size": "#22", "color": null}]}], "dreamstream": [{"shop": "Angler's Covey", "date": "2026-11-25", "url": "https://anglerscovey.com/fishing-locations/south-platte-river-dream-stream/", "water": null, "conditions": "112 cfs. Reservoir turnover has stained the water; trout holding in softer, slower water and deep bank shelves. Browns spawning on shallow gravel: stay off it.", "flies": [{"type": "Dry", "pattern": "Para Midge", "size": "#20–24", "color": null}, {"type": "Dry", "pattern": "\"Greased\" RS2", "size": "#18–24", "color": null}, {"type": "Dry", "pattern": "Hackle Stacker", "size": "#18–22", "color": null}, {"type": "Dry", "pattern": "Micro Chubby", "size": "#14–16", "color": null}, {"type": "Dry", "pattern": "Juan's 180 Degree Trico", "size": "#20–24", "color": null}, {"type": "Nymph", "pattern": "Juan's Bling Midge", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Tungsten Bead Pheasant Tail", "size": "#18–22", "color": null}, {"type": "Nymph", "pattern": "Manhattan Midge", "size": "#18–22", "color": "red"}, {"type": "Nymph", "pattern": "Massacre Midge", "size": "#20–22", "color": "brown"}, {"type": "Nymph", "pattern": "Barr's Emerger (BWO)", "size": "#18–22", "color": null}, {"type": "Streamer", "pattern": "Baby Gonga", "size": null, "color": "black"}, {"type": "Streamer", "pattern": "Flatliner", "size": null, "color": "white"}, {"type": "Streamer", "pattern": "Slump Buster", "size": null, "color": "olive"}]}, {"shop": "Golden Fly Shop", "date": "2026-11-20", "url": "https://www.goldenflyshop.com/pages/south-platte-dream-stream", "water": null, "conditions": "Rated 3/5. Crowded. Kokanee dying off: worms, eggs and bright perdigons through the pods. Midges and BWOs hatching. Browns staging: avoid redds.", "flies": [{"type": "Dry", "pattern": "Mole Fly", "size": null, "color": null}, {"type": "Dry", "pattern": "Galloup's Goober Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "Bunny Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "Birchell's Hatch Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "Morgan's Para Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "Parachute Adams", "size": null, "color": null}, {"type": "Dry", "pattern": "Biot Sparkle Dun", "size": null, "color": null}, {"type": "Dry", "pattern": "Keller's Rocky Mountain Mint", "size": null, "color": null}, {"type": "Dry", "pattern": "Quigley's Hackle Stacker", "size": null, "color": null}, {"type": "Dry", "pattern": "Carlson's Olive Haze", "size": null, "color": null}, {"type": "Nymph", "pattern": "Juan's Bling Midge 2.0", "size": null, "color": null}, {"type": "Nymph", "pattern": "Black Beauty", "size": null, "color": null}, {"type": "Nymph", "pattern": "Boroff's Foamie Homie", "size": null, "color": null}, {"type": "Nymph", "pattern": "Hare's Ear", "size": null, "color": null}, {"type": "Nymph", "pattern": "Tungsten BH Flashback Pheasant Tail", "size": null, "color": null}, {"type": "Nymph", "pattern": "Dorsey's UV Scud", "size": null, "color": null}, {"type": "Nymph", "pattern": "Hilbert's Day Saver May", "size": null, "color": null}, {"type": "Nymph", "pattern": "Juan's Slim Shady", "size": null, "color": null}, {"type": "Nymph", "pattern": "Jake's Double Bead Rib Worm", "size": null, "color": null}, {"type": "Nymph", "pattern": "Otter's Soft Milking Egg", "size": null, "color": null}, {"type": "Streamer", "pattern": "Blanco's Heisenberg", "size": null, "color": null}, {"type": "Streamer", "pattern": "Dolly Llama", "size": null, "color": null}, {"type": "Streamer", "pattern": "Galloup's Butt Slump", "size": null, "color": null}]}, {"shop": "Blue Quill Angler", "date": "2026-11-18", "url": "https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream", "water": null, "conditions": "About 97–98 cfs below Spinney, clear, cold mornings, heavy pressure. Trout in deeper bends, undercuts and soft seams; avoid redds. Pat Dorsey's guide report revised Nov 11.", "flies": [{"type": "Nymph", "pattern": "Mercury RS2", "size": "#20–24", "color": null}, {"type": "Nymph", "pattern": "Juju Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Hot Tail Flash Egg", "size": "#16–18", "color": null}, {"type": "Nymph", "pattern": "Mercury Pheasant Tail", "size": "#18–22", "color": null}, {"type": "Nymph", "pattern": "Top Secret Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Chocolate Foam Wing Emerger", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Red Larva", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Mercury Blood Midge", "size": "#20", "color": null}, {"type": "Nymph", "pattern": "San Juan Worm", "size": "#16", "color": null}, {"type": "Nymph", "pattern": "Flashback Mercury Black Beauty", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Buckskin", "size": "#18", "color": null}, {"type": "Dry", "pattern": "Mathew's Sparkle Dun", "size": "#20", "color": null}, {"type": "Dry", "pattern": "CDC Biot Trico Comparadun", "size": "#22–24", "color": null}, {"type": "Dry", "pattern": "Parachute Adams", "size": "#20–22", "color": null}, {"type": "Streamer", "pattern": "Pine Squirrel Leech", "size": "#10", "color": null}]}], "williamsfork": [{"shop": "Cutthroat Anglers", "date": "2026-11-28", "url": "https://fishcolorado.com/pages/williams-fork-river", "water": "40s°F", "conditions": "17–20 cfs, clear, just above the winter minimum; the shop suggests fishing elsewhere for now. Browns spawning: stay off redds.", "flies": [{"type": "Nymph", "pattern": "Beadhead Pheasant Tail", "size": "#16–20", "color": null}, {"type": "Nymph", "pattern": "Pheasant Tail", "size": "#18–22", "color": "natural"}, {"type": "Nymph", "pattern": "Foam Wing Emerger", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Poison Tung", "size": "#18–20", "color": "green/black"}, {"type": "Nymph", "pattern": "Tungsten Juju Baetis", "size": "#18–22", "color": "natural"}, {"type": "Nymph", "pattern": "RS2", "size": "#18–22", "color": "gray"}, {"type": "Nymph", "pattern": "Pure Midge", "size": "#18–22", "color": "black or cream"}, {"type": "Nymph", "pattern": "WD-40", "size": "#18–24", "color": "grey"}, {"type": "Dry", "pattern": "Parachute Adams", "size": "#12–24", "color": null}, {"type": "Dry", "pattern": "Parachute BWO", "size": "#16–22", "color": null}, {"type": "Dry", "pattern": "Quigley's Hackle Stacker BWO", "size": "#18–20", "color": null}, {"type": "Dry", "pattern": "Solitude Midge", "size": "#18–22", "color": "olive"}, {"type": "Dry", "pattern": "Brook Sprouts Midge", "size": "#20–24", "color": "black or grey"}, {"type": "Dry", "pattern": "Trailing Shuck Midge", "size": "#20–24", "color": "dark"}, {"type": "Streamer", "pattern": "Mini Dungeon or Mini Gonga", "size": null, "color": "trout colors"}, {"type": "Streamer", "pattern": "Beadhead Mini Leech", "size": null, "color": "black or olive"}]}, {"shop": "Blue Quill Angler", "date": "2026-11-18", "url": "https://bluequillangler.com/pages/river-page-williams-fork", "water": null, "conditions": "Conservation concern: releases cut hard in early November (18–27 cfs) while browns spawn. The shop advises not fishing it until flows come back up. Flies are from Pat Dorsey's Nov 11 report.", "flies": [{"type": "Nymph", "pattern": "Top Secret Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Mercury Pheasant Tail", "size": "#18–20", "color": null}, {"type": "Nymph", "pattern": "Micro San Juan Worm", "size": "#18", "color": null}, {"type": "Nymph", "pattern": "Hot Tail Flash Egg", "size": "#16", "color": null}, {"type": "Nymph", "pattern": "Buckskin", "size": "#18–20", "color": null}, {"type": "Nymph", "pattern": "Sparkle Wing RS2", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Pat's Midge", "size": "#22", "color": null}, {"type": "Nymph", "pattern": "Juju Baetis", "size": "#20–22", "color": null}, {"type": "Nymph", "pattern": "Chocolate Foam Wing Emerger", "size": "#20–22", "color": null}, {"type": "Dry", "pattern": "Parachute Adams", "size": "#24", "color": null}, {"type": "Dry", "pattern": "Sparkle Dun", "size": "#18–20", "color": null}]}], "bigt": [{"shop": "Front Range Anglers", "date": "2026-11-25", "url": "https://frontrangeanglers.com/pages/big-thompson-river", "water": "Low 40s°F", "conditions": "Rated 4/5. 23 cfs, light stain. Target spots with morning sun in the canyon; midge and nymph bite. Midges, BWOs and some terrestrials.", "flies": [{"type": "Nymph", "pattern": "Juju Baetis", "size": null, "color": null}, {"type": "Nymph", "pattern": "BTS Mayfly", "size": null, "color": null}, {"type": "Nymph", "pattern": "RS-2", "size": null, "color": null}, {"type": "Nymph", "pattern": "Zebra Midge", "size": null, "color": null}, {"type": "Nymph", "pattern": "Tailwater Sow Bug", "size": null, "color": null}, {"type": "Nymph", "pattern": "AR's Spanish Bullet", "size": null, "color": null}, {"type": "Nymph", "pattern": "Lil Bit", "size": null, "color": null}, {"type": "Nymph", "pattern": "Tung Stud", "size": null, "color": null}, {"type": "Nymph", "pattern": "Thin Mint", "size": null, "color": null}, {"type": "Nymph", "pattern": "Juggernaut Chocolate Baetis", "size": null, "color": null}, {"type": "Nymph", "pattern": "Hogan's S&M Nymph", "size": null, "color": null}, {"type": "Dry", "pattern": "Chubby Chernobyl", "size": null, "color": null}, {"type": "Dry", "pattern": "Flying Ant", "size": null, "color": null}, {"type": "Dry", "pattern": "Rosen Para Beetle", "size": null, "color": null}, {"type": "Dry", "pattern": "Hi Viz Quill Midge", "size": null, "color": null}, {"type": "Dry", "pattern": "No See Um Hi Viz BWO", "size": null, "color": null}, {"type": "Dry", "pattern": "Center Stage Caddis", "size": null, "color": null}, {"type": "Dry", "pattern": "Ms. Tickle Cripple (BWO)", "size": null, "color": null}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": null, "color": null}, {"type": "Dry", "pattern": "Compara Dun BWO", "size": null, "color": null}, {"type": "Dry", "pattern": "AR's BWO Adult", "size": null, "color": null}, {"type": "Dry", "pattern": "AR's BWO Emerger", "size": null, "color": null}, {"type": "Dry", "pattern": "Hot Mess Midge", "size": null, "color": null}]}, {"shop": "Sunrise Anglers", "date": "2026-11-24", "url": "https://fishingreports.orvis.com/west/colorado/big-thompson", "water": "40°F", "conditions": "Under Lake Estes: midges, dead eggs, small scuds and soft hackles; odd Baetis hatch. Double dries on long leaders in big slicks, or indicator nymph. Via the Orvis report page.", "flies": [{"type": "Nymph", "pattern": "RS2", "size": "#18–20", "color": "dark"}, {"type": "Nymph", "pattern": "Reverse Pupa", "size": "#18", "color": "black"}, {"type": "Nymph", "pattern": "Montana Stone", "size": "#16", "color": "brown"}, {"type": "Dry", "pattern": "Birchell's Hatching Midge", "size": "#18", "color": "black"}, {"type": "Nymph", "pattern": "I Can See It Midge", "size": "#18–20", "color": "black"}, {"type": "Dry", "pattern": "Cripple Dun BWO", "size": "#18–20", "color": "gray"}, {"type": "Dry", "pattern": "Bighorn Midge", "size": "#18", "color": "cream"}, {"type": "Streamer", "pattern": "Micro Streamer", "size": "#10", "color": "black"}]}, {"shop": "Rocky Mountain Anglers", "date": "2026-11-13", "url": "https://rockymtanglers.com/river-reports/big-thompson-river/", "water": null, "conditions": "About 25 cfs below Lake Estes. Midges the main food: nymph poison tungs, red larvae, foamback emergers; Griffith's Gnat and Mole Fly on top. In the canyon fish sunny, mid-depth pockets.", "flies": [{"type": "Nymph", "pattern": "Jig Get-it-Down Pat's", "size": "#12", "color": null}, {"type": "Nymph", "pattern": "Tung Stone", "size": "#12–16", "color": null}, {"type": "Nymph", "pattern": "Little Black Sloan", "size": "#14–18", "color": null}, {"type": "Nymph", "pattern": "Flashback Pheasant Tail", "size": "#12–18", "color": null}, {"type": "Nymph", "pattern": "Psycho Prince", "size": "#14–18", "color": null}, {"type": "Nymph", "pattern": "The Ticket", "size": "#14–18", "color": null}, {"type": "Nymph", "pattern": "Tungsten Swing Caddis", "size": "#14–16", "color": null}, {"type": "Nymph", "pattern": "Duracell", "size": "#12–18", "color": null}, {"type": "Nymph", "pattern": "Spanish Bullet", "size": "#14–18", "color": null}, {"type": "Nymph", "pattern": "Zebra Midge", "size": "#18–24", "color": null}, {"type": "Nymph", "pattern": "Poison Tung", "size": "#18–22", "color": "blue"}, {"type": "Nymph", "pattern": "Rainbow Warrior", "size": "#18–22", "color": null}, {"type": "Nymph", "pattern": "Micro Mayfly", "size": "#18–20", "color": null}, {"type": "Nymph", "pattern": "Ray Charles", "size": "#14–18", "color": null}, {"type": "Nymph", "pattern": "Bubble Gum Scud", "size": "#14–18", "color": null}, {"type": "Nymph", "pattern": "Manhattan Midge", "size": "#18–24", "color": null}, {"type": "Nymph", "pattern": "Top Secret Midge", "size": "#20–24", "color": null}, {"type": "Nymph", "pattern": "Biot Midge", "size": "#18–20", "color": null}, {"type": "Nymph", "pattern": "Black Beauty", "size": "#18–24", "color": null}, {"type": "Nymph", "pattern": "Tailwater Tiny", "size": "#18–24", "color": null}, {"type": "Nymph", "pattern": "RS2", "size": "#18–24", "color": null}, {"type": "Nymph", "pattern": "Bling Midge", "size": "#18–24", "color": null}, {"type": "Nymph", "pattern": "UV Don King Midge", "size": "#20–26", "color": null}, {"type": "Nymph", "pattern": "Red Larva", "size": null, "color": null}, {"type": "Nymph", "pattern": "Foamback Emerger", "size": null, "color": null}, {"type": "Dry", "pattern": "Micro Chubby", "size": "#14–18", "color": null}, {"type": "Dry", "pattern": "Hippie Stomper", "size": "#14–16", "color": null}, {"type": "Dry", "pattern": "Parachute Adams", "size": "#12–20", "color": null}, {"type": "Dry", "pattern": "Purple Haze", "size": "#12–20", "color": null}, {"type": "Dry", "pattern": "Humpy", "size": "#14–16", "color": null}, {"type": "Dry", "pattern": "X-Caddis", "size": "#14–18", "color": null}, {"type": "Dry", "pattern": "Corn Fed Caddis", "size": "#14–18", "color": null}, {"type": "Dry", "pattern": "Extended Body BWO", "size": "#16–20", "color": null}, {"type": "Dry", "pattern": "Griffith's Gnat", "size": "#18–24", "color": null}, {"type": "Dry", "pattern": "Matt's Midge", "size": "#20–24", "color": null}, {"type": "Dry", "pattern": "Sprout Midge", "size": "#20–26", "color": null}, {"type": "Dry", "pattern": "Mole Fly", "size": "#18–24", "color": null}, {"type": "Streamer", "pattern": "Galloup's Dungeon", "size": null, "color": null}, {"type": "Streamer", "pattern": "Sparkle Minnow", "size": null, "color": null}, {"type": "Streamer", "pattern": "Slump Buster", "size": null, "color": null}, {"type": "Streamer", "pattern": "Sculpzilla", "size": null, "color": null}, {"type": "Streamer", "pattern": "Geisha", "size": null, "color": null}]}]}};
+  let data = BUILTIN, last = null, tab = load(TAB_KEY, null), types = load(TYPES_KEY, TYPES.map(t=>t[0]));
+  const expanded = new Set();   // cells and notes opened with "+ more" (kept until the page reloads)
+  const ready = fetch('fly-reports.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null)
+    .then(j => { if (j && j.rivers && String(j.updated||'') >= String(BUILTIN.updated||'')) data = j; }).catch(() => {})
+    .finally(() => draw());
+  const NAMES = {deckers:'Deckers', cheesman:'Cheesman Canyon', elevenmile:'Eleven Mile Canyon', dreamstream:'Dream Stream', blue:'Blue below Dillon', williamsfork:'Williams Fork', pueblo:'Pueblo tailwater', sbc:'South Boulder Creek', bigt:'Big Thompson'};
+  function age(d){ const t = new Date(d+'T12:00:00'), n = new Date(); return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate(),12) - t)/864e5); }
+  function fmtDate(d){ return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+  // Similar patterns are counted as one fly (first rule that matches wins); anything else counts by its own name.
+  const FAMILY = [
+    [/egg|sunny side up/i,'Egg'], [/\brs-?2\b/i,'RS2'], [/juju ?baetis|jujubaetis/i,'Juju Baetis'], [/black beauty/i,'Black Beauty'],
+    [/zebra/i,'Zebra Midge'], [/bling/i,'Bling Midge'], [/top secret midge/i,'Top Secret Midge'], [/mysis/i,'Mysis'],
+    [/pheasant tail/i,'Pheasant Tail'], [/hare'?s ear/i,"Hare's Ear"], [/buckskin/i,'Buckskin'], [/wd-?40/i,'WD-40'],
+    [/disco/i,'Disco Midge'], [/worm/i,'Worm (San Juan / micro)'], [/leech/i,'Leech'], [/scud|sow ?bug/i,'Scud / sow bug'],
+    [/griffith/i,"Griffith's Gnat"], [/mole fly/i,'Mole Fly'], [/parachute adams/i,'Parachute Adams'], [/bugger/i,'Bugger'],
+  ];
+  const family = f => { for (const [re, n] of FAMILY) if (re.test(f.pattern)) return n;
+    if (f.type==='Dry' && /bwo|blue wing olive|olive haze|sipper dun/i.test(f.pattern)) return 'BWO dry';
+    if (f.type==='Dry' && /midge/i.test(f.pattern)) return 'Midge dry';
+    return f.pattern; };
+  const TYPE_NAME = {Nymph:'Nymph', Dry:'Dry', Streamer:'Streamer'};
+  function rank(list){
+    const m = new Map();
+    for (const r of list){ const w = Math.exp(-Math.max(0, age(r.date))/14); const seen = new Set();
+      for (const f of r.flies){ const n = family(f); let o = m.get(n);
+        if (!o){ o = {name:n, shops:[], w:0, types:{}, sizes:[]}; m.set(n, o); }
+        o.types[f.type] = (o.types[f.type]||0) + 1;
+        (String(f.size||'').match(/\d+/g)||[]).forEach(x => o.sizes.push(+x));
+        if (!seen.has(n)){ seen.add(n); o.shops.push(r.shop); o.w += w; } } }
+    const all = [...m.values()].filter(o => o.shops.length >= 2).map(o => Object.assign(o, {type: Object.entries(o.types).sort((a,b)=>b[1]-a[1])[0][0]}))
+      .sort((a,b) => b.shops.length - a.shops.length || b.w - a.w || a.name.localeCompare(b.name));
+    // Best nymph, best dry, then the next most-listed fly of any type (never three of one type).
+    const top = [], per = {}, add = o => { top.push(o); per[o.type] = (per[o.type]||0) + 1; };
+    for (const t of ['Nymph','Dry']){ const o = all.find(x => x.type===t); if (o) add(o); }
+    for (const o of all){ if (top.length === 3) break; if (top.includes(o) || (per[o.type]||0) >= 2) continue; add(o); }
+    top.sort((a,b) => b.shops.length - a.shops.length || b.w - a.w);
+    return {top, rest: all.filter(o => !top.includes(o))};
+  }
+  function byType(list){
+    const m = new Map();
+    for (const r of list){ const w = Math.exp(-Math.max(0, age(r.date))/14);
+      for (const f of r.flies){ const n = family(f), k = f.type+'|'+n; let o = m.get(k);
+        if (!o){ o = {name:n, type:f.type, shops:new Set(), w:0, sizes:[]}; m.set(k, o); }
+        (String(f.size||'').match(/\d+/g)||[]).forEach(x => o.sizes.push(+x));
+        if (!o.shops.has(r.shop)){ o.shops.add(r.shop); o.w += w; } } }
+    const out = {}, count = {};
+    for (const o of m.values()){ count[o.type+'|'+o.name] = o.shops.size; if (o.shops.size < 2) continue; (out[o.type] = out[o.type] || []).push(o); }
+    for (const t in out) out[t].sort((a,b) => b.shops.size - a.shops.size || b.w - a.w || a.name.localeCompare(b.name));
+    return {out, count};
+  }
+  function hot(list){
+    const {top, rest} = rank(list), n = list.length;
+    if (!top.length) return `<div class="hot"><h4>Most recommended right now</h4><p class="how">No fly is on more than one shop's list for this river yet.</p></div>`;
+    const sz = a => { if (!a.length) return ''; const lo = Math.min(...a), hi = Math.max(...a); return lo===hi ? '#'+lo : '#'+lo+'–'+hi; };
+    return `<div class="hot"><h4>Most recommended right now</h4><div class="hotg">` + top.map((o,i) =>
+      `<div class="hotc"><span class="rk">#${i+1}</span><b>${e(o.name)}</b><span class="ty">${e(TYPE_NAME[o.type]||o.type)}</span><span class="ct">${o.shops.length} of ${n} shops</span>${o.sizes.length?` <small>· ${e(sz(o.sizes))}</small>`:''}` +
+      `<div class="sh">${e(o.shops.join(', '))}</div></div>`).join('') + '</div>' +
+      (rest.length ? `<p class="also"><b>Also on 2+ lists:</b> ${rest.map(o => `${e(o.name)} (${o.shops.length})`).join(', ')}</p>` : '') +
+      `<p class="how">Ranked by how many shops list it, with similar patterns counted together (e.g. Mercury RS2 and CDC RS2 count as RS2). It always includes the top nymph and top dry, then the next most-listed fly; ties go to the fresher reports.</p></div>`;
+  }
+  function draw(ids, col){
+    if (ids) last = {ids, col};
+    ids = (last ? last.ids : Object.keys(NAMES)).filter(id => (data.rivers||{})[id] && data.rivers[id].length);
+    col = last ? last.col : {};
+    const box = document.getElementById('flies');
+    if (!ids.length){ document.getElementById('flyctl').innerHTML=''; box.innerHTML = '<p class="empty">No fly shop reports for the selected rivers.</p>'; return; }
+    if (!ids.includes(tab)) tab = ids[0];
+    const shown = TYPES.filter(([k]) => types.includes(k));
+    document.getElementById('flyctl').innerHTML =
+      '<span class="lab" style="width:auto;align-self:center">Show</span>' +
+      TYPES.map(([k,l]) => `<button class="chip" data-ft="${k}" aria-pressed="${types.includes(k)}">${l}</button>`).join('');
+    let h = `<div class="flytabs" role="tablist">` + ids.map(id =>
+      `<button role="tab" data-tab="${e(id)}" aria-pressed="${id===tab}"><i style="${e(col[id]||'background:var(--ink2)')}"></i>${e(NAMES[id]||id)} <small style="font-weight:400">${data.rivers[id].length}</small></button>`).join('') + '</div>';
+    const list = data.rivers[tab].slice().sort((a,b)=> b.date.localeCompare(a.date));
+    h += `<table class="flyt"><colgroup><col class="cs">${shown.map(()=>'<col>').join('')}</colgroup><thead><tr><th>Shop</th>` +
+      shown.map(([k,l]) => `<th>${l}</th>`).join('') + '</tr></thead><tbody>';
+    const {out: top, count} = byType(list), n = list.length;
+    const sz = a => { if (!a.length) return ''; const lo = Math.min(...a), hi = Math.max(...a); return lo===hi ? '#'+lo : '#'+lo+'–'+hi; };
+    if (n === 1) h += `<tr class="toprow"><td colspan="${shown.length+1}"><b>Most listed across shops</b><span class="fd">Only one shop has a current report for this river, so there is nothing to compare yet.</span></td></tr>`;
+    else {
+    h += `<tr class="toprow"><td><b>Most listed across shops</b><span class="fd">How many of the ${n} shops list each fly. Similar patterns count together (Mercury RS2 and CDC RS2 count as RS2).</span></td>`;
+    for (const [t, label] of shown){
+      const arr = top[t] || [], tk = tab+'|top|'+t, all = expanded.has(tk), vis = all ? arr : arr.slice(0, 3);
+      if (!arr.length){ h += `<td><span class="flab">${label}: most listed</span><span class="none">No ${label.toLowerCase()} on more than one list</span></td>`; continue; }
+      h += `<td><span class="flab">${label}: most listed</span><ul class="fl">` + vis.map(o =>
+        `<li><b>${e(o.name)}</b> <span class="bdg${o.shops.size===n?' all':''}">${o.shops.size}/${n}</span>${o.sizes.length?` <small>${e(sz(o.sizes))}</small>`:''}</li>`).join('') + '</ul>' +
+        (arr.length > 3 ? `<button class="lnk" data-x="${e(tk)}">${all ? 'show fewer' : '+ '+(arr.length-3)+' more on 2+ lists'}</button>` : '') + '</td>';
+    }
+    h += '</tr>'; }
+    for (const r of list){
+      const key = tab+'|'+r.shop, a = age(r.date), ck = key+'|cond';
+      h += `<tr><td><a class="shopn" href="${e(r.url)}" target="_blank" rel="noopener">${e(r.shop)}&nbsp;↗</a>` +
+        `<span class="fd${a>14?' old':''}">${e(fmtDate(r.date))} · ${a<=0?'today':a===1?'1 day ago':a+' days ago'}${r.water?' · water '+e(r.water):''}</span>` +
+        (r.conditions ? `<div class="cond${expanded.has(ck)?' full':''}">${e(r.conditions)}</div>` +
+          (r.conditions.length > 120 ? `<button class="lnk" data-x="${e(ck)}">${expanded.has(ck)?'less':'more'}</button>` : '') : '') + '</td>';
+      for (const [t, label] of shown){
+        const fl = r.flies.filter(f => f.type===t), tk = key+'|'+t, all = expanded.has(tk), vis = all ? fl : fl.slice(0, SHOW);
+        if (!fl.length){ h += `<td class="empty-type"><span class="flab">${label}</span><span class="none">–</span></td>`; continue; }
+        h += `<td><span class="flab">${label} (${fl.length})</span><ul class="fl">` + vis.map(f => {
+          const extra = [f.size, f.color].filter(Boolean).join(' · ');
+          const c = count[f.type+'|'+family(f)] || 0;
+          return `<li>${e(f.pattern)}${c>=2?` <span class="bdg${c===n?' all':''}" title="On ${c} of ${n} shops' lists">${c}/${n}</span>`:''}${extra?` <small>${e(extra)}</small>`:''}</li>`; }).join('') + '</ul>' +
+          (fl.length > SHOW ? `<button class="lnk" data-x="${e(tk)}">${all ? 'show fewer' : '+ '+(fl.length-SHOW)+' more'}</button>` : '') + '</td>';
+      }
+      h += '</tr>';
+    }
+    box.innerHTML = h + '</tbody></table>';
+  }
+  document.getElementById('flies').addEventListener('click', ev => {
+    const t = ev.target.closest('[data-tab]'); if (t){ tab = t.dataset.tab; keep(TAB_KEY, tab); draw(); return; }
+    const x = ev.target.closest('[data-x]'); if (x){ const k = x.dataset.x; expanded.has(k) ? expanded.delete(k) : expanded.add(k); draw(); } });
+  document.getElementById('flyctl').addEventListener('click', ev => { const b = ev.target.closest('[data-ft]'); if (!b) return;
+    const t = b.dataset.ft; types = types.includes(t) ? types.filter(x=>x!==t) : types.concat(t);
+    if (!types.length) types = [t]; keep(TYPES_KEY, types); draw(); });
+  return { render: (ids, col) => draw(ids, col), ready };
+})();
+
+(async ()=>{
+  document.getElementById('charts').innerHTML = '<p class="empty">Loading live forecasts and gauge readings…</p>';
+  try { const D = await getData(); boot(D); window.__booted = true; if (D.status && D.status.cached) retryInBackground(); else if (D.status && D.status.refreshing) retryInBackground(0);
+    try { const y = +sessionStorage.getItem('rwp-scroll'); sessionStorage.removeItem('rwp-scroll'); if (y) window.scrollTo(0, y); } catch(e){} }
+  catch(e){ document.getElementById('charts').innerHTML = '<p class="empty">Could not load the forecast. Check your connection and press Refresh. ('+String(e.message).replace(/[<>&]/g,'')+')</p>'; }
+  const opened = Date.now();
+  setInterval(()=>{ if (document.visibilityState==='visible') location.reload(); }, 30*60*1000);
+  document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='visible' && Date.now()-opened > 30*60*1000) location.reload(); });
+})();
+</script>
+</body>
+</html>
