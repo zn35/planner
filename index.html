@@ -149,7 +149,10 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .dpick .chip{min-height:28px;padding:2px 9px;font-size:12.5px;border-radius:2px}
 .fnote{font-size:12px;color:var(--ink2);margin:2px 0 6px;line-height:1.4}
 .dpick .note{color:var(--ink2);font-size:12.5px;margin-left:4px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px 16px;margin:10px 0 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:10px 16px;margin:10px 0 6px}
+.dpick.master{padding:8px 0;margin:18px 0 0;border-bottom:1px solid var(--grid)}
+.dpick .mlab{font-weight:600;font-size:13.5px;margin-right:4px}
+.dpick .own{all:unset;cursor:pointer;font-size:12.5px;color:var(--ink2);text-decoration:underline;margin-left:6px}.dpick .own:focus-visible{outline:3px solid var(--red)}.dpick .own[hidden]{display:none}
 .cards.wide{grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr))}
 .card{border-left:3px solid;padding:1px 0 2px 9px;font-size:13px;line-height:1.4;color:var(--ink2);min-width:0}
 .card .cn{font-weight:700;color:var(--ink);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -347,7 +350,7 @@ tr.toprow td:first-child{padding-left:10px}
 
 <details><summary>Number cards, the Summarize picker and Compare rivers</summary>
 <ul class="notes">
-<li><b>Days:</b> the page opens on tomorrow; add days in the calendar. Each weather chart, and Compare rivers, has its own row of day buttons: pick one day and that chart's cards (and its fishing-window shading) switch to it. Other charts keep their own day.</li>
+<li><b>Days:</b> the page opens on tomorrow; add days in the calendar. “Day for all weather numbers”, above the first weather chart, sets the day for every weather card and for Compare rivers. Each chart (and the table) also has its own row of day buttons to pick a different day for just that one; “↺ back to …” returns it to the central day, and picking a new central day resets them all.</li>
 <li><b>Cards:</b> one per river above each chart, in the river's line color. Weather cards give the average for the chosen day inside the fishing window, with the lowest and highest hour in brackets. Flow cards always show the latest reading.</li>
 <li><b>Percentile bar:</b> where the latest flow sits among every daily flow within a week either side of today's date over the last 20 years. Shaded = 10th to 90th percentile, tick = median, dot = now. Rebuilt every Monday and Thursday from USGS and DWR daily records.</li>
 <li><b>Steady / changed:</b> how long the flow has stayed within 10% of the latest reading. A change of 10% or more in the last 24 hours shows as an arrow with the percent. The line below gives the change over 24, 48 and 72 hours.</li>
@@ -812,14 +815,24 @@ const inHL = i => { if (!hasHL()) return false; const m = times[i].getHours()*60
 // Days and hours the number cards and the table summarize: the picked days (all shown days by default),
 // inside the fishing window when one is set.
 // Each chart (and the Compare rivers table, key 'table') summarizes ONE day of the shown days: tomorrow by default.
-const dayFor = k => { const d = S.pday[k]; return S.days.includes(d) ? d : (S.days.includes(startKey) ? startKey : S.days[0]); };
+// One central day for all weather numbers (key 'all'); any chart or the table can override it with its own pick.
+const dayFor = k => { const d = S.pday[k], a = S.pday.all;
+  return S.days.includes(d) ? d : S.days.includes(a) ? a : (S.days.includes(startKey) ? startKey : S.days[0]); };
+const ownDay = k => k!=='all' && S.days.includes(S.pday[k]) && S.pday[k]!==dayFor('all');
 function useHours(k){ const dk = dayFor(k); const inDay = sel.filter(i => times[i].toDateString()===dk);
   const w = hasHL() ? inDay.filter(inHL) : inDay; return w.length ? w : inDay; }
 const dayLab = k => { const d = new Date(k); return DOW[d.getDay()]+' '+d.getDate(); };
 // One-day picker (buttons for the shown days); with a single day shown it is just a label.
 function dayPick(k){ const win = hasHL() ? fmtM(S.w0)+'–'+(S.w1>=1440?'midnight':fmtM(S.w1)) : 'all hours', dk = dayFor(k);
-  if (S.days.length<2) return `<div class="dpick" data-p="${esc(k)}"><span class="note">${esc(dayLab(dk))} · ${esc(win)}</span></div>`;
-  return `<div class="dpick" data-p="${esc(k)}" role="group" aria-label="Day for these numbers">` + S.days.map(d => `<button class="chip" data-d="${esc(d)}" aria-pressed="${d===dk}">${esc(dayLab(d))}</button>`).join('') + `<span class="note">${esc(win)}</span></div>`; }
+  if (S.days.length<2) return k==='all' ? '' : `<div class="dpick" data-p="${esc(k)}"><span class="note">${esc(dayLab(dk))} · ${esc(win)}</span></div>`;
+  const lead = k==='all' ? '<span class="mlab">Day for all weather numbers</span>' : '';
+  const tail = k==='all' ? `<span class="note">${esc(win)} · each chart and the table can still pick its own</span>`
+    : `<span class="note">${esc(win)}</span><button class="own" data-r="${esc(k)}" ${ownDay(k)?'':'hidden'}>↺ back to ${esc(dayLab(dayFor('all')))}</button>`;
+  return `<div class="dpick${k==='all'?' master':''}" data-p="${esc(k)}" role="group" aria-label="${k==='all'?'Day for all weather numbers':'Day for these numbers'}">` + lead + S.days.map(d => `<button class="chip" data-d="${esc(d)}" aria-pressed="${d===dk}">${esc(dayLab(d))}</button>`).join('') + tail + `</div>`; }
+// Keep every picker's buttons in step with the central day and any overrides.
+function syncPicks(){ document.querySelectorAll('.dpick[data-p]').forEach(el => { const k = el.dataset.p, dk = dayFor(k);
+  el.querySelectorAll('button[data-d]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.d===dk)));
+  const r = el.querySelector('button.own'); if (r){ r.hidden = !ownDay(k); r.textContent = '↺ back to ' + dayLab(dayFor('all')); } }); }
 function selection(){
   const days = new Set(S.days);
   return times.map((d,i)=>i).filter(i => days.has(times[i].toDateString()) && times[i].getHours()>=S.h0 && times[i].getHours()<=S.h1);
@@ -989,9 +1002,10 @@ function buildCharts(){
   if (!sel.length && order.some(k=>k!=='flow')) wrap.insertAdjacentHTML('beforeend','<p class="empty">No forecast hours match these days and times. Widen the hour range or pick another day.</p>');
   for (const k of order){ const v = VARS.find(x=>x.k===k);
     if (k!=='flow' && !sel.length) continue;
+    if (k!=='flow' && !wrap.querySelector('.dpick.master')) wrap.insertAdjacentHTML('beforeend', dayPick('all'));
     const p = document.createElement('section'); p.className='panel';
     const sub = k==='flow' ? `cfs · measured · last 7 days and today, all hours` : `${v.unit} · ${srcNote(v)}`;
-    p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2>${k==='flow'?'':dayPick(k)}<div class="cards${k==='flow'||k==='t'?' wide':''}" data-k="${esc(k)}"></div>${k==='flow'?'<p class="fnote">Steady N days: the flow has stayed within 10% of the latest reading for N days (bad gauge readings are removed first). “7+” means the whole 7-day record. An arrow means it changed 10% or more in the last 24 hours.</p>':''}${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
+    p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2>${k==='flow'?'':dayPick(k)}<div class="cards${k==='flow'||k==='t'?' wide':''}" data-k="${esc(k)}"></div>${k==='flow'?'<p class="fnote"><b>Steady N days</b> = within 10% of the latest reading for N days (7+ = all week). <b>↑/↓</b> = moved 10% or more in 24 h. Bad gauge readings are left out.</p>':''}${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
     wrap.appendChild(p);
     const f = {v, dom: k==='flow'?DM.flow:DM.wx, svg:p.querySelector('.fig svg'), tip:p.querySelector('.tip')}; figs.push(f);
     const move = e => { if (!f.geo) return; const r=f.svg.getBoundingClientRect(), x=e.clientX-r.left;
@@ -1107,10 +1121,13 @@ function fillCards(){
       return h + '</div>'; }).join(''); });
 }
 // Day buttons: one row per chart and one for the table; picking a day changes only that chart's (or the table's) numbers.
-document.addEventListener('click', e => { const b = e.target.closest('.dpick button[data-d]'); if (!b) return;
-  const k = b.closest('.dpick').dataset.p; S.pday[k] = b.dataset.d;
-  b.closest('.dpick').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x===b)));
-  if (k==='table') summary(); else { fillCards(); figs.forEach(drawFig); } });
+document.addEventListener('click', e => { const r = e.target.closest('.dpick button.own');
+  const b = r ? null : e.target.closest('.dpick button[data-d]'); if (!b && !r) return;
+  if (r) delete S.pday[r.dataset.r];
+  else { const k = b.closest('.dpick').dataset.p;
+    if (k==='all') S.pday = {all: b.dataset.d};   // the central pick resets every chart and the table to it
+    else S.pday[k] = b.dataset.d; }
+  fillCards(); summary(); syncPicks(); figs.forEach(drawFig); });
 
 // Compact table at the bottom: every river side by side for the same days and hours.
 function summary(){
