@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "rivers": {
   "deckers": [
    {
@@ -319,11 +319,71 @@
    },
    {
     "shop": "Golden Fly Shop",
-    "date": "2026-11-20",
+    "date": "2026-12-07",
     "url": "https://www.goldenflyshop.com/pages/deckers-south-platte",
     "water": null,
-    "conditions": "Rated 3/5. Low water and heavy weed make it technical. Tiny bugs with small attractors; fish subtle drop-offs. Browns staging to spawn.",
+    "conditions": "Very low releases from Cheesman, but still fishable. Midges are the last hatch of the year, with a sporadic BWO. Nymph tiny flies behind a jig, midge larva or egg on small tippet with excellent drifts; mid-day midge hatches are the best dry-fly chance.",
     "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Sunny Side Up",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Otter's Embryo Egg",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jig Fullback Napoleon",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jig Hot Butt Hare",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Irish Ale Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Red Ale Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Black Beauty",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hilbert's Day Saver Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tungsten Zebra Midge",
+      "size": null,
+      "color": null
+     },
      {
       "type": "Dry",
       "pattern": "Mole Fly",
@@ -350,97 +410,19 @@
      },
      {
       "type": "Dry",
-      "pattern": "Morgan's Para Midge",
+      "pattern": "Morgan's Para-Midge",
       "size": null,
       "color": null
      },
      {
       "type": "Dry",
-      "pattern": "Parachute Adams",
+      "pattern": "Hi-Vis Parachute Midge",
       "size": null,
       "color": null
      },
      {
       "type": "Dry",
-      "pattern": "Biot Sparkle Dun",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Keller's Rocky Mountain Mint",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Quigley's Hackle Stacker",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Carlson's Olive Haze",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Juan's Bling Midge 2.0",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Black Beauty",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Boroff's Foamie Homie",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Hare's Ear",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Tungsten BH Flashback Pheasant Tail",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Dorsey's UV Scud",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Hilbert's Day Saver May",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Juan's Slim Shady",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Krueger's Clear Choice May",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Frenchdipity",
+      "pattern": "Griffith's Gnat",
       "size": null,
       "color": null
      },
@@ -920,10 +902,10 @@
    },
    {
     "shop": "Breckenridge Outfitters",
-    "date": "2026-11-23",
+    "date": "2026-12-07",
     "url": "https://fishingreports.orvis.com/west/colorado/blue-river",
-    "water": null,
-    "conditions": "Fishing well below Dillon Dam and north of Silverthorne. Via the Orvis report page.",
+    "water": "50°F",
+    "conditions": "Water low below Dillon Dam and getting low in Breckenridge; high below Green Mountain Reservoir. Fishing well below the dam and north of Silverthorne: nymph there, best 8 am–1 pm. Via the Orvis report page.",
     "flies": [
      {
       "type": "Nymph",
@@ -1213,10 +1195,10 @@
    },
    {
     "shop": "Sunrise Anglers",
-    "date": "2026-11-24",
+    "date": "2026-12-01",
     "url": "https://fishingreports.orvis.com/west/colorado/boulder-creek",
-    "water": null,
-    "conditions": "Flows below Gross ideal. Via the Orvis report page.",
+    "water": "46°F",
+    "conditions": "Entering winter; the canyon will start to freeze in colder weather. Midges, Baetis and Mysis. Fish from sun-up through the warmest part of the day: nymph rig, dries with droppers in pockets, high-stick tight holes; smaller browns will rise. Via the Orvis report page.",
     "flies": [
      {
       "type": "Nymph",
@@ -1252,7 +1234,7 @@
       "type": "Nymph",
       "pattern": "\"It\" bug",
       "size": "#16",
-      "color": null
+      "color": "dull"
      },
      {
       "type": "Dry",
@@ -2086,11 +2068,71 @@
    },
    {
     "shop": "Golden Fly Shop",
-    "date": "2026-11-20",
+    "date": "2026-12-07",
     "url": "https://www.goldenflyshop.com/pages/south-platte-dream-stream",
     "water": null,
-    "conditions": "Rated 3/5. Crowded. Kokanee dying off: worms, eggs and bright perdigons through the pods. Midges and BWOs hatching. Browns staging: avoid redds.",
+    "conditions": "Flows decent for the season but not high; they usually drop to about half, around 80 cfs. Lake-run fish are nearly gone, so numbers are low. Midges are the last hatch, with a sporadic BWO: nymph small bugs behind a jig, midge larva or egg, and watch for mid-day midge hatches.",
     "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Sunny Side Up",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Otter's Embryo Egg",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jig Fullback Napoleon",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jig Hot Butt Hare",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Irish Ale Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Red Ale Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Black Beauty",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hilbert's Day Saver Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tungsten Zebra Midge",
+      "size": null,
+      "color": null
+     },
      {
       "type": "Dry",
       "pattern": "Mole Fly",
@@ -2117,97 +2159,19 @@
      },
      {
       "type": "Dry",
-      "pattern": "Morgan's Para Midge",
+      "pattern": "Morgan's Para-Midge",
       "size": null,
       "color": null
      },
      {
       "type": "Dry",
-      "pattern": "Parachute Adams",
+      "pattern": "Hi-Vis Parachute Midge",
       "size": null,
       "color": null
      },
      {
       "type": "Dry",
-      "pattern": "Biot Sparkle Dun",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Keller's Rocky Mountain Mint",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Quigley's Hackle Stacker",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Carlson's Olive Haze",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Juan's Bling Midge 2.0",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Black Beauty",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Boroff's Foamie Homie",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Hare's Ear",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Tungsten BH Flashback Pheasant Tail",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Dorsey's UV Scud",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Hilbert's Day Saver May",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Juan's Slim Shady",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Jake's Double Bead Rib Worm",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Otter's Soft Milking Egg",
+      "pattern": "Griffith's Gnat",
       "size": null,
       "color": null
      },
@@ -2669,10 +2633,10 @@
    },
    {
     "shop": "Sunrise Anglers",
-    "date": "2026-11-24",
+    "date": "2026-12-01",
     "url": "https://fishingreports.orvis.com/west/colorado/big-thompson",
     "water": "40°F",
-    "conditions": "Under Lake Estes: midges, dead eggs, small scuds and soft hackles; odd Baetis hatch. Double dries on long leaders in big slicks, or indicator nymph. Via the Orvis report page.",
+    "conditions": "Adams Tunnel flow back up to about 550 cfs. Below Lake Estes: midges, Baetis and dead eggs, plus small scuds and soft hackles; odd Baetis hatch. Double dries on long leaders in big slicks, or indicator nymph. Via the Orvis report page.",
     "flies": [
      {
       "type": "Nymph",
@@ -2987,5 +2951,5 @@
    }
   ]
  },
- "checked": "2026-12-07T21:29:47-07:00"
+ "checked": "2026-12-08T13:54:20-07:00"
 }
