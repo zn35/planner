@@ -352,7 +352,7 @@ tr.toprow td:first-child{padding-left:10px}
 <li><b>Percentile bar:</b> where the latest flow sits among every daily flow within a week either side of today's date over the last 20 years. Shaded = 10th to 90th percentile, tick = median, dot = now. Rebuilt every Monday and Thursday from USGS and DWR daily records.</li>
 <li><b>Steady / changed:</b> how long the flow has stayed within 10% of the latest reading. A change of 10% or more in the last 24 hours shows as an arrow with the percent. The line below gives the change over 24, 48 and 72 hours.</li>
 <li><b>Bad readings:</b> zero or negative values, and one or two readings that jump to 3× (or below a third of) the level on both sides and then snap back, are hidden and counted. A real release change lasts, so it is never hidden.</li>
-<li><b>Daily high trend:</b> the chosen day's high (its warmest hour, from the forecast source shown on the chart) against the average high of the 2 days just before it, which are named on the card and shaded grey on the small line. ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”. Yesterday's high comes from Open-Meteo's daily record, since the charts start today.</li>
+<li><b>Daily high trend:</b> the chosen day's high against the average high of the 2 days just before it, which are named on the card and shaded grey on the small line. Every high is worked out the same way as the numbers on the card above it: the warmest hour inside the fishing window (or inside the hours shown, with no window), from the forecast source shown on the chart. So the chosen day's high is always the top of the card's range, and the earlier days' highs are what their own cards show when you pick them. Past days use the same models' hourly values from Open-Meteo (best match stands in for the NWS office forecast, which has no past hours). ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
 </ul>
 </details>
 
@@ -455,11 +455,13 @@ function omURL(hourly, models){
   if (models) p.set('models', models);
   return 'https://api.open-meteo.com/v1/forecast?' + p.toString();
 }
-// Daily highs for the last 3 days and the next 8, for the "daily high trend" row.
-function omDailyURL(){
+// Hourly temperature for the last 3 days from the same models as the charts, so the "daily high trend"
+// can compare the chosen day with past days on exactly the same basis (same source, same hours).
+function omPastURL(){
   const p = new URLSearchParams({
     latitude: WX.map(r=>r.lat).join(','), longitude: WX.map(r=>r.lon).join(','),
-    daily:'temperature_2m_max', temperature_unit:'fahrenheit', timezone:'America/Denver', past_days:'3', forecast_days:'8'});
+    hourly:'temperature_2m', models: Object.values(OM_MODELS).join(',')+',best_match',
+    temperature_unit:'fahrenheit', timezone:'America/Denver', past_days:'3', forecast_days:'1'});
   return 'https://api.open-meteo.com/v1/forecast?' + p.toString();
 }
 // Hide bad gauge readings: zero or negative values, and isolated runs of one or two readings that sit
@@ -499,7 +501,7 @@ async function loadLive(){
   const [bmR, mdR, dxR, dwR, ...usRs] = await Promise.allSettled([
     getJSON(omURL('temperature_2m,dew_point_2m,cloud_cover,shortwave_radiation,wind_speed_10m,wind_gusts_10m,pressure_msl,precipitation_probability')),
     getJSON(omURL('temperature_2m,dew_point_2m,cloud_cover,wind_speed_10m,wind_gusts_10m', Object.values(OM_MODELS).join(','))),
-    getJSON(omDailyURL()),
+    getJSON(omPastURL()),
     getJSON(`https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrytimeserieshour/?format=json&parameter=DISCHRG&fields=abbrev,measDate,measValue&abbrev=${dwrIds.join(',')}&startDate=${pad2(f0.getMonth()+1)}/${pad2(f0.getDate())}/${f0.getFullYear()}`),
     ...usgsRivers.map(r => getJSON(usgsURL(r.gauge.id)))
   ]);
@@ -551,10 +553,11 @@ async function loadLive(){
     let nws = null;
     if (nwsR[li].status==='fulfilled'){ const pr = nwsR[li].value.properties || {};
       nws = Object.assign(nwsHourly(pr, T0l, N), {office: NWS_OFFICE[pr.gridId] || pr.gridId || 'NWS', updated: pr.updateTime || null}); }
-    const dd = dxA && dxA[li] && dxA[li].daily;
-    const dmax = dd ? {d: dd.time, v: (dd.temperature_2m_max||[]).map(x=>x==null?null:+x)} : null;
+    const ph = dxA && dxA[li] && dxA[li].hourly;
+    const tp = ph && ph.time ? {start: ph.time[0], m: Object.fromEntries(Object.entries(Object.assign({}, OM_MODELS, {bm:'best_match'}))
+      .map(([m, om]) => [m, g(ph, 'temperature_2m_'+om).slice(0, ph.time.length)]))} : null;
     const fc = cleanFlow(meanArr(g0.id));
-    return {id:r.id, name:r.name, sub:r.sub, bm, nbm, ens, nws, hrrrw:{ws:ens.hrrr.ws, wg:ens.hrrr.wg}, dmax,
+    return {id:r.id, name:r.name, sub:r.sub, bm, nbm, ens, nws, hrrrw:{ws:ens.hrrr.ws, wg:ens.hrrr.wg}, tp,
       flow:{gauge: g0.label + (has(g0.id) ? '' : ' (unavailable right now)'), v: fc.v, bad: fc.bad, src: g0.id}};
   });
   return {start: timesStr[0], pulled: localStamp(now), flowStart: localStamp(f0), status, locs};
@@ -1039,22 +1042,38 @@ function flowInfo(L){
   if (L.flow.bad) out += `<small>${L.flow.bad} bad reading${L.flow.bad>1?'s':''} hidden</small>`;
   return {html: out, compact: `<b>${esc(Math.round(now))} cfs</b> <small>${H && H.pct!=null ? esc(ordinal(H.pct))+' pct · ' : ''}</small>${chip}`};
 }
-// Daily high trend: a day is warming or cooling when its high is 6°F or more above or below the average of the 3 days before.
+// Daily high trend: a day is warming or cooling when its high is 6°F or more above or below the average of the 2 days before.
 const TREND_F = 6;
 // Daily high for a day: the highest hour of that day in the forecast source shown on the chart (so it matches the
 // temperature chart); days before the chart starts come from Open-Meteo's daily high (best match).
-function dayHigh(L, key, X, j){
-  const hs = []; for (let i=0;i<times.length;i++) if (times[i].toDateString()===key){ const y = raw(L,S.src,'t',i); if (y!=null) hs.push(y); }
-  if (hs.length >= 18) return Math.max(...hs);
-  return X && X.v[j]!=null ? X.v[j] : null;
-}
+// Hourly temperature for any day: the chart's own hours when the day is on the chart, otherwise the past-days
+// pull (same models, same way of combining them). The NWS office forecast has no past hours: best match stands in.
+function pastT(L, j){ const P = L.tp.m, src = S.src;
+  if (src==='ens') return median(Object.keys(MODELS).map(m => P[m] ? P[m][j] : null));
+  if (src in MODELS || src==='nbm') return P[src] ? P[src][j] : null;
+  return P.bm ? P.bm[j] : null; }
+function dayHours(L, key){ const out = [];
+  for (let i=0;i<times.length;i++) if (times[i].toDateString()===key) out.push({h: times[i].getHours(), v: raw(L,S.src,'t',i)});
+  if (!out.length && L.tp){ const T = new Date(L.tp.start + ':00'), n = (L.tp.m.bm||[]).length;
+    for (let j=0;j<n;j++){ const t = new Date(T.getTime() + j*3600e3); if (t.toDateString()===key) out.push({h: t.getHours(), v: pastT(L,j)}); } }
+  return out; }
+// The day's high on the same basis as the card above it: the warmest hour inside the fishing window
+// (or, with no window, inside the hours shown on the charts). Needs every one of those hours.
+const hrOK = h => h>=S.h0 && h<=S.h1 && (!hasHL() || (h*60>=S.w0 && h*60<S.w1));
+function dayHigh(L, key){
+  const hs = dayHours(L, key).filter(x => hrOK(x.h)), ys = hs.map(x=>x.v).filter(y=>y!=null);
+  const need = Array.from({length:24},(_,h)=>h).filter(hrOK).length;
+  return need && ys.length >= need ? Math.max(...ys) : null; }
+const hiBasis = () => hasHL() ? `${fmtM(S.w0)}–${S.w1>=1440?'midnight':fmtM(S.w1)}` : (S.h0===0 && S.h1===23 ? 'all day' : `${fmtM(S.h0*60)}–${fmtM((S.h1+1)*60)}`);
 // Daily high trend for one day: its high against the average high of the 2 days just before it.
 const TREND_N = 2;
 function trendInfo(L, dk){
-  const X = L.dmax; if (!X || !X.d) return null;
-  const ds = X.d.map(d => new Date(d+'T12:00:00')), today = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate(), 12);
-  const H = ds.map((d,q) => dayHigh(L, d.toDateString(), X, q));
-  const j = ds.findIndex(d => d.toDateString()===dk); if (j<0 || H[j]==null) return null;
+  const keys = []; const add = d => { const k = d.toDateString(); if (!keys.includes(k)) keys.push(k); };
+  if (L.tp){ const T = new Date(L.tp.start + ':00'), n = (L.tp.m.bm||[]).length; for (let j=0;j<n;j+=1) add(new Date(T.getTime()+j*3600e3)); }
+  times.forEach(add);
+  const ds = keys.map(k => new Date(k)), today = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+  const H = keys.map(k => dayHigh(L, k));
+  const j = keys.indexOf(dk); if (j<0 || H[j]==null) return null;
   const W=200, Hh=30, vals = H.filter(v=>v!=null), lo=Math.min(...vals), hi=Math.max(...vals), sp=Math.max(hi-lo, 8);
   const xy = q => [4 + q*(W-8)/(H.length-1), 4 + (Hh-8)*(1-(H[q]-lo)/sp)];
   const seg = (a,b) => H.slice(a,b+1).map((v,q)=>v==null?null:xy(a+q)).filter(Boolean).map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');
@@ -1066,12 +1085,13 @@ function trendInfo(L, dk){
   const [x,y] = xy(j); svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${COL[L.id]}"/></svg>`;
   const v = Math.round(H[j]), dn = DOW[ds[j].getDay()];
   const prev = j>=TREND_N ? H.slice(j-TREND_N, j) : [];
-  if (prev.length<TREND_N || prev.some(q=>q==null)) return {html: svg + `<div class="tr">${dn} high <b>${v}°</b></div>`, compact: `${dn} high <b>${v}°</b>`};
-  const avg = prev.reduce((a,b)=>a+b,0)/TREND_N, dl = H[j]-avg, r = Math.abs(Math.round(dl));
+  if (prev.length<TREND_N || prev.some(q=>q==null)) return {html: `<div class="tr" style="opacity:.75">Highs, ${esc(hiBasis())}</div>` + svg + `<div class="tr">${dn} high <b>${v}°</b></div>`, compact: `${dn} high <b>${v}°</b>`};
+  const pr = prev.map(Math.round), avg = pr.reduce((a,b)=>a+b,0)/TREND_N, r = Math.abs(v-Math.round(avg)), dl = (v>=Math.round(avg)?1:-1)*r;  // from the rounded numbers shown, so the text adds up
   const base = prev.map((q,i)=>DOW[ds[j-TREND_N+i].getDay()]+' '+Math.round(q)+'°').join(', ');
-  const tag = dl>=TREND_F ? `<span class="u">↑ ${r}° warmer</span> than` : dl<=-TREND_F ? `<span class="d">↓ ${r}° colder</span> than` : `→ about the same (${r===0?'±':dl>0?'+':'−'}${r}°) as`;
-  const txt = `${dn} high <b>${v}°</b> · ${tag} ${base} (avg ${Math.round(avg)}°)`;
-  return {html: svg + `<div class="tr">${txt}</div>`, compact: txt};
+  const tag = r>0 && dl>=TREND_F ? `<span class="u">↑ ${r}° warmer</span> than` : dl<=-TREND_F ? `<span class="d">↓ ${r}° colder</span> than` : `→ about the same (${r===0?'±':dl>0?'+':'−'}${r}°) as`;
+  const txt = `${dn} high <b>${v}°</b> · ${tag} ${base} (their average ${Math.round(avg)}°)`;
+  const lab = `<div class="tr" style="opacity:.75">Highs, ${esc(hiBasis())}</div>`;
+  return {html: lab + svg + `<div class="tr">${txt}</div>`, compact: txt};
 }
 // One card per river above each chart: the latest flow with its history and trend, or the weather average
 // (lowest–highest hour) for the summarized days and hours.
