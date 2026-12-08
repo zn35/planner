@@ -130,6 +130,21 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--grid);text-align:right;whit
 th:first-child,td:first-child{text-align:left}
 thead th{border-bottom:2px solid var(--rule);font-size:13px}
 td small{color:var(--ink2)}
+/* summary: flow vs. history, flow change, daily high trend */
+.fx{display:inline-block;text-align:left;width:190px;white-space:normal;vertical-align:top}
+.fx small{display:block;line-height:1.35;margin-top:2px}
+.pbar{position:relative;height:6px;border-radius:3px;background:var(--grid);margin:7px 0 3px}
+.pband{position:absolute;left:10%;width:80%;top:0;height:6px;border-radius:3px;background:light-dark(#cfe0f6,#23416a)}
+.pmed{position:absolute;left:50%;top:-3px;width:2px;height:12px;margin-left:-1px;background:var(--ink2)}
+.pdot{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);box-sizing:border-box}
+.fchip{display:inline-block;font-size:12px;line-height:18px;height:auto;min-height:0;padding:1px 7px;border:0;border-radius:2px;margin-top:6px;white-space:nowrap;font-weight:400}
+.tr{font-size:12.5px;line-height:1.6;color:var(--ink2)}.tr b{font-weight:600;color:var(--ink)}.tr .u{color:light-dark(#b42318,#f39a90)}.tr .d{color:light-dark(#1a5aa6,#8dbaf2)}
+.fchip.ok{background:light-dark(#e1f3ea,#12301f);color:light-dark(#0b6b47,#7cd8ae)}
+.fchip.chg{background:light-dark(#fdecd9,#3a2614);color:light-dark(#99470a,#f2a35e)}
+.fchip.mute{background:var(--grid);color:var(--ink2)}
+.fchip.up{background:light-dark(#fde4e1,#3b1a17);color:light-dark(#a3231a,#f39a90)}
+.fchip.dn{background:light-dark(#e0ecfb,#172a45);color:light-dark(#1a5aa6,#8dbaf2)}
+.spark{display:block;width:190px;height:30px;margin-top:2px}
 h3{font-size:22px;font-stretch:112%;font-weight:800;margin:40px 0 0;border-top:3px solid var(--rule);padding-top:12px}
 .scroll{overflow-x:auto}
 .tag{margin:2px 0 6px;color:var(--ink2);font-size:15px}
@@ -266,7 +281,7 @@ tr.toprow td:first-child{padding-left:10px}
 <div class="scroll"><table id="sum"></table></div>
 
 <h3 id="sec-flies">Fly shop reports</h3>
-<p class="notes" id="flynote">The latest report from each local fly shop, one river at a time (the tabs follow the rivers selected at the top). The first row shows the flies listed by the most shops for each type; below it, each row is a shop with its report date, conditions and recommended flies. A badge like 3/4 means three of the four shops list that fly. Tap a shop's name for the full report.</p>
+<p class="notes" id="flynote">The latest report from each local fly shop, one river at a time (the tabs follow the rivers selected at the top). The first row shows the flies listed by the most shops for each type; below it, each row is a shop with its report date, conditions and recommended flies. A badge like 3/4 means three of the four shops list that fly. Tap a shop's name for the full report. <span id="flychk"></span></p>
 <div class="flyctl" id="flyctl"></div>
 <div id="flies"></div>
 
@@ -281,7 +296,7 @@ tr.toprow td:first-child{padding-left:10px}
 <tr><td>Dream Stream</td><td>DWR PLAHARCO, below Spinney Dam</td><td>Own point</td></tr>
 <tr><td>Blue below Dillon</td><td>USGS 09050700, Silverthorne</td><td>Own point</td></tr>
 <tr><td>Williams Fork</td><td>USGS 09038500, below the reservoir</td><td>Own point</td></tr>
-<tr><td>Pueblo tailwater</td><td>DWR ARKPUECO, below Pueblo Dam</td><td>Own point</td></tr>
+<tr><td>Pueblo tailwater</td><td>USGS 07099970, Moffat Street in Pueblo (backup: DWR ARKPUECO below the dam)</td><td>Own point</td></tr>
 <tr><td>South Boulder Creek</td><td>DWR BOCBGRCO, below Gross Dam<sup>2</sup></td><td>Own point</td></tr>
 <tr><td>Big Thompson</td><td>DWR BTBLESCO, below Olympus Dam</td><td>Own point</td></tr>
 </tbody></table>
@@ -317,10 +332,19 @@ tr.toprow td:first-child{padding-left:10px}
 </ul>
 </details>
 
+<details><summary>Flow and temperature context in the summary</summary>
+<ul class="notes">
+<li><b>Percentile bar:</b> where the latest flow sits among every daily flow within a week either side of today's date over the last 20 years. Shaded = 10th to 90th percentile, tick = median, dot = now. Rebuilt weekly from USGS and DWR daily records.</li>
+<li><b>Steady / changed:</b> how long the flow has stayed within 10% of the latest reading. A change of 10% or more in the last 24 hours shows as an arrow with the percent. The line below gives the change over 24, 48 and 72 hours.</li>
+<li><b>Bad readings:</b> zero or negative values, and one or two readings that jump to 3× (or below a third of) the level on both sides and then snap back, are hidden and counted. A real release change lasts, so it is never hidden.</li>
+<li><b>Daily high trend:</b> each day's forecast high against the average of the 3 days before; ↑ or ↓ when the gap is 6°F or more. Grey = past days. From Open-Meteo's best-match forecast, whatever the forecast source above.</li>
+</ul>
+</details>
+
 <details><summary>Fly shop reports</summary>
 <ul class="notes">
 <li>From each shop's own published report: Flies &amp; Lies, Angler's Covey, Blue Quill Angler, Golden Fly Shop, Royal Gorge Anglers, Cutthroat Anglers, Front Range Anglers, Breckenridge Outfitters, Sunrise Anglers, and Rocky Mountain Anglers (Big Thompson only).</li>
-<li>Built into this page; a newer fly-reports.json next to the page is used instead if present.</li>
+<li>Checked three times a day, around 10 am, 2 pm and 5 pm: a scheduled job reads each shop's page and updates fly-reports.json next to this page. The copy built into the page is only a fallback.</li>
 <li>Dates are the shop's report date; anything over two weeks old is red. Patterns, sizes and colors are as each shop lists them.</li>
 </ul>
 </details>
@@ -345,7 +369,8 @@ const RIVERS = [
  {id:'blue', name:'Blue below Dillon', sub:'Silverthorne', lat:39.632, lon:-106.071,
   gauge:{src:'usgs', id:'09050700', label:'USGS 09050700 · Blue River below Dillon'}},
  {id:'pueblo', name:'Pueblo tailwater', sub:'Arkansas below Pueblo Dam', lat:38.265, lon:-104.70,
-  gauge:{src:'dwr', id:'ARKPUECO', label:'DWR ARKPUECO · Arkansas below Pueblo Reservoir'}},
+  gauge:{src:'usgs', id:'07099970', label:'USGS 07099970 · Arkansas River at Moffat Street, Pueblo',
+         fallback:{src:'dwr', id:'ARKPUECO', label:'DWR ARKPUECO · Arkansas below Pueblo Dam (backup gauge, ~7 mi upstream)'}}},
  {id:'sbc', name:'South Boulder Creek', sub:'below Gross Reservoir', lat:39.935, lon:-105.335,
   gauge:{src:'dwr', id:'BOCBGRCO', label:'DWR BOCBGRCO · South Boulder Creek below Gross Reservoir'}},
  // wxFrom: use another river's weather (same forecast point); only the flow and fly reports differ.
@@ -415,6 +440,37 @@ function omURL(hourly, models){
   if (models) p.set('models', models);
   return 'https://api.open-meteo.com/v1/forecast?' + p.toString();
 }
+// Daily highs for the last 3 days and the next 8, for the "daily high trend" row.
+function omDailyURL(){
+  const p = new URLSearchParams({
+    latitude: WX.map(r=>r.lat).join(','), longitude: WX.map(r=>r.lon).join(','),
+    daily:'temperature_2m_max', temperature_unit:'fahrenheit', timezone:'America/Denver', past_days:'3', forecast_days:'8'});
+  return 'https://api.open-meteo.com/v1/forecast?' + p.toString();
+}
+// Hide bad gauge readings: zero or negative values, and isolated runs of one or two readings that sit
+// 3x or more above (or below a third of) the level on both sides, when the level before and after agree.
+// A real release change is a step that lasts, so it is never one or two readings that snap straight back.
+function cleanFlow(src){
+  const v = src.slice(); let bad = 0;
+  for (let i=0;i<v.length;i++) if (v[i]!=null && v[i]<=0){ v[i]=null; bad++; }
+  const med = a => { const b=[...a].sort((x,y)=>x-y), m=b.length>>1; return b.length%2 ? b[m] : (b[m-1]+b[m])/2; };
+  for (let guard=0; guard<50; guard++){
+    const idx = v.map((x,i)=>x!=null?i:-1).filter(i=>i>=0); let hit = false;
+    outer: for (let k=0;k<idx.length;k++){
+      for (const L of [1,2]){
+        if (k+L>idx.length) continue;
+        const run = idx.slice(k,k+L), before = idx.slice(Math.max(0,k-6),k).map(i=>v[i]), after = idx.slice(k+L,k+L+6).map(i=>v[i]);
+        if (before.length<2 || after.length<2) continue;
+        const mb = med(before), ma = med(after);
+        if (Math.max(mb,ma)/Math.min(mb,ma) > 1.5) continue;
+        const ref = (mb+ma)/2;
+        if (run.every(i => v[i]>=3*ref || v[i]<=ref/3)){ run.forEach(i=>{ v[i]=null; bad++; }); hit = true; break outer; }
+      }
+    }
+    if (!hit) break;
+  }
+  return {v, bad};
+}
 
 async function loadLive(){
   const status = {};
@@ -424,10 +480,11 @@ async function loadLive(){
   const FNn = Math.floor((now - f0)/3600e3) + 1;
   const usgsRivers = RIVERS.filter(r=>r.gauge.src==='usgs');
   const dwrIds = [...new Set(RIVERS.flatMap(r=>[r.gauge, r.gauge.fallback].filter(g=>g && g.src==='dwr').map(g=>g.id)))];
-  const usgsURL = id => `https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&monitoring_location_id=USGS-${id}&parameter_code=00060&properties=time,value&limit=10000&time=${f0.toISOString().replace('.000','')}/..`;
-  const [bmR, mdR, dwR, ...usRs] = await Promise.allSettled([
+  const usgsURL = id => `https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-${id}&parameter_code=00060&properties=time,value&skipGeometry=true&limit=10000&time=${f0.toISOString().replace('.000','')}/..`;
+  const [bmR, mdR, dxR, dwR, ...usRs] = await Promise.allSettled([
     getJSON(omURL('temperature_2m,dew_point_2m,cloud_cover,shortwave_radiation,wind_speed_10m,wind_gusts_10m,pressure_msl,precipitation_probability')),
     getJSON(omURL('temperature_2m,dew_point_2m,cloud_cover,wind_speed_10m,wind_gusts_10m', Object.values(OM_MODELS).join(','))),
+    getJSON(omDailyURL()),
     getJSON(`https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrytimeserieshour/?format=json&parameter=DISCHRG&fields=abbrev,measDate,measValue&abbrev=${dwrIds.join(',')}&startDate=${pad2(f0.getMonth()+1)}/${pad2(f0.getDate())}/${f0.getFullYear()}`),
     ...usgsRivers.map(r => getJSON(usgsURL(r.gauge.id)))
   ]);
@@ -442,6 +499,7 @@ async function loadLive(){
   const arr = x => Array.isArray(x) ? x : [x];
   const bmA = bmR.status==='fulfilled' ? arr(bmR.value) : null;
   const mdA = mdR.status==='fulfilled' ? arr(mdR.value) : null;
+  const dxA = dxR.status==='fulfilled' ? arr(dxR.value) : null;
   const timesStr = (bmA||mdA)[0].hourly.time;
   const N = timesStr.length, nulls = () => Array(N).fill(null);
   const T0l = new Date(timesStr[0] + ':00');
@@ -478,8 +536,11 @@ async function loadLive(){
     let nws = null;
     if (nwsR[li].status==='fulfilled'){ const pr = nwsR[li].value.properties || {};
       nws = Object.assign(nwsHourly(pr, T0l, N), {office: NWS_OFFICE[pr.gridId] || pr.gridId || 'NWS', updated: pr.updateTime || null}); }
-    return {id:r.id, name:r.name, sub:r.sub, bm, nbm, ens, nws, hrrrw:{ws:ens.hrrr.ws, wg:ens.hrrr.wg},
-      flow:{gauge: g0.label + (has(g0.id) ? '' : ' (unavailable right now)'), v: meanArr(g0.id)}};
+    const dd = dxA && dxA[li] && dxA[li].daily;
+    const dmax = dd ? {d: dd.time, v: (dd.temperature_2m_max||[]).map(x=>x==null?null:+x)} : null;
+    const fc = cleanFlow(meanArr(g0.id));
+    return {id:r.id, name:r.name, sub:r.sub, bm, nbm, ens, nws, hrrrw:{ws:ens.hrrr.ws, wg:ens.hrrr.wg}, dmax,
+      flow:{gauge: g0.label + (has(g0.id) ? '' : ' (unavailable right now)'), v: fc.v, bad: fc.bad, src: g0.id}};
   });
   return {start: timesStr[0], pulled: localStamp(now), flowStart: localStamp(f0), status, locs};
 }
@@ -515,6 +576,23 @@ function retryInBackground(first = 30e3){
       if (el) el.textContent = `couldn't update yet (${n} attempt${n>1?'s':''}, last: ${e.message}); trying again every minute`; setTimeout(go, 60e3); } };
   setTimeout(go, first);
 }
+
+// Flow history (flow-history.json, rebuilt weekly from 20 years of daily flows): for each river, the 0th, 5th, ... 100th
+// percentile of daily flow within ±7 days of each week of the year. Used to place today's flow against history.
+let HIST = null;
+const HISTP = fetch('flow-history.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => { HIST = j; }).catch(() => {});
+function histPct(id, val, date){
+  const R = HIST && HIST.rivers && HIST.rivers[id]; if (!R || val==null) return null;
+  const doy = Math.round((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) - Date.UTC(date.getFullYear(),0,1))/864e5);
+  const row = R.q[Math.min(R.q.length-1, Math.floor(doy/7))], P = HIST.p; if (!row) return null;
+  let pct = null;
+  if (val <= row[0]) pct = 0; else if (val >= row[row.length-1]) pct = 100;
+  else for (let k=1;k<row.length;k++) if (val <= row[k]){ const a=row[k-1], b=row[k];
+    pct = b>a ? P[k-1] + (P[k]-P[k-1])*(val-a)/(b-a) : (P[k-1]+P[k])/2; break; }
+  const at = q => row[P.indexOf(q)];
+  return {pct, p10:at(10), p50:at(50), p90:at(90), years:HIST.years};
+}
+const ordinal = n => { const r = Math.round(n), t = r%100; return r + ((t>10&&t<14) ? 'th' : ({1:'st',2:'nd',3:'rd'}[r%10] || 'th')); };
 
 function boot(D){
 const N = D.locs[0].bm.t.length;
@@ -902,6 +980,62 @@ function legend(){
 
 $('legend').onclick = e => { const b=e.target.closest('[data-f]'); if(!b) return; S.focus = S.focus===b.dataset.f ? null : b.dataset.f; legend(); figs.forEach(drawFig); save(); };
 
+// Flow cell: latest reading, where it sits in 20 years of history for this time of year, and how much it has changed.
+function flowCell(L){
+  const vv = L.flow.v; let i = vv.length-1; while (i>=0 && vv[i]==null) i--;
+  if (i<0) return '<td>–</td>';
+  const now = vv[i], tNow = ftimes[i];
+  let out = `<b>${esc(Math.round(now))} cfs</b> <small style="display:inline">${esc(fmtH(tNow.getHours()))}</small>`;
+  const H = histPct(L.id, now, tNow);
+  if (H && H.pct!=null){
+    const md = tNow.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    out += `<div class="pbar" title="Shaded: 10th–90th percentile (${Math.round(H.p10)}–${Math.round(H.p90)} cfs). Tick: median (${Math.round(H.p50)} cfs). Dot: now."><div class="pband"></div><div class="pmed"></div><div class="pdot" style="left:${Math.max(2,Math.min(98,H.pct)).toFixed(1)}%"></div></div>`
+         + `<small>${esc(ordinal(H.pct))} percentile for ${esc(md)} · median ${esc(Math.round(H.p50))} cfs (${esc(H.years)})</small>`;
+  }
+  // change over the last 24, 48 and 72 hours (nearest good reading within 2 hours)
+  const back = h => { for (let d=0; d<=2; d++){ for (const j of [i-h-d, i-h+d]) if (j>=0 && j<i && vv[j]!=null) return vv[j]; } return null; };
+  const pc = h => { const b = back(h); return b ? (now-b)/b*100 : null; };
+  const c24 = pc(24), c48 = pc(48), c72 = pc(72);
+  const fp = x => x==null ? '–' : (x>=0.5 ? '+' : x<=-0.5 ? '−' : '±') + Math.abs(Math.round(x)) + '%';
+  // how long the flow has stayed within 10% of the latest reading
+  let j0 = i; for (let j=i-1; j>=0; j--){ if (vv[j]==null) continue; if (Math.abs(vv[j]-now)/now > 0.10) break; j0 = j; }
+  const brk = (() => { for (let j=j0-1; j>=0; j--) if (vv[j]!=null) return true; return false; })();
+  const hrs = (tNow - ftimes[j0])/3600e3, dys = Math.floor(hrs/24);
+  let chip;
+  if (!brk) chip = `<span class="fchip ok">Steady ${Math.floor(hrs/24)}+ days</span>`;
+  else if (hrs < 24) chip = (c24!=null && Math.abs(c24) >= 10) ? `<span class="fchip chg">${c24>0?'↑':'↓'} ${Math.abs(Math.round(c24))}% in 24 h</span>`
+                                                           : `<span class="fchip chg">Changed ${Math.max(1,Math.round(hrs))} h ago</span>`;
+  else chip = `<span class="fchip ${dys>=3?'ok':'mute'}" title="Within 10% of the latest reading for ${dys} day${dys>1?'s':''}">Steady ${dys} day${dys>1?'s':''}</span>`;
+  out += `<div>${chip}</div><small>24 h ${fp(c24)} · 48 h ${fp(c48)} · 72 h ${fp(c72)}</small>`;
+  if (L.flow.bad) out += `<small>${L.flow.bad} bad gauge reading${L.flow.bad>1?'s':''} hidden</small>`;
+  return `<td><div class="fx">${out}</div></td>`;
+}
+// Daily high trend: a day is warming or cooling when its high is 6°F or more above or below the average of the 3 days before.
+const TREND_F = 6;
+function trendCell(L, use){
+  const X = L.dmax; if (!X || !X.v.some(v=>v!=null)) return '<td>–</td>';
+  const ds = X.d.map(d => new Date(d+'T12:00:00')), today = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate(), 12);
+  const selDays = new Set(use.map(i => { const t=times[i]; return t.getFullYear()*1e4+t.getMonth()*100+t.getDate(); }));
+  const key = t => t.getFullYear()*1e4+t.getMonth()*100+t.getDate();
+  const delta = j => { const prev = X.v.slice(Math.max(0,j-3), j).filter(v=>v!=null); return (j>=3 && prev.length===3 && X.v[j]!=null) ? X.v[j] - prev.reduce((a,b)=>a+b,0)/3 : null; };
+  // sparkline: grey for past days, colored for today on; dots on the chosen days
+  const W=170, Hh=30, vals = X.v.filter(v=>v!=null), lo=Math.min(...vals), hi=Math.max(...vals), sp=Math.max(hi-lo, 8);
+  const xy = j => [4 + j*(W-8)/(X.v.length-1), 4 + (Hh-8)*(1-(X.v[j]-lo)/sp)];
+  const seg = (a,b) => X.v.slice(a,b+1).map((v,k)=>v==null?null:xy(a+k)).filter(Boolean).map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');
+  const tIdx = ds.findIndex(d => d >= today);
+  let svg = `<svg class="spark" viewBox="0 0 ${W} ${Hh}" aria-hidden="true">`;
+  if (tIdx>0) svg += `<polyline points="${seg(0,tIdx)}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+  svg += `<polyline points="${seg(Math.max(0,tIdx),X.v.length-1)}" fill="none" stroke="${COL[L.id]}" stroke-width="2"/>`;
+  const chosen = [];
+  ds.forEach((d,j) => { if (selDays.has(key(d)) && X.v[j]!=null){ const [x,y]=xy(j); svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${COL[L.id]}"/>`; chosen.push(j); } });
+  svg += '</svg>';
+  const lab = j => { const dl = delta(j), v = Math.round(X.v[j]), dn = DOW[ds[j].getDay()];
+    if (dl==null) return `${dn} <b>${v}°</b>`;
+    const up = dl>=TREND_F, dn2 = dl<=-TREND_F, r = Math.abs(Math.round(dl));
+    return `<span title="${dn}: high ${v}°F, ${dl>=0?'+':'−'}${r}°F vs. the average of the 3 days before">${dn} <b>${v}°</b> ${up?`<span class="u">↑${r}</span>`:dn2?`<span class="d">↓${r}</span>`:`→`}</span>`; };
+  const show = chosen.slice(0,4);
+  return `<td><div class="fx">${svg}<div class="tr">${show.map(lab).join(' · ')}${chosen.length>4?` · +${chosen.length-4} more`:''}</div></div></td>`;
+}
 function summary(){
   const locs = D.locs.filter(L=>S.locs.includes(L.id));
   let use = hasHL() ? sel.filter(inHL) : sel;
@@ -914,8 +1048,11 @@ function summary(){
   let h = '<thead><tr><th>Weather</th>'+locs.map(L=>`<th>${esc(L.name)}</th>`).join('')+'</tr></thead><tbody>';
   const order = VARS.map(v=>v.k).filter(k=>S.vars.includes(k));
   for (const k of order){ const v=VARS.find(x=>x.k===k);
-    if (k==='flow'){ h += `<tr><td>Flow (latest)</td>` + locs.map(L=>{ const vv=L.flow.v; let i=vv.length-1; while(i>=0&&vv[i]==null) i--; if (i<0) return '<td>–</td>';
-        return `<td><b>${esc(Math.round(vv[i]))} cfs</b> <small>${esc(fmtH(ftimes[i].getHours()))}</small></td>`; }).join('') + '</tr>'; continue; }
+    if (k==='flow'){ h += `<tr><td>Flow (latest)</td>` + locs.map(L=>flowCell(L)).join('') + '</tr>'; continue; }
+    if (k==='t'){ h += `<tr><td>${esc(v.name)}</td>` + locs.map(L=>{ const ys=use.map(i=>raw(L,S.src,k,i)).filter(y=>y!=null);
+        if (!ys.length) return '<td>–</td>'; const mean=ys.reduce((x,y)=>x+y,0)/ys.length;
+        return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
+      h += `<tr><td>Daily high trend<br><small>vs. the 3 days before</small></td>` + locs.map(L=>trendCell(L, use)).join('') + '</tr>'; continue; }
     h += `<tr><td>${esc(v.name)}</td>` + locs.map(L=>{ const ys=use.map(i=>raw(L,S.src,k,i)).filter(y=>y!=null);
       if (!ys.length) return '<td>–</td>';
       const mean=ys.reduce((x,y)=>x+y,0)/ys.length;
@@ -926,6 +1063,7 @@ function summary(){
 
 function update(){ renderControls(); sel = selection(); hover=null; legend(); buildCharts(); summary(); save(); FLY.render(S.locs, Object.fromEntries(D.locs.map(L=>[L.id, SW(L.id)]))); }
 update();
+HISTP.then(() => { try { summary(); } catch(e){} });
 }
 // ================= FLY SHOP REPORTS =================
 // Reads fly-reports.json (same folder as this page) and draws one block per selected river:
@@ -943,7 +1081,11 @@ const FLY = (() => {
   const expanded = new Set();   // cells and notes opened with "+ more" (kept until the page reloads)
   const ready = fetch('fly-reports.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null)
     .then(j => { if (j && j.rivers && String(j.updated||'') >= String(BUILTIN.updated||'')) data = j; }).catch(() => {})
-    .finally(() => draw());
+    .finally(() => { const el = document.getElementById('flychk');
+      if (el){ const c = data.checked ? new Date(data.checked) : new Date(String(data.updated)+'T12:00:00');
+        el.textContent = 'Shop pages last checked ' + c.toLocaleDateString('en-US',{month:'short',day:'numeric'}) +
+          (data.checked ? ', ' + c.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}) : '') + '.'; }
+      draw(); });
   const NAMES = {deckers:'Deckers', cheesman:'Cheesman Canyon', elevenmile:'Eleven Mile Canyon', dreamstream:'Dream Stream', blue:'Blue below Dillon', williamsfork:'Williams Fork', pueblo:'Pueblo tailwater', sbc:'South Boulder Creek', bigt:'Big Thompson'};
   function age(d){ const t = new Date(d+'T12:00:00'), n = new Date(); return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate(),12) - t)/864e5); }
   function fmtDate(d){ return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}); }

@@ -1,0 +1,3045 @@
+{
+ "updated": "2026-12-01",
+ "rivers": {
+  "deckers": [
+   {
+    "shop": "Flies & Lies",
+    "date": "2026-11-27",
+    "url": "https://www.flies-n-lies.com/fishing-report",
+    "water": "38–40°F in the mornings",
+    "conditions": "Clear and low. Bite slow until about 9:30–10 am. Midges are the main food, some Baetis on warmer days. Egg bites good in shelves, riffles and lighter pocket water. Browns spawning: watch for redds.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Flash Tail Egg",
+      "size": "#16–18",
+      "color": "cheese or orange"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "BH Hare's Ear",
+      "size": "#20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jedi Master",
+      "size": "#22–24",
+      "color": "olive"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Not Much",
+      "size": "#20–24",
+      "color": "black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Money Midge",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Zebra Midge",
+      "size": "#20",
+      "color": "red"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Disco Midge",
+      "size": "#22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "WD-40",
+      "size": "#22",
+      "color": "brown"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Hackle Wing BWO",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "BH Krystal Bugger",
+      "size": "#10",
+      "color": "black or white"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Mini Peanut Envy",
+      "size": "#10",
+      "color": "cream or olive"
+     }
+    ]
+   },
+   {
+    "shop": "Angler's Covey",
+    "date": "2026-11-25",
+    "url": "https://anglerscovey.com/fishing-locations/south-platte-river-deckers/",
+    "water": null,
+    "conditions": "Moderate winter release, clear. Guide note from Oct 30: slow morning, bite turned on around 1 pm.",
+    "flies": [
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": "#20–22",
+      "color": "brown"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Extended Body BWO",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Ant",
+      "size": "#18–20",
+      "color": "black"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Bionic Ant",
+      "size": "#14",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": "#20",
+      "color": "grey"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": "#18–22",
+      "color": "black, olive or purple"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "CDC RS2",
+      "size": "#20–24",
+      "color": "grey or black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Bling Midge",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Buckskin",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "San Juan Worm",
+      "size": "#12–16",
+      "color": "natural brown"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Mini Dungeon",
+      "size": "#6–8",
+      "color": "yellow or brown"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Slump Buster",
+      "size": "#8–10",
+      "color": "olive or black"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Thin Mint Bugger",
+      "size": "#8–10",
+      "color": null
+     }
+    ]
+   },
+   {
+    "shop": "Blue Quill Angler",
+    "date": "2026-11-18",
+    "url": "https://bluequillangler.com/pages/river-page-deckers",
+    "water": null,
+    "conditions": "Flows up from very low earlier in November. Keep the rig light and avoid weed snags. Pat Dorsey's guide report revised Nov 11.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Black Beauty",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury RS2",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Manhattan Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Chocolate Foam Wing Emerger",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Micro San Juan Worm",
+      "size": "#18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Pat's Rubber Legs",
+      "size": "#10",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Red Larva",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Blood Midge",
+      "size": "#20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Flashback Mercury Black Beauty",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Buckskin",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun (BWO)",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "CDC Biot Trico Comparadun",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun (PMD)",
+      "size": "#18",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Elk Hair Caddis",
+      "size": "#14–16",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Amy's Ant",
+      "size": "#10",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#20–22",
+      "color": null
+     }
+    ]
+   },
+   {
+    "shop": "Golden Fly Shop",
+    "date": "2026-11-20",
+    "url": "https://www.goldenflyshop.com/pages/deckers-south-platte",
+    "water": null,
+    "conditions": "Rated 3/5. Low water and heavy weed make it technical. Tiny bugs with small attractors; fish subtle drop-offs. Browns staging to spawn.",
+    "flies": [
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Galloup's Goober Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Bunny Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Birchell's Hatch Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Morgan's Para Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Biot Sparkle Dun",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Keller's Rocky Mountain Mint",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Quigley's Hackle Stacker",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Carlson's Olive Haze",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Bling Midge 2.0",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Black Beauty",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Boroff's Foamie Homie",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hare's Ear",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tungsten BH Flashback Pheasant Tail",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Dorsey's UV Scud",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hilbert's Day Saver May",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Slim Shady",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Krueger's Clear Choice May",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Frenchdipity",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Jig Slum Lord",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Rowley's Pitching Leech",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Galloup's Barred Micro Dungeon",
+      "size": null,
+      "color": null
+     }
+    ]
+   }
+  ],
+  "pueblo": [
+   {
+    "shop": "Angler's Covey",
+    "date": "2026-11-25",
+    "url": "https://anglerscovey.com/fishing-locations/arkansas-river-pueblo",
+    "water": null,
+    "conditions": "Winter storage flows. Guides (Nov 17): visibility off from lake turnover; eggs, worms and small Baetis working; BWO dries late morning to afternoon. Avoid redds.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Eggs (no pattern named)",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jedi",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Sniper",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": "#20–24",
+      "color": "grey or black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Massacre Midge",
+      "size": "#18–22",
+      "color": "brown"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Silverman Cranefly Larva",
+      "size": "#8",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Black Beauty",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": "#18–22",
+      "color": "black or olive"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "San Juan Worm",
+      "size": "#12–14",
+      "color": "red or brown"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun BWO",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#18–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Tan Elk Hair Caddis",
+      "size": "#16–18",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Stubby Chubby",
+      "size": "#14–18",
+      "color": "light yellow or UV tan"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Amy's Ant",
+      "size": "#14–16",
+      "color": "olive/red"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Mayer's Mini Leech",
+      "size": "#12–14",
+      "color": "black"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Fish Whacker Mini",
+      "size": "#6",
+      "color": "white"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Humdinger",
+      "size": "#2",
+      "color": "brown/tan"
+     }
+    ]
+   },
+   {
+    "shop": "Royal Gorge Anglers",
+    "date": "2026-11-25",
+    "url": "https://www.royalgorgeanglers.com/fishing-reports/arkansas-river-tailwater-report/",
+    "water": null,
+    "conditions": "Stained, about 2 ft visibility. Midges dominant; BWOs on overcast afternoons. Best 9 am–3 pm. Indicator or tight-line nymphing in deeper runs, tailouts and soft seams.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": "#20–22",
+      "color": "black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "BH Emerging Sparkle Caddis Pupa",
+      "size": "#16",
+      "color": "olive"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Slim Shady PMD",
+      "size": "#18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Eggs (no pattern named)",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Aquatic worms (no pattern named)",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Midges, full lifecycle",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Small BWO nymphs",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Caddis larva",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun",
+      "size": "#22",
+      "color": "black"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": "#22",
+      "color": "peacock"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun",
+      "size": "#24",
+      "color": "grey"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Trico Spinner",
+      "size": "#22",
+      "color": "black"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Micro Leech",
+      "size": "#16",
+      "color": "black"
+     }
+    ]
+   }
+  ],
+  "blue": [
+   {
+    "shop": "Cutthroat Anglers",
+    "date": "2026-11-28",
+    "url": "https://www.fishcolorado.com/pages/blue-river-silverthorne",
+    "water": "40°F out of the dam",
+    "conditions": "Low, clear and technical. Mysis near the dam; Baetis and midges #18–24 downstream through town. Sight-fish in town.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Mirror Mysis",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mayer's Mysis",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Pheasant Tail",
+      "size": "#18–22",
+      "color": "natural or black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tungsten Camo JuJu Baetis",
+      "size": "#22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tungsten Split Case Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": "#22–24",
+      "color": "dun or olive"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Smith's Tidbit",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Bling Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Befus Glass Bead Midge",
+      "size": "#22",
+      "color": "grey"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Borroff's Gooey Midge Pupa",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Extended Body BWO",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Matthew's Sparkle Dun BWO",
+      "size": "#22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": "#18–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Umpqua Adult Midge",
+      "size": "#20–24",
+      "color": "dark"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Trailing Shuck Midge",
+      "size": "#22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Antonio's Quill Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Jig Pine Squirrel Leech",
+      "size": null,
+      "color": "brown, black, olive or white"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Crystal Bugger",
+      "size": null,
+      "color": "white"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Thin Mint Bugger",
+      "size": null,
+      "color": null
+     }
+    ]
+   },
+   {
+    "shop": "Front Range Anglers",
+    "date": "2026-11-25",
+    "url": "https://frontrangeanglers.com/pages/blue-river",
+    "water": "45.1°F",
+    "conditions": "Rated 4/5. Fish in deeper holes and runs; sight fishing back in play. Midges and BWOs.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "HDA Variant",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "BTS Mysis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jigged Mysis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Black Beauty",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Barr's Emerger",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "AR's Perdigon",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Poudre Pupa",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS-2",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Lil Bit",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hogan's S&M Nymph",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Bling Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun BWO",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Hanging Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "AR's BWO Adult",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "AR's BWO Emerger",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Ms. Tickle Cripple (BWO)",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Steve's Sipper Dun",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "No See Um Hi Vis BWO",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Film Critic",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Chubby Chernobyl",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Dry Humper",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Hi Viz Beetle",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Baby Gonga",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Sculpzilla",
+      "size": null,
+      "color": null
+     }
+    ]
+   },
+   {
+    "shop": "Breckenridge Outfitters",
+    "date": "2026-11-23",
+    "url": "https://fishingreports.orvis.com/west/colorado/blue-river",
+    "water": null,
+    "conditions": "Fishing well below Dillon Dam and north of Silverthorne. Via the Orvis report page.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "TH Zebra Midge",
+      "size": "#20–24",
+      "color": "black or red"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "WD-40",
+      "size": "#20–24",
+      "color": "black or brown"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "I Can See It Midge",
+      "size": "#20–22",
+      "color": "olive/black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": "#20–24",
+      "color": "olive or gray"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Disco Midge Larva",
+      "size": "#18–22",
+      "color": "red"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mysis Shrimp",
+      "size": "#18–20",
+      "color": "white"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Radiation Baetis",
+      "size": "#18–20",
+      "color": "orange/black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Egg pattern",
+      "size": "#12–14",
+      "color": "pink, orange or yellow"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "BH Woolly Bugger",
+      "size": "#10",
+      "color": "black"
+     }
+    ]
+   },
+   {
+    "shop": "Blue Quill Angler",
+    "date": "2026-11-18",
+    "url": "https://bluequillangler.com/pages/river-page-blue-river",
+    "water": null,
+    "conditions": "Technical and clear: stealth, depth control and drag-free drifts. Fish deeper slots and soft seams. Pat Dorsey's guide report Nov 11.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Dorsey's Mercury Black Beauty",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury RS2",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mysis imitation",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Manhattan Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Baetis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Chocolate Foam Wing Emerger",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Micro San Juan Worm",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Red Larva",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Blood Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Buckskin",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mathew's Sparkle Dun",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": null,
+      "color": null
+     }
+    ]
+   }
+  ],
+  "sbc": [
+   {
+    "shop": "Golden Fly Shop",
+    "date": "2026-11-20",
+    "url": "https://www.goldenflyshop.com/pages/south-boulder-creek-fishing-report",
+    "water": null,
+    "conditions": "Rated 5/5. Midges and BWOs; nymph until a hatch. Browns staging: avoid redds.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Sunny Side Up",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Otter's Embryo Egg",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jig Fullback Napoleon",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hilbert's Sexi Top May",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Boroff's Gooey Midge Pupa",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tungsten Zebra Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Poly Wing RS2",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Crystal Bender",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jig Duracell",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Bling Midge 2.0",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Galloup's Goober Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Bunny Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Comparadun",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Ms. Tickle Cripple",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Zelon Cripple",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Double Stack Chubby",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Donkey Kong Hopper",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Jake's Gulp Beetle",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Jig Slum Lord",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Rowley's Pitching Leech",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Galloup's Barred Micro Dungeon",
+      "size": null,
+      "color": null
+     }
+    ]
+   },
+   {
+    "shop": "Sunrise Anglers",
+    "date": "2026-11-24",
+    "url": "https://fishingreports.orvis.com/west/colorado/boulder-creek",
+    "water": null,
+    "conditions": "Flows below Gross ideal. Via the Orvis report page.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "I Can See It Midge",
+      "size": "#18–24",
+      "color": "black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": "#18–20",
+      "color": "dark"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Soft Hackle",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Prince",
+      "size": "#16–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Pheasant Tail",
+      "size": "#18",
+      "color": "dark"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "\"It\" bug",
+      "size": "#16",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Blue Wing Olive Parachute",
+      "size": "#18",
+      "color": "gray"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": "#18",
+      "color": null
+     }
+    ]
+   },
+   {
+    "shop": "Front Range Anglers",
+    "date": "2026-11-25",
+    "url": "https://frontrangeanglers.com/pages/south-boulder-creek",
+    "water": "Upper 40s°F",
+    "conditions": "Fish more spread out. Start in deeper water with a dry dropper. Wade carefully: slick rocks.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Good Speed Caddis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "AR's Perdigon",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tung Sassi's Solution",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "BTS Mysis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS-2",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Crust Nymph",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Sow Bug",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tung Poudre Pupa",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Poison Tung",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juggernaut Chocolate Baetis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tailwater Tiny",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Remote Control",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "BTS Mayfly",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Lil Bit",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Puparazi",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Steve's Sipper Dun BWO",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Superman Caddis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "AR's BWO Adult",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "AR's BWO Emerger",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Roza's Red Butt Caddis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Grumpy Frumpy",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Film Critic",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Big Boned Caddis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Dry Humper",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "All Season Caddis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "CDC Caddis",
+      "size": null,
+      "color": null
+     }
+    ]
+   }
+  ],
+  "cheesman": [
+   {
+    "shop": "Angler's Covey",
+    "date": "2026-11-25",
+    "url": "https://anglerscovey.com/fishing-locations/south-platte-river-cheesman-canyon/",
+    "water": "Upper 30s°F mornings, low 40s midday",
+    "conditions": "83 cfs, low and very clear. Trout stacked in deep pools, tailouts and troughs. Redds on shallow gravel bars: don't wade them.",
+    "flies": [
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun / Comparadun",
+      "size": "#18–22",
+      "color": "olive"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Organza Trico Spinner",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun (PMD)",
+      "size": "#16–20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute BWO",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Micro Chubby",
+      "size": "#12–16",
+      "color": "cinnamon"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Midge",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Bling Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Split Back PMD",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Massacre Midge",
+      "size": "#20–22",
+      "color": "brown"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "UV Scud",
+      "size": "#16",
+      "color": "orange/olive"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Bloodworm",
+      "size": "#8",
+      "color": "red"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Baby Gonga",
+      "size": null,
+      "color": "black"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Woolly Bugger",
+      "size": "#8–10",
+      "color": "olive or black"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Pine Squirrel Leech",
+      "size": "#10–12",
+      "color": "natural tan"
+     }
+    ]
+   },
+   {
+    "shop": "Flies & Lies",
+    "date": "2026-11-27",
+    "url": "https://www.flies-n-lies.com/fishing-report",
+    "water": "38–40°F in the mornings",
+    "conditions": "Combined Deckers / Cheesman report. Clear and low. Bite slow until about 9:30–10 am. Midges are the main food, some Baetis on warmer days. Egg bites good in shelves, riffles and lighter pocket water. Browns spawning: watch for redds.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Flash Tail Egg",
+      "size": "#16–18",
+      "color": "cheese or orange"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "BH Hare's Ear",
+      "size": "#20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jedi Master",
+      "size": "#22–24",
+      "color": "olive"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Not Much",
+      "size": "#20–24",
+      "color": "black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Money Midge",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Zebra Midge",
+      "size": "#20",
+      "color": "red"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Disco Midge",
+      "size": "#22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "WD-40",
+      "size": "#22",
+      "color": "brown"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Hackle Wing BWO",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "BH Krystal Bugger",
+      "size": "#10",
+      "color": "black or white"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Mini Peanut Envy",
+      "size": "#10",
+      "color": "cream or olive"
+     }
+    ]
+   },
+   {
+    "shop": "Blue Quill Angler",
+    "date": "2026-11-18",
+    "url": "https://bluequillangler.com/pages/river-page-cheesman-canyon-1",
+    "water": null,
+    "conditions": "About 80–82 cfs: low and technical but recovered from early-November cuts. Clear, steady midges, some Baetis. Pat Dorsey's guide report revised Nov 11.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Black Beauty",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury RS2",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Manhattan Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Chocolate Foam Wing Emerger",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Micro San Juan Worm",
+      "size": "#18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Red Larva",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Blood Midge",
+      "size": "#20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Flashback Mercury Black Beauty",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Buckskin",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun (BWO)",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "CDC Biot Trico Comparadun",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun (PMD)",
+      "size": "#18",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Elk Hair Caddis",
+      "size": "#14–16",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Amy's Ant",
+      "size": "#10",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#20–22",
+      "color": null
+     }
+    ]
+   }
+  ],
+  "elevenmile": [
+   {
+    "shop": "Angler's Covey",
+    "date": "2026-11-25",
+    "url": "https://anglerscovey.com/fishing-locations/south-platte-river-elevenmile-canyon/",
+    "water": "Upper 30s°F mornings",
+    "conditions": "103 cfs, very clear. Higher winter flow spreads fish into feeding lanes with deep cover. Redds on shallow gravel: target fish in deeper water.",
+    "flies": [
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#20–26",
+      "color": "natural"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": "#20–22",
+      "color": "olive or brown"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Organza Trico Spinner",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun BWO",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sprout Midge",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Bionic Ant",
+      "size": "#16",
+      "color": "black or brown"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Black Beauty / Mercury Midge",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Rainbow Warrior",
+      "size": "#18–22",
+      "color": "silver or red"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Flashback Pheasant Tail",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "San Juan Worm",
+      "size": "#12–16",
+      "color": "tan or brown"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Barr's Emerger (BWO)",
+      "size": "#20",
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Mini Dungeon",
+      "size": "#6–8",
+      "color": "olive or black"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Mayer's Mini Leech",
+      "size": "#14–16",
+      "color": "black, olive or brown"
+     }
+    ]
+   },
+   {
+    "shop": "Blue Quill Angler",
+    "date": "2026-11-18",
+    "url": "https://bluequillangler.com/pages/river-page-11-mile-canyon",
+    "water": null,
+    "conditions": "Clear, low-to-moderate release; trout getting selective, favor deeper lanes. Midges and Baetis nymphs; some BWOs on overcast afternoons. Pat Dorsey's guide report revised Nov 11 (83 cfs then).",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Black Beauty",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury RS2",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Manhattan Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Chocolate Foam Wing Emerger",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Micro San Juan Worm",
+      "size": "#18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Red Larva",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Blood Midge",
+      "size": "#20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Flashback Mercury Black Beauty",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Buckskin",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Improved Sparkle Dun BWO",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "CDC Biot Trico Comparadun",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Elk Hair Caddis",
+      "size": "#14–16",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#20–22",
+      "color": null
+     }
+    ]
+   },
+   {
+    "shop": "Royal Gorge Anglers",
+    "date": "2026-11-25",
+    "url": "https://fishingreports.orvis.com/west/colorado/south-platte-river-11-mile-canyon",
+    "water": "38°F",
+    "conditions": "Tip of the week: don't forget the dry flies. Via the Orvis report page.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": "#20–22",
+      "color": "black"
+     },
+     {
+      "type": "Dry",
+      "pattern": "PMD Thorax Dun",
+      "size": "#22",
+      "color": null
+     }
+    ]
+   }
+  ],
+  "dreamstream": [
+   {
+    "shop": "Angler's Covey",
+    "date": "2026-11-25",
+    "url": "https://anglerscovey.com/fishing-locations/south-platte-river-dream-stream/",
+    "water": null,
+    "conditions": "112 cfs. Reservoir turnover has stained the water; trout holding in softer, slower water and deep bank shelves. Browns spawning on shallow gravel: stay off it.",
+    "flies": [
+     {
+      "type": "Dry",
+      "pattern": "Para Midge",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "\"Greased\" RS2",
+      "size": "#18–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Hackle Stacker",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Micro Chubby",
+      "size": "#14–16",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Juan's 180 Degree Trico",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Bling Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tungsten Bead Pheasant Tail",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Manhattan Midge",
+      "size": "#18–22",
+      "color": "red"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Massacre Midge",
+      "size": "#20–22",
+      "color": "brown"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Barr's Emerger (BWO)",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Baby Gonga",
+      "size": null,
+      "color": "black"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Flatliner",
+      "size": null,
+      "color": "white"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Slump Buster",
+      "size": null,
+      "color": "olive"
+     }
+    ]
+   },
+   {
+    "shop": "Golden Fly Shop",
+    "date": "2026-11-20",
+    "url": "https://www.goldenflyshop.com/pages/south-platte-dream-stream",
+    "water": null,
+    "conditions": "Rated 3/5. Crowded. Kokanee dying off: worms, eggs and bright perdigons through the pods. Midges and BWOs hatching. Browns staging: avoid redds.",
+    "flies": [
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Galloup's Goober Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Bunny Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Birchell's Hatch Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Morgan's Para Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Biot Sparkle Dun",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Keller's Rocky Mountain Mint",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Quigley's Hackle Stacker",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Carlson's Olive Haze",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Bling Midge 2.0",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Black Beauty",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Boroff's Foamie Homie",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hare's Ear",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tungsten BH Flashback Pheasant Tail",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Dorsey's UV Scud",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hilbert's Day Saver May",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Slim Shady",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jake's Double Bead Rib Worm",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Otter's Soft Milking Egg",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Blanco's Heisenberg",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Dolly Llama",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Galloup's Butt Slump",
+      "size": null,
+      "color": null
+     }
+    ]
+   },
+   {
+    "shop": "Blue Quill Angler",
+    "date": "2026-11-18",
+    "url": "https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream",
+    "water": null,
+    "conditions": "About 97–98 cfs below Spinney, clear, cold mornings, heavy pressure. Trout in deeper bends, undercuts and soft seams; avoid redds. Pat Dorsey's guide report revised Nov 11.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Mercury RS2",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hot Tail Flash Egg",
+      "size": "#16–18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Pheasant Tail",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Chocolate Foam Wing Emerger",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Red Larva",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Blood Midge",
+      "size": "#20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "San Juan Worm",
+      "size": "#16",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Flashback Mercury Black Beauty",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Buckskin",
+      "size": "#18",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mathew's Sparkle Dun",
+      "size": "#20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "CDC Biot Trico Comparadun",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Pine Squirrel Leech",
+      "size": "#10",
+      "color": null
+     }
+    ]
+   }
+  ],
+  "williamsfork": [
+   {
+    "shop": "Cutthroat Anglers",
+    "date": "2026-11-28",
+    "url": "https://fishcolorado.com/pages/williams-fork-river",
+    "water": "40s°F",
+    "conditions": "17–20 cfs, clear, just above the winter minimum; the shop suggests fishing elsewhere for now. Browns spawning: stay off redds.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Beadhead Pheasant Tail",
+      "size": "#16–20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Pheasant Tail",
+      "size": "#18–22",
+      "color": "natural"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Foam Wing Emerger",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Poison Tung",
+      "size": "#18–20",
+      "color": "green/black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tungsten Juju Baetis",
+      "size": "#18–22",
+      "color": "natural"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": "#18–22",
+      "color": "gray"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Pure Midge",
+      "size": "#18–22",
+      "color": "black or cream"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "WD-40",
+      "size": "#18–24",
+      "color": "grey"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#12–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute BWO",
+      "size": "#16–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Quigley's Hackle Stacker BWO",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Solitude Midge",
+      "size": "#18–22",
+      "color": "olive"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Brook Sprouts Midge",
+      "size": "#20–24",
+      "color": "black or grey"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Trailing Shuck Midge",
+      "size": "#20–24",
+      "color": "dark"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Mini Dungeon or Mini Gonga",
+      "size": null,
+      "color": "trout colors"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Beadhead Mini Leech",
+      "size": null,
+      "color": "black or olive"
+     }
+    ]
+   },
+   {
+    "shop": "Blue Quill Angler",
+    "date": "2026-11-18",
+    "url": "https://bluequillangler.com/pages/river-page-williams-fork",
+    "water": null,
+    "conditions": "Conservation concern: releases cut hard in early November (18–27 cfs) while browns spawn. The shop advises not fishing it until flows come back up. Flies are from Pat Dorsey's Nov 11 report.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Pheasant Tail",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Micro San Juan Worm",
+      "size": "#18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hot Tail Flash Egg",
+      "size": "#16",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Buckskin",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Sparkle Wing RS2",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Pat's Midge",
+      "size": "#22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Chocolate Foam Wing Emerger",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun",
+      "size": "#18–20",
+      "color": null
+     }
+    ]
+   }
+  ],
+  "bigt": [
+   {
+    "shop": "Front Range Anglers",
+    "date": "2026-11-25",
+    "url": "https://frontrangeanglers.com/pages/big-thompson-river",
+    "water": "Low 40s°F",
+    "conditions": "Rated 4/5. 23 cfs, light stain. Target spots with morning sun in the canyon; midge and nymph bite. Midges, BWOs and some terrestrials.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "BTS Mayfly",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS-2",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Zebra Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tailwater Sow Bug",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "AR's Spanish Bullet",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Lil Bit",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tung Stud",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Thin Mint",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juggernaut Chocolate Baetis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hogan's S&M Nymph",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Chubby Chernobyl",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Flying Ant",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Rosen Para Beetle",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Hi Viz Quill Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "No See Um Hi Viz BWO",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Center Stage Caddis",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Ms. Tickle Cripple (BWO)",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Compara Dun BWO",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "AR's BWO Adult",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "AR's BWO Emerger",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Hot Mess Midge",
+      "size": null,
+      "color": null
+     }
+    ]
+   },
+   {
+    "shop": "Sunrise Anglers",
+    "date": "2026-11-24",
+    "url": "https://fishingreports.orvis.com/west/colorado/big-thompson",
+    "water": "40°F",
+    "conditions": "Under Lake Estes: midges, dead eggs, small scuds and soft hackles; odd Baetis hatch. Double dries on long leaders in big slicks, or indicator nymph. Via the Orvis report page.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": "#18–20",
+      "color": "dark"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Reverse Pupa",
+      "size": "#18",
+      "color": "black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Montana Stone",
+      "size": "#16",
+      "color": "brown"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Birchell's Hatching Midge",
+      "size": "#18",
+      "color": "black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "I Can See It Midge",
+      "size": "#18–20",
+      "color": "black"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Cripple Dun BWO",
+      "size": "#18–20",
+      "color": "gray"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Bighorn Midge",
+      "size": "#18",
+      "color": "cream"
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Micro Streamer",
+      "size": "#10",
+      "color": "black"
+     }
+    ]
+   },
+   {
+    "shop": "Rocky Mountain Anglers",
+    "date": "2026-11-13",
+    "url": "https://rockymtanglers.com/river-reports/big-thompson-river/",
+    "water": null,
+    "conditions": "About 25 cfs below Lake Estes. Midges the main food: nymph poison tungs, red larvae, foamback emergers; Griffith's Gnat and Mole Fly on top. In the canyon fish sunny, mid-depth pockets.",
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Jig Get-it-Down Pat's",
+      "size": "#12",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tung Stone",
+      "size": "#12–16",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Little Black Sloan",
+      "size": "#14–18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Flashback Pheasant Tail",
+      "size": "#12–18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Psycho Prince",
+      "size": "#14–18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "The Ticket",
+      "size": "#14–18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tungsten Swing Caddis",
+      "size": "#14–16",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Duracell",
+      "size": "#12–18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Spanish Bullet",
+      "size": "#14–18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Zebra Midge",
+      "size": "#18–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Poison Tung",
+      "size": "#18–22",
+      "color": "blue"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Rainbow Warrior",
+      "size": "#18–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Micro Mayfly",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Ray Charles",
+      "size": "#14–18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Bubble Gum Scud",
+      "size": "#14–18",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Manhattan Midge",
+      "size": "#18–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Top Secret Midge",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Biot Midge",
+      "size": "#18–20",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Black Beauty",
+      "size": "#18–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Tailwater Tiny",
+      "size": "#18–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": "#18–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Bling Midge",
+      "size": "#18–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "UV Don King Midge",
+      "size": "#20–26",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Red Larva",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Foamback Emerger",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Micro Chubby",
+      "size": "#14–18",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Hippie Stomper",
+      "size": "#14–16",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#12–20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Purple Haze",
+      "size": "#12–20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Humpy",
+      "size": "#14–16",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "X-Caddis",
+      "size": "#14–18",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Corn Fed Caddis",
+      "size": "#14–18",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Extended Body BWO",
+      "size": "#16–20",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Griffith's Gnat",
+      "size": "#18–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Matt's Midge",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sprout Midge",
+      "size": "#20–26",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Mole Fly",
+      "size": "#18–24",
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Galloup's Dungeon",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Sparkle Minnow",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Slump Buster",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Sculpzilla",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Geisha",
+      "size": null,
+      "color": null
+     }
+    ]
+   }
+  ]
+ },
+ "checked": "2026-12-01T21:00:00-07:00"
+}

@@ -1,0 +1,31 @@
+# Fly shop report update (runs three times a day: about 10 am, 2 pm and 5 pm Denver time)
+
+Goal: refresh `fly-reports.json` in this repo so the planner shows each shop's latest report. Commit and push only when something changed.
+
+## Steps
+
+1. Read the current `fly-reports.json`. Its `rivers` object maps each river id to a list of shop entries. Each entry has:
+   - `shop`, `url`, `date` (the shop's own report date, `YYYY-MM-DD`);
+   - `water` (water temperature as the shop states it, or null);
+   - `conditions` (1–3 short sentences in plain words);
+   - `flies`: a list of `{type, pattern, size, color}`, where `type` is `Nymph`, `Dry` or `Streamer`.
+2. For every entry, open its `url` (WebFetch first; use the browser if the page needs JavaScript or WebFetch fails) and find the report date the shop shows.
+   - **Same date as stored:** leave the entry exactly as it is.
+   - **Newer date:** rebuild the entry from the new report:
+     - `date`: the shop's date.
+     - `water`: the water temperature, if stated.
+     - `conditions`: flows and clarity, hatches, timing and tactics, in your own short words. Never paste long passages.
+     - `flies`: every recommended fly, with type, pattern, size (`#18–22` style, en dash) and color exactly as the shop lists them. Use null when not given.
+   - **Page can't be reached or shows no date:** keep the old entry unchanged. Never guess a date and never invent flies.
+   - Some pages carry two rivers. Flies & Lies covers Deckers and Cheesman, so update both entries from the same report.
+   - Orvis report pages (`fishingreports.orvis.com`) show the reporting shop's date. Use that date.
+3. Set the top-level `checked` to the current time (ISO 8601 with the Denver offset). Set `updated` to today's date if any entry changed, otherwise leave it.
+4. Validate: the file must parse as JSON, keep every river and shop that was there, and keep the same field names.
+5. If any entry changed, commit with the message `Fly reports: <shops that changed>`. Otherwise commit with the message `Fly reports checked` (the `checked` time is new). Then push to `main`.
+6. Finish with a short summary listing each shop and its report date, marking the changed ones.
+
+## Rules
+
+- Use only what the shop's page says. If a report is ambiguous, keep the old value.
+- Do not add or remove shops or rivers. The list is managed by the owner.
+- Do not edit any other file.
