@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-07",
  "rivers": {
   "deckers": [
    {
@@ -91,10 +91,10 @@
    },
    {
     "shop": "Angler's Covey",
-    "date": "2026-11-25",
+    "date": "2026-12-05",
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-deckers/",
     "water": null,
-    "conditions": "Moderate winter release, clear. Guide note from Oct 30: slow morning, bite turned on around 1 pm.",
+    "conditions": "About 90 cfs after late-November release changes; clear from Trumbull up past Wigwam. Midges (black, grey, cream, red) late morning to early afternoon; sparse BWOs when clouds build. Long fine leaders, soft small indicators; fish deeper slots, seams and pool heads with enough weight.",
     "flies": [
      {
       "type": "Dry",
@@ -184,10 +184,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-11-18",
+    "date": "2026-12-04",
     "url": "https://bluequillangler.com/pages/river-page-deckers",
     "water": null,
-    "conditions": "Flows up from very low earlier in November. Keep the rig light and avoid weed snags. Pat Dorsey's guide report revised Nov 11.",
+    "conditions": "About 110 cfs on Dec 4, clear: approach quietly. Midges most dependable; small mayfly emergers in a brief afternoon window. Fish deeper runs, channels by weed beds and soft transitions with a light rig, late morning to early afternoon. Avoid redds; banks slick after the storm. Other flies from Pat Dorsey's Nov 11 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -468,28 +468,40 @@
   "pueblo": [
    {
     "shop": "Angler's Covey",
-    "date": "2026-11-25",
+    "date": "2026-12-05",
     "url": "https://anglerscovey.com/fishing-locations/arkansas-river-pueblo",
-    "water": null,
-    "conditions": "Winter storage flows. Guides (Nov 17): visibility off from lake turnover; eggs, worms and small Baetis working; BWO dries late morning to afternoon. Avoid redds.",
+    "water": "Around 51°F",
+    "conditions": "About 68 cfs winter storage release below Pueblo Dam; clearing as turnover settles (a Nov 17 guide note says near 100 cfs until April). Small midges drift all day; scattered BWOs on cloudy or calm afternoons. Clean dead drifts, long fine leaders, light weight; work soft inside seams and deep troughs.",
     "flies": [
      {
-      "type": "Nymph",
-      "pattern": "Eggs (no pattern named)",
-      "size": null,
+      "type": "Dry",
+      "pattern": "Sparkle Dun BWO",
+      "size": "#18–22",
       "color": null
      },
      {
-      "type": "Nymph",
-      "pattern": "Jedi",
-      "size": null,
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#18–24",
       "color": null
      },
      {
-      "type": "Nymph",
-      "pattern": "Sniper",
-      "size": null,
-      "color": null
+      "type": "Dry",
+      "pattern": "Elk Hair Caddis",
+      "size": "#16–18",
+      "color": "tan"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Stubby Chubbies",
+      "size": "#14–18",
+      "color": "light yellow, UV tan"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Amy's Ant",
+      "size": "#14–16",
+      "color": "olive/red"
      },
      {
       "type": "Nymph",
@@ -528,36 +540,6 @@
       "color": "red or brown"
      },
      {
-      "type": "Dry",
-      "pattern": "Sparkle Dun BWO",
-      "size": "#18–22",
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Parachute Adams",
-      "size": "#18–24",
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Tan Elk Hair Caddis",
-      "size": "#16–18",
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Stubby Chubby",
-      "size": "#14–18",
-      "color": "light yellow or UV tan"
-     },
-     {
-      "type": "Dry",
-      "pattern": "Amy's Ant",
-      "size": "#14–16",
-      "color": "olive/red"
-     },
-     {
       "type": "Streamer",
       "pattern": "Mayer's Mini Leech",
       "size": "#12–14",
@@ -579,27 +561,27 @@
    },
    {
     "shop": "Royal Gorge Anglers",
-    "date": "2026-11-25",
+    "date": "2026-12-07",
     "url": "https://www.royalgorgeanglers.com/fishing-reports/arkansas-river-tailwater-report/",
     "water": null,
-    "conditions": "Stained, about 2 ft visibility. Midges dominant; BWOs on overcast afternoons. Best 9 am–3 pm. Indicator or tight-line nymphing in deeper runs, tailouts and soft seams.",
+    "conditions": "Stained, about 2 ft visibility. Midges now the main food; BWOs on overcast afternoons. Best 9 am–3 pm. Indicator or tight-line nymphing in deeper runs, tailouts and soft seams with long leaders and 5X–6X; double dry or light dry-dropper when fish rise. No specific patterns named.",
     "flies": [
      {
       "type": "Nymph",
-      "pattern": "RS2",
-      "size": "#20–22",
-      "color": "black"
+      "pattern": "Midges, full lifecycle (no pattern named)",
+      "size": null,
+      "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "BH Emerging Sparkle Caddis Pupa",
-      "size": "#16",
-      "color": "olive"
+      "pattern": "Small BWO nymphs (no pattern named)",
+      "size": null,
+      "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Slim Shady PMD",
-      "size": "#18",
+      "pattern": "Caddis larva (no pattern named)",
+      "size": null,
       "color": null
      },
      {
@@ -615,52 +597,22 @@
       "color": null
      },
      {
-      "type": "Nymph",
-      "pattern": "Midges, full lifecycle",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Small BWO nymphs",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Caddis larva",
+      "type": "Dry",
+      "pattern": "Small midge emergers and adults (no pattern named)",
       "size": null,
       "color": null
      },
      {
       "type": "Dry",
-      "pattern": "Sparkle Dun",
-      "size": "#22",
-      "color": "black"
-     },
-     {
-      "type": "Dry",
-      "pattern": "Griffith's Gnat",
-      "size": "#22",
-      "color": "peacock"
-     },
-     {
-      "type": "Dry",
-      "pattern": "Sparkle Dun",
-      "size": "#24",
-      "color": "grey"
-     },
-     {
-      "type": "Dry",
-      "pattern": "Trico Spinner",
-      "size": "#22",
-      "color": "black"
+      "pattern": "Small BWO emergers and adults (no pattern named)",
+      "size": null,
+      "color": null
      },
      {
       "type": "Streamer",
-      "pattern": "Micro Leech",
-      "size": "#16",
-      "color": "black"
+      "pattern": "Leeches (no pattern named)",
+      "size": null,
+      "color": null
      }
     ]
    }
@@ -668,10 +620,10 @@
   "blue": [
    {
     "shop": "Cutthroat Anglers",
-    "date": "2026-11-28",
+    "date": "2026-12-03",
     "url": "https://www.fishcolorado.com/pages/blue-river-silverthorne",
     "water": "40°F out of the dam",
-    "conditions": "Low, clear and technical. Mysis near the dam; Baetis and midges #18–24 downstream through town. Sight-fish in town.",
+    "conditions": "Low and clear, low 60s cfs (Current Conditions says 53). Technical. Mysis near the dam; #18–24 Baetis, egg and midge patterns downstream through town. Skip bigger nymphs; sight fish slowly and nymph under a small indicator, adding split shot as needed.",
     "flies": [
      {
       "type": "Nymph",
@@ -735,7 +687,7 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Borroff's Gooey Midge Pupa",
+      "pattern": "Boroff's Gooey Midge Pupa",
       "size": "#22–24",
       "color": null
      },
@@ -1132,10 +1084,10 @@
   "sbc": [
    {
     "shop": "Golden Fly Shop",
-    "date": "2026-11-20",
+    "date": "2026-12-07",
     "url": "https://www.goldenflyshop.com/pages/south-boulder-creek-fishing-report",
     "water": null,
-    "conditions": "Rated 5/5. Midges and BWOs; nymph until a hatch. Browns staging: avoid redds.",
+    "conditions": "Flows at a great level below Gross Reservoir. Midges are the last hatch of the year, with a sporadic BWO. Nymph small flies behind a jig, midge larva or egg; mid-day midge hatches are the best dry-fly chance.",
     "flies": [
      {
       "type": "Nymph",
@@ -1157,43 +1109,43 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Hilbert's Sexi Top May",
+      "pattern": "Jig Hot Butt Hare",
       "size": null,
       "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Boroff's Gooey Midge Pupa",
+      "pattern": "Juan's Irish Ale Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Red Ale Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Black Beauty",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Midge",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Hilbert's Day Saver Midge",
       "size": null,
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Tungsten Zebra Midge",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Poly Wing RS2",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Crystal Bender",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Jig Duracell",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Juan's Bling Midge 2.0",
       "size": null,
       "color": null
      },
@@ -1217,37 +1169,25 @@
      },
      {
       "type": "Dry",
-      "pattern": "Comparadun",
+      "pattern": "Birchell's Hatch Midge",
       "size": null,
       "color": null
      },
      {
       "type": "Dry",
-      "pattern": "Ms. Tickle Cripple",
+      "pattern": "Morgan's Para-Midge",
       "size": null,
       "color": null
      },
      {
       "type": "Dry",
-      "pattern": "Zelon Cripple",
+      "pattern": "Hi-Vis Parachute Midge",
       "size": null,
       "color": null
      },
      {
       "type": "Dry",
-      "pattern": "Double Stack Chubby",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Donkey Kong Hopper",
-      "size": null,
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Jake's Gulp Beetle",
+      "pattern": "Griffith's Gnat",
       "size": null,
       "color": null
      },
@@ -1330,10 +1270,10 @@
    },
    {
     "shop": "Front Range Anglers",
-    "date": "2026-11-25",
+    "date": "2026-12-03",
     "url": "https://frontrangeanglers.com/pages/south-boulder-creek",
-    "water": "Upper 40s°F",
-    "conditions": "Fish more spread out. Start in deeper water with a dry dropper. Wade carefully: slick rocks.",
+    "water": "Mid 40s°F",
+    "conditions": "Back up to 108 cfs, near crystal clear, and the fish turned on. Fish are spread out: try every fishy spot. Flows and rocks make wading sketchy. Midges, caddis, terrestrials and BWOs.",
     "flies": [
      {
       "type": "Nymph",
@@ -1515,14 +1455,14 @@
   "cheesman": [
    {
     "shop": "Angler's Covey",
-    "date": "2026-11-25",
+    "date": "2026-12-05",
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-cheesman-canyon/",
-    "water": "Upper 30s°F mornings, low 40s midday",
-    "conditions": "83 cfs, low and very clear. Trout stacked in deep pools, tailouts and troughs. Redds on shallow gravel bars: don't wade them.",
+    "water": null,
+    "conditions": "About 103 cfs below Cheesman, gin-clear. Midges are the steady drift; light afternoon BWOs on calm or overcast days. Light fluoro tippet, long leaders, quiet indicators; spot fish in deeper troughs and adjust weight in small steps.",
     "flies": [
      {
       "type": "Dry",
-      "pattern": "Sparkle Dun / Comparadun",
+      "pattern": "Sparkle/Compardun",
       "size": "#18–22",
       "color": "olive"
      },
@@ -1534,9 +1474,9 @@
      },
      {
       "type": "Dry",
-      "pattern": "Sparkle Dun (PMD)",
+      "pattern": "Sparkle Dun",
       "size": "#16–20",
-      "color": null
+      "color": "PMD"
      },
      {
       "type": "Dry",
@@ -1546,7 +1486,7 @@
      },
      {
       "type": "Dry",
-      "pattern": "Micro Chubby",
+      "pattern": "Micro Chubbies",
       "size": "#12–16",
       "color": "cinnamon"
      },
@@ -1594,7 +1534,7 @@
      },
      {
       "type": "Streamer",
-      "pattern": "Woolly Bugger",
+      "pattern": "Wooly Bugger",
       "size": "#8–10",
       "color": "olive or black"
      },
@@ -1695,10 +1635,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-11-18",
+    "date": "2026-12-04",
     "url": "https://bluequillangler.com/pages/river-page-cheesman-canyon-1",
     "water": null,
-    "conditions": "About 80–82 cfs: low and technical but recovered from early-November cuts. Clear, steady midges, some Baetis. Pat Dorsey's guide report revised Nov 11.",
+    "conditions": "About 103 cfs (Dec 3). Small midge pupae are the main food; Baetis emergers when mayflies show; don't count on an afternoon dry-fly hatch. Start in deeper runs and seams, watch shelves as it warms, adjust depth before changing flies. Snow may make the Gill Trail hazardous; protect redds. Other flies from Pat Dorsey's Nov 11 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -1826,10 +1766,10 @@
   "elevenmile": [
    {
     "shop": "Angler's Covey",
-    "date": "2026-11-25",
+    "date": "2026-12-05",
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-elevenmile-canyon/",
-    "water": "Upper 30s°F mornings",
-    "conditions": "103 cfs, very clear. Higher winter flow spreads fish into feeding lanes with deep cover. Redds on shallow gravel: target fish in deeper water.",
+    "water": null,
+    "conditions": "About 79 cfs through the canyon, clear. Midge larvae and pupae in deep pools and seams; sporadic afternoon BWOs on cloudy or calm stretches. Long fine leaders, small yarn indicators; ride flies near the bottom without dragging.",
     "flies": [
      {
       "type": "Dry",
@@ -1893,30 +1833,30 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Barr's Emerger (BWO)",
+      "pattern": "Barr's Emerger",
       "size": "#20",
-      "color": null
+      "color": "BWO"
      },
      {
       "type": "Streamer",
       "pattern": "Mini Dungeon",
-      "size": "#6–8",
+      "size": "#6/8",
       "color": "olive or black"
      },
      {
       "type": "Streamer",
       "pattern": "Mayer's Mini Leech",
-      "size": "#14–16",
+      "size": "#14/16",
       "color": "black, olive or brown"
      }
     ]
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-11-18",
+    "date": "2026-12-04",
     "url": "https://bluequillangler.com/pages/river-page-11-mile-canyon",
     "water": null,
-    "conditions": "Clear, low-to-moderate release; trout getting selective, favor deeper lanes. Midges and Baetis nymphs; some BWOs on overcast afternoons. Pat Dorsey's guide report revised Nov 11 (83 cfs then).",
+    "conditions": "About 79 cfs (Dec 3). No dependable hatch; start with small midges in gentle seams and deeper pockets, Baetis emergers when mayflies show, dries if fish rise. Midday is best. Wade little, protect spawning gravel, check the canyon road for snow and ice. Other flies from Pat Dorsey's Nov 11 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -2059,10 +1999,10 @@
   "dreamstream": [
    {
     "shop": "Angler's Covey",
-    "date": "2026-11-25",
+    "date": "2026-12-05",
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-dream-stream/",
     "water": null,
-    "conditions": "112 cfs. Reservoir turnover has stained the water; trout holding in softer, slower water and deep bank shelves. Browns spawning on shallow gravel: stay off it.",
+    "conditions": "About 76 cfs through the meadow, clear. Cold keeps trout in deep bends, undercuts and slow seams. Subsurface midges are the main food; BWOs possible on calm or overcast afternoons; scuds, worms and eggs still work. Approach quietly with long fine leaders and light rigs.",
     "flies": [
      {
       "type": "Dry",
@@ -2120,7 +2060,7 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Barr's Emerger (BWO)",
+      "pattern": "Barr's Emerger BWO",
       "size": "#18–22",
       "color": null
      },
@@ -2293,11 +2233,17 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-11-18",
+    "date": "2026-12-04",
     "url": "https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream",
     "water": null,
-    "conditions": "About 97–98 cfs below Spinney, clear, cold mornings, heavy pressure. Trout in deeper bends, undercuts and soft seams; avoid redds. Pat Dorsey's guide report revised Nov 11.",
+    "conditions": "About 114 cfs below Spinney (Dec 3); confirm the gauge before driving. Small midge pupae and sparse mayfly nymphs are the starting point. Look in deeper bends, undercuts and sheltered lanes; avoid redds and keep fish wet in freezing air. Check wind and road. Other flies from Pat Dorsey's Nov 11 guide report.",
     "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Black Beauty",
+      "size": "#20–22",
+      "color": null
+     },
      {
       "type": "Nymph",
       "pattern": "Mercury RS2",
@@ -2394,10 +2340,10 @@
   "williamsfork": [
    {
     "shop": "Cutthroat Anglers",
-    "date": "2026-11-28",
+    "date": "2026-12-03",
     "url": "https://fishcolorado.com/pages/williams-fork-river",
-    "water": "40s°F",
-    "conditions": "17–20 cfs, clear, just above the winter minimum; the shop suggests fishing elsewhere for now. Browns spawning: stay off redds.",
+    "water": "In the 40s°F",
+    "conditions": "About 17–20 cfs, just above winter minimum, clear. The shop suggests fishing elsewhere for now. If you go: light nymph rig with Baetis and midges, small dries, or strip leeches and buggers.",
     "flies": [
      {
       "type": "Nymph",
@@ -2407,9 +2353,9 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Pheasant Tail",
+      "pattern": "Natural Pheasant Tail",
       "size": "#18–22",
-      "color": "natural"
+      "color": null
      },
      {
       "type": "Nymph",
@@ -2425,7 +2371,7 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Tungsten Juju Baetis",
+      "pattern": "Tungsten JuJu Baetis",
       "size": "#18–22",
       "color": "natural"
      },
@@ -2445,7 +2391,7 @@
       "type": "Nymph",
       "pattern": "WD-40",
       "size": "#18–24",
-      "color": "grey"
+      "color": "gray"
      },
      {
       "type": "Dry",
@@ -2475,7 +2421,7 @@
       "type": "Dry",
       "pattern": "Brook Sprouts Midge",
       "size": "#20–24",
-      "color": "black or grey"
+      "color": "black or gray"
      },
      {
       "type": "Dry",
@@ -2491,7 +2437,7 @@
      },
      {
       "type": "Streamer",
-      "pattern": "Beadhead Mini Leech",
+      "pattern": "Bead Head Mini Leech",
       "size": null,
       "color": "black or olive"
      }
@@ -2499,10 +2445,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-11-18",
+    "date": "2026-12-04",
     "url": "https://bluequillangler.com/pages/river-page-williams-fork",
     "water": null,
-    "conditions": "Conservation concern: releases cut hard in early November (18–27 cfs) while browns spawn. The shop advises not fishing it until flows come back up. Flies are from Pat Dorsey's Nov 11 report.",
+    "conditions": "About 21 cfs below the reservoir (Dec 3). Fishing discouraged: the shop says choose another fishery until releases improve and stay stable, and leave refuge pools, spawning gravel and recovering browns alone. No current fly recommendation; flies are from Pat Dorsey's Nov 11 report.",
     "flies": [
      {
       "type": "Nymph",
@@ -2576,10 +2522,10 @@
   "bigt": [
    {
     "shop": "Front Range Anglers",
-    "date": "2026-11-25",
+    "date": "2026-12-03",
     "url": "https://frontrangeanglers.com/pages/big-thompson-river",
     "water": "Low 40s°F",
-    "conditions": "Rated 4/5. 23 cfs, light stain. Target spots with morning sun in the canyon; midge and nymph bite. Midges, BWOs and some terrestrials.",
+    "conditions": "23 cfs, up from 18 earlier in the week; light stain in the lower canyon, expected to clear. Snow likely. Target water that gets morning sun: it holds the most active fish. Small midges and nymphs; midges, BWOs and terrestrials.",
     "flies": [
      {
       "type": "Nymph",
@@ -3041,5 +2987,5 @@
    }
   ]
  },
- "checked": "2026-12-01T21:00:00-07:00"
+ "checked": "2026-12-07T21:24:03-07:00"
 }
