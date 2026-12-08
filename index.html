@@ -133,6 +133,7 @@ td small{color:var(--ink2)}
 /* summary: flow vs. history, flow change, daily high trend */
 .fx{display:inline-block;text-align:left;width:190px;white-space:normal;vertical-align:top}
 .fx small{display:block;line-height:1.35;margin-top:2px}
+td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fchip{margin-top:2px}td.cmp .tr{font-size:12.5px}
 .pbar{position:relative;height:6px;border-radius:3px;background:var(--grid);margin:7px 0 3px}
 .pband{position:absolute;left:10%;width:80%;top:0;height:6px;border-radius:3px;background:light-dark(#cfe0f6,#23416a)}
 .pmed{position:absolute;left:50%;top:-3px;width:2px;height:12px;margin-left:-1px;background:var(--ink2)}
@@ -144,6 +145,15 @@ td small{color:var(--ink2)}
 .fchip.mute{background:var(--grid);color:var(--ink2)}
 .fchip.up{background:light-dark(#fde4e1,#3b1a17);color:light-dark(#a3231a,#f39a90)}
 .fchip.dn{background:light-dark(#e0ecfb,#172a45);color:light-dark(#1a5aa6,#8dbaf2)}
+.sumpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 2px;font-size:14px}
+.sumpick .subl{margin-right:4px}.sumpick .chip{min-height:32px;padding:3px 11px;font-size:13px;border-radius:2px}
+.sumpick .note{color:var(--ink2);font-size:13px;margin-left:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px 16px;margin:10px 0 6px}
+.card{border-left:3px solid;padding:1px 0 2px 9px;font-size:13px;line-height:1.4;color:var(--ink2);min-width:0}
+.card .cn{font-weight:700;color:var(--ink);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .cv{font-size:19px;font-weight:700;color:var(--ink)}
+.card small{display:block;font-size:12px;line-height:1.35}
+.card .spark{width:100%}
 .spark{display:block;width:190px;height:30px;margin-top:2px}
 h3{font-size:22px;font-stretch:112%;font-weight:800;margin:40px 0 0;border-top:3px solid var(--rule);padding-top:12px}
 .scroll{overflow-x:auto}
@@ -222,7 +232,7 @@ tr.toprow td:first-child{padding-left:10px}
 </header>
 
 <nav class="jump" aria-label="Jump to section">
- <a href="#sec-plan">Options</a><a href="#sec-charts">Flow &amp; weather charts</a><a href="#sec-summary">Flow &amp; weather summary</a><a href="#sec-flies">Fly reports</a><a href="#sec-about">About the data</a>
+ <a href="#sec-plan">Options</a><a href="#sec-charts">Flow &amp; weather charts</a><a href="#sec-summary">Compare rivers</a><a href="#sec-flies">Fly reports</a><a href="#sec-about">About the data</a>
  <a href="#top" class="jtop" aria-label="Back to top">↑ Top</a>
 </nav>
 <section class="controls" id="sec-plan" aria-label="Chart controls">
@@ -274,9 +284,10 @@ tr.toprow td:first-child{padding-left:10px}
 </section>
 
 <span id="sec-charts" class="anchor"></span><div class="legend" id="legend"></div>
+<div class="sumpick" id="sumpick" role="group" aria-label="Days the numbers summarize"></div>
 <div id="charts"></div>
 
-<h3 id="sec-summary">Summary for your highlighted hours</h3>
+<h3 id="sec-summary">Compare rivers</h3>
 <p class="notes" id="sumnote"></p>
 <div class="scroll"><table id="sum"></table></div>
 
@@ -332,8 +343,10 @@ tr.toprow td:first-child{padding-left:10px}
 </ul>
 </details>
 
-<details><summary>Flow and temperature context in the summary</summary>
+<details><summary>Number cards, the Summarize picker and Compare rivers</summary>
 <ul class="notes">
+<li><b>Days:</b> the page opens on tomorrow; add days in the calendar. <b>Summarize</b> (above the charts) picks which of the shown days the cards and Compare rivers describe: all of them, one day, or any mix. The fishing-window shading marks those days on the weather charts.</li>
+<li><b>Cards:</b> one per river above each chart, in the river's line color. Weather cards give the average over the summarized days inside the fishing window, with the lowest and highest hour in brackets. Flow cards always show the latest reading.</li>
 <li><b>Percentile bar:</b> where the latest flow sits among every daily flow within a week either side of today's date over the last 20 years. Shaded = 10th to 90th percentile, tick = median, dot = now. Rebuilt every Monday and Thursday from USGS and DWR daily records.</li>
 <li><b>Steady / changed:</b> how long the flow has stayed within 10% of the latest reading. A change of 10% or more in the last 24 hours shows as an arrow with the percent. The line below gives the change over 24, 48 and 72 hours.</li>
 <li><b>Bad readings:</b> zero or negative values, and one or two readings that jump to 3× (or below a third of) the level on both sides and then snap back, are hidden and counted. A real release change lasts, so it is never hidden.</li>
@@ -674,7 +687,10 @@ function ptype(L,i){ const t = raw(L,S.src,'t',i); if (t==null) return null; ret
 // ---------- state ----------
 const dayKeys = [...new Set(times.map(d => d.toDateString()))];
 const todayKey = NOW.toDateString();
-let S = {locs:['deckers','blue','pueblo','sbc'].filter(id=>D.locs.some(L=>L.id===id)), vars:['flow','t','ws','wg','cc','pp'], days:dayKeys.slice(), h0:0, h1:23, w0:630, w1:900, src:'ens', focus:null, nws:true};
+const tomorrowKey = (() => { const d = new Date(NOW); d.setDate(d.getDate()+1); return d.toDateString(); })();
+const startKey = dayKeys.includes(tomorrowKey) ? tomorrowKey : dayKeys[0];
+// Days start on tomorrow (add more in the calendar). sum = days the cards and table summarize (null = all shown days).
+let S = {locs:['deckers','blue','pueblo','sbc'].filter(id=>D.locs.some(L=>L.id===id)), vars:['flow','t','ws','wg','cc','pp'], days:[startKey], sum:null, h0:0, h1:23, w0:630, w1:900, src:'ens', focus:null, nws:true};
 try { const s = JSON.parse(localStorage.getItem('rwp-state3')||'null');
   if (s) { const keep = (({vars,h0,h1,w0,w1,src,focus,nws})=>({vars,h0,h1,w0,w1,src,focus,nws}))(s); if (keep.nws===undefined) keep.nws=true; if (!['ens','ecmwf','gfs','hrrr','icon','gem','nbm','bm','nws'].includes(keep.src)) keep.src='ens';
     if (s.locs) keep.locs = s.locs.filter(id=>D.locs.some(L=>L.id===id));
@@ -736,7 +752,7 @@ function renderControls(){
     }
     $('days').innerHTML = h;
     $('calmon').textContent = MON(st)===MON(en) ? MON(st)+' '+st.getFullYear() : MON(first)===MON(last) ? MON(first)+' '+first.getFullYear() : MON(first)+' – '+MON(last)+' '+last.getFullYear();
-    $('dayAll').textContent = S.days.length===dayKeys.length ? 'Today only' : 'Select all'; }
+    $('dayAll').textContent = S.days.length===dayKeys.length ? 'Tomorrow only' : 'Select all'; }
   const opts = Array.from({length:24},(_,h)=>`<option value="${h}">${fmtH(h)}</option>`).join('');
   $('h0').innerHTML = opts; $('h1').innerHTML = opts; $('h0').value = S.h0; $('h1').value = S.h1;
   { const m = S.h0===0&&S.h1===23 ? 'all' : S.h0===7&&S.h1===17 ? 'day' : 'custom', show = m==='custom' || hCustom;
@@ -768,7 +784,7 @@ $('w1').onchange = e => { S.w1 = +e.target.value; if (S.w1<0) S.w0=-1; else if (
 $('hmode').onclick = e => { const b = e.target.closest('button'); if (!b) return; const m = b.dataset.hm;
   hCustom = m==='custom'; if (m==='all') [S.h0,S.h1]=[0,23]; if (m==='day') [S.h0,S.h1]=[7,17]; update(); };
 $('days').onclick = e => { const b = e.target.closest('button'); if (!b) return; toggle(S.days, b.dataset.k); S.days.sort((a,b)=>new Date(a)-new Date(b)); update(); };
-$('dayAll').onclick = () => { S.days = S.days.length===dayKeys.length ? [todayKey] : dayKeys.slice(); update(); };
+$('dayAll').onclick = () => { S.days = S.days.length===dayKeys.length ? [startKey] : dayKeys.slice(); update(); };
 [['wadd','walist',WA_VARS],['wxdd','wxlist',WX_VARS]].forEach(([dd,list,keys]) => {
   const reopen = () => { $(dd).open = true; };
   $(list).onclick = e => { const a = e.target.closest('[data-wx]'); if (!a) return; e.preventDefault();
@@ -788,6 +804,11 @@ const figs = [];
 const hasHL = () => S.w0>=0 && S.w1>S.w0;
 const inHL = i => { if (!hasHL()) return false; const m = times[i].getHours()*60; return m>=S.w0 && m<S.w1; };
 
+// Days and hours the number cards and the table summarize: the picked days (all shown days by default),
+// inside the fishing window when one is set.
+const sumDays = () => { const d = S.sum ? S.sum.filter(k=>S.days.includes(k)) : []; return d.length ? d : S.days.slice(); };
+function useHours(){ const ds = new Set(sumDays()); const inDay = sel.filter(i => ds.has(times[i].toDateString()));
+  const w = hasHL() ? inDay.filter(inHL) : inDay; return w.length ? w : inDay; }
 function selection(){
   const days = new Set(S.days);
   return times.map((d,i)=>i).filter(i => days.has(times[i].toDateString()) && times[i].getHours()>=S.h0 && times[i].getHours()<=S.h1);
@@ -837,13 +858,13 @@ function drawFig(f){
   const Y = y => m.t + ph - (y-lo)/(hi-lo)*ph;
   const ppp = n>1 ? pw/(n-1) : pw;           // pixels per hour
   const half = Math.min(ppp/2, 8);
-  let g = '';
+  let g = ''; const SUMSET = new Set(sumDays());
   // earlier-today tint + highlight window (continuous within each contiguous run)
   for (let j=0;j<n;j++){
     const i=SEL[j], contNext = j<n-1 && SEL[j+1]-SEL[j]===1;
     const x0 = X(j), x1 = contNext ? X(j+1) : x0;
     if (dom.name==='wx' && i < NH && contNext){ const xe = i+1<=NH ? x1 : x0+(x1-x0)*(NH-i); g+=`<rect x="${x0}" y="${m.t}" width="${Math.max(0,xe-x0)}" height="${ph}" fill="var(--past)"/>`; }
-    if (hasHL()){
+    if (hasHL() && (dom.name!=='wx' || SUMSET.has(TT[i].toDateString()))){
       const h0 = TT[i].getHours()*60, h1 = h0 + 60, a = Math.max(h0, S.w0), b = Math.min(h1, S.w1);
       if (contNext && b>a){ const xa = x0+(x1-x0)*(a-h0)/60, xb = x0+(x1-x0)*(b-h0)/60;
         g+=`<rect x="${xa.toFixed(1)}" y="${m.t}" width="${Math.max(0,xb-xa).toFixed(1)}" height="${ph}" fill="var(--hl)"/>`; }
@@ -959,7 +980,7 @@ function buildCharts(){
     if (k!=='flow' && !sel.length) continue;
     const p = document.createElement('section'); p.className='panel';
     const sub = k==='flow' ? `cfs · measured · last 7 days and today, all hours` : `${v.unit} · ${srcNote(v)}`;
-    p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2>${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
+    p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2><div class="cards" data-k="${esc(k)}"></div>${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
     wrap.appendChild(p);
     const f = {v, dom: k==='flow'?DM.flow:DM.wx, svg:p.querySelector('.fig svg'), tip:p.querySelector('.tip')}; figs.push(f);
     const move = e => { if (!f.geo) return; const r=f.svg.getBoundingClientRect(), x=e.clientX-r.left;
@@ -981,16 +1002,16 @@ function legend(){
 $('legend').onclick = e => { const b=e.target.closest('[data-f]'); if(!b) return; S.focus = S.focus===b.dataset.f ? null : b.dataset.f; legend(); figs.forEach(drawFig); save(); };
 
 // Flow cell: latest reading, where it sits in 20 years of history for this time of year, and how much it has changed.
-function flowCell(L){
+function flowInfo(L){
   const vv = L.flow.v; let i = vv.length-1; while (i>=0 && vv[i]==null) i--;
-  if (i<0) return '<td>–</td>';
+  if (i<0) return null;
   const now = vv[i], tNow = ftimes[i];
-  let out = `<b>${esc(Math.round(now))} cfs</b> <small style="display:inline">${esc(fmtH(tNow.getHours()))}</small>`;
+  let out = `<span class="cv">${esc(Math.round(now))}</span> cfs <small style="display:inline">${esc(fmtH(tNow.getHours()))}</small>`;
   const H = histPct(L.id, now, tNow);
   if (H && H.pct!=null){
     const md = tNow.toLocaleDateString('en-US',{month:'short',day:'numeric'});
     out += `<div class="pbar" title="Shaded: 10th–90th percentile (${Math.round(H.p10)}–${Math.round(H.p90)} cfs). Tick: median (${Math.round(H.p50)} cfs). Dot: now."><div class="pband"></div><div class="pmed"></div><div class="pdot" style="left:${Math.max(2,Math.min(98,H.pct)).toFixed(1)}%"></div></div>`
-         + `<small>${esc(ordinal(H.pct))} percentile for ${esc(md)} · median ${esc(Math.round(H.p50))} cfs (${esc(H.years)})</small>`;
+         + `<small title="${esc(H.years)}, daily flows within a week of ${esc(md)}">${esc(ordinal(H.pct))} percentile · median ${esc(Math.round(H.p50))}</small>`;
   }
   // change over the last 24, 48 and 72 hours (nearest good reading within 2 hours)
   const back = h => { for (let d=0; d<=2; d++){ for (const j of [i-h-d, i-h+d]) if (j>=0 && j<i && vv[j]!=null) return vv[j]; } return null; };
@@ -1006,14 +1027,14 @@ function flowCell(L){
   else if (hrs < 24) chip = (c24!=null && Math.abs(c24) >= 10) ? `<span class="fchip chg">${c24>0?'↑':'↓'} ${Math.abs(Math.round(c24))}% in 24 h</span>`
                                                            : `<span class="fchip chg">Changed ${Math.max(1,Math.round(hrs))} h ago</span>`;
   else chip = `<span class="fchip ${dys>=3?'ok':'mute'}" title="Within 10% of the latest reading for ${dys} day${dys>1?'s':''}">Steady ${dys} day${dys>1?'s':''}</span>`;
-  out += `<div>${chip}</div><small>24 h ${fp(c24)} · 48 h ${fp(c48)} · 72 h ${fp(c72)}</small>`;
-  if (L.flow.bad) out += `<small>${L.flow.bad} bad gauge reading${L.flow.bad>1?'s':''} hidden</small>`;
-  return `<td><div class="fx">${out}</div></td>`;
+  out += `<div>${chip}</div><small>24h ${fp(c24)} · 48h ${fp(c48)} · 72h ${fp(c72)}</small>`;
+  if (L.flow.bad) out += `<small>${L.flow.bad} bad reading${L.flow.bad>1?'s':''} hidden</small>`;
+  return {html: out, compact: `<b>${esc(Math.round(now))} cfs</b> <small>${H && H.pct!=null ? esc(ordinal(H.pct))+' pct · ' : ''}</small>${chip}`};
 }
 // Daily high trend: a day is warming or cooling when its high is 6°F or more above or below the average of the 3 days before.
 const TREND_F = 6;
-function trendCell(L, use){
-  const X = L.dmax; if (!X || !X.v.some(v=>v!=null)) return '<td>–</td>';
+function trendInfo(L, use){
+  const X = L.dmax; if (!X || !X.v.some(v=>v!=null)) return null;
   const ds = X.d.map(d => new Date(d+'T12:00:00')), today = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate(), 12);
   const selDays = new Set(use.map(i => { const t=times[i]; return t.getFullYear()*1e4+t.getMonth()*100+t.getDate(); }));
   const key = t => t.getFullYear()*1e4+t.getMonth()*100+t.getDate();
@@ -1034,36 +1055,60 @@ function trendCell(L, use){
     const up = dl>=TREND_F, dn2 = dl<=-TREND_F, r = Math.abs(Math.round(dl));
     return `<span title="${dn}: high ${v}°F, ${dl>=0?'+':'−'}${r}°F vs. the average of the 3 days before">${dn} <b>${v}°</b> ${up?`<span class="u">↑${r}</span>`:dn2?`<span class="d">↓${r}</span>`:`→`}</span>`; };
   const show = chosen.slice(0,4);
-  return `<td><div class="fx">${svg}<div class="tr">${show.map(lab).join(' · ')}${chosen.length>4?` · +${chosen.length-4} more`:''}</div></div></td>`;
+  const labs = `<div class="tr">${show.map(lab).join(' · ')}${chosen.length>4?` · +${chosen.length-4} more`:''}</div>`;
+  return {html: svg + labs, compact: labs};
 }
+// One card per river above each chart: the latest flow with its history and trend, or the weather average
+// (lowest–highest hour) for the summarized days and hours.
+const cardHead = L => `<div class="card" style="border-left-color:${COL[L.id]};${DASH[L.id]?'border-left-style:dashed':''}"><div class="cn" title="${esc(L.name)}">${esc(L.name)}</div>`;
+function fillCards(){
+  const locs = D.locs.filter(L=>S.locs.includes(L.id)), use = useHours();
+  document.querySelectorAll('#charts .cards').forEach(el => { const k = el.dataset.k, v = VARS.find(x=>x.k===k);
+    el.innerHTML = locs.map(L => {
+      if (k==='flow'){ const f = flowInfo(L); return cardHead(L) + (f ? f.html : '–') + '</div>'; }
+      const ys = use.map(i=>raw(L,S.src,k,i)).filter(y=>y!=null);
+      let h = cardHead(L) + (ys.length ? `<span class="cv">${esc(fmtV(v, ys.reduce((a,b)=>a+b,0)/ys.length))}</span> <small style="display:inline">avg (${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small>` : '–');
+      if (k==='t'){ const t = trendInfo(L, use); if (t) h += `<small style="margin-top:4px">Daily high vs. prior 3 days</small>` + t.html; }
+      return h + '</div>'; }).join(''); });
+}
+// "Summarize" picker: all shown days, or any mix of them.
+function renderSumPick(){
+  const el = $('sumpick'), ds = S.days, sd = sumDays(), win = hasHL() ? ' · '+fmtM(S.w0)+'–'+(S.w1>=1440?'midnight':fmtM(S.w1)) : '';
+  const dl = k => { const d = new Date(k); return DOW[d.getDay()]+' '+d.getDate(); };
+  if (ds.length<2){ el.innerHTML = `<span class="subl">Numbers below</span><span class="note">${esc(ds.length?dl(ds[0]):'')}${esc(win)}</span>`; return; }
+  el.innerHTML = `<span class="subl">Summarize</span><button class="chip" data-s="all" aria-pressed="${!S.sum}">All shown days</button>` +
+    ds.map(k => `<button class="chip" data-s="${esc(k)}" aria-pressed="${!!S.sum && sd.includes(k)}">${esc(dl(k))}</button>`).join('') +
+    `<span class="note">${esc(win.replace(/^ · /,''))}</span>`;
+}
+$('sumpick').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.s;
+  if (k==='all') S.sum = null;
+  else { const cur = S.sum ? sumDays() : []; S.sum = cur.includes(k) ? cur.filter(x=>x!==k) : [...cur, k]; if (!S.sum.length) S.sum = null; }
+  renderSumPick(); fillCards(); summary(); figs.forEach(drawFig); };
+
+// Compact table at the bottom: every river side by side for the same days and hours.
 function summary(){
   const locs = D.locs.filter(L=>S.locs.includes(L.id));
-  let use = hasHL() ? sel.filter(inHL) : sel;
-  if (!use.length){ use = sel; }
+  const use = useHours();
   if (!use.length){ $('sum').innerHTML=''; $('sumnote').textContent=''; return; }
-  const a=times[use[0]], b=times[use[use.length-1]];
-  $('sumnote').textContent = `Average, with the lowest and highest hour in brackets, across ${use.length} hour${use.length>1?'s':''}` +
-    (hasHL()&&use!==sel?` inside the highlight (${fmtM(S.w0)}–${S.w1>=1440?'midnight':fmtM(S.w1)})`:'') +
-    ` on the chosen days (${DOW[a.getDay()]} ${a.getDate()} to ${DOW[b.getDay()]} ${b.getDate()}). Flow shows the latest gauge reading.`;
-  let h = '<thead><tr><th>Weather</th>'+locs.map(L=>`<th>${esc(L.name)}</th>`).join('')+'</tr></thead><tbody>';
+  const dset = [...new Set(use.map(i=>times[i].toDateString()))].map(k=>{ const d=new Date(k); return DOW[d.getDay()]+' '+d.getDate(); });
+  $('sumnote').textContent = `Every river side by side: average, with the lowest and highest hour in brackets, across ${use.length} hour${use.length>1?'s':''}` +
+    (hasHL()?` inside ${fmtM(S.w0)}–${S.w1>=1440?'midnight':fmtM(S.w1)}`:'') + ` on ${dset.join(', ')}. Flow is the latest gauge reading.`;
+  let h = '<thead><tr><th></th>'+locs.map(L=>`<th>${esc(L.name)}</th>`).join('')+'</tr></thead><tbody>';
   const order = VARS.map(v=>v.k).filter(k=>S.vars.includes(k));
   for (const k of order){ const v=VARS.find(x=>x.k===k);
-    if (k==='flow'){ h += `<tr><td>Flow (latest)</td>` + locs.map(L=>flowCell(L)).join('') + '</tr>'; continue; }
-    if (k==='t'){ h += `<tr><td>${esc(v.name)}</td>` + locs.map(L=>{ const ys=use.map(i=>raw(L,S.src,k,i)).filter(y=>y!=null);
-        if (!ys.length) return '<td>–</td>'; const mean=ys.reduce((x,y)=>x+y,0)/ys.length;
-        return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
-      h += `<tr><td>Daily high trend<br><small>vs. the 3 days before</small></td>` + locs.map(L=>trendCell(L, use)).join('') + '</tr>'; continue; }
+    if (k==='flow'){ h += `<tr><td>Flow (latest)</td>` + locs.map(L=>{ const f=flowInfo(L); return `<td class="cmp">${f?f.compact:'–'}</td>`; }).join('') + '</tr>'; continue; }
     h += `<tr><td>${esc(v.name)}</td>` + locs.map(L=>{ const ys=use.map(i=>raw(L,S.src,k,i)).filter(y=>y!=null);
       if (!ys.length) return '<td>–</td>';
       const mean=ys.reduce((x,y)=>x+y,0)/ys.length;
       return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
-}
+    if (k==='t') h += `<tr><td>Daily high trend</td>` + locs.map(L=>{ const t=trendInfo(L,use); return `<td class="cmp">${t?t.compact:'–'}</td>`; }).join('') + '</tr>';
+  }
   $('sum').innerHTML = h + '</tbody>';
 }
 
-function update(){ renderControls(); sel = selection(); hover=null; legend(); buildCharts(); summary(); save(); FLY.render(S.locs, Object.fromEntries(D.locs.map(L=>[L.id, SW(L.id)]))); }
+function update(){ renderControls(); sel = selection(); hover=null; legend(); renderSumPick(); buildCharts(); fillCards(); summary(); save(); FLY.render(S.locs, Object.fromEntries(D.locs.map(L=>[L.id, SW(L.id)]))); }
 update();
-HISTP.then(() => { try { summary(); } catch(e){} });
+HISTP.then(() => { try { fillCards(); summary(); } catch(e){} });
 }
 // ================= FLY SHOP REPORTS =================
 // Reads fly-reports.json (same folder as this page) and draws one block per selected river:
