@@ -334,7 +334,7 @@ tr.toprow td:first-child{padding-left:10px}
 
 <details><summary>Flow and temperature context in the summary</summary>
 <ul class="notes">
-<li><b>Percentile bar:</b> where the latest flow sits among every daily flow within a week either side of today's date over the last 20 years. Shaded = 10th to 90th percentile, tick = median, dot = now. Rebuilt weekly from USGS and DWR daily records.</li>
+<li><b>Percentile bar:</b> where the latest flow sits among every daily flow within a week either side of today's date over the last 20 years. Shaded = 10th to 90th percentile, tick = median, dot = now. Rebuilt every Monday and Thursday from USGS and DWR daily records.</li>
 <li><b>Steady / changed:</b> how long the flow has stayed within 10% of the latest reading. A change of 10% or more in the last 24 hours shows as an arrow with the percent. The line below gives the change over 24, 48 and 72 hours.</li>
 <li><b>Bad readings:</b> zero or negative values, and one or two readings that jump to 3× (or below a third of) the level on both sides and then snap back, are hidden and counted. A real release change lasts, so it is never hidden.</li>
 <li><b>Daily high trend:</b> each day's forecast high against the average of the 3 days before; ↑ or ↓ when the gap is 6°F or more. Grey = past days. From Open-Meteo's best-match forecast, whatever the forecast source above.</li>
@@ -577,7 +577,7 @@ function retryInBackground(first = 30e3){
   setTimeout(go, first);
 }
 
-// Flow history (flow-history.json, rebuilt weekly from 20 years of daily flows): for each river, the 0th, 5th, ... 100th
+// Flow history (flow-history.json, rebuilt every Monday and Thursday from 20 years of daily flows): for each river, the 0th, 5th, ... 100th
 // percentile of daily flow within ±7 days of each week of the year. Used to place today's flow against history.
 let HIST = null;
 const HISTP = fetch('flow-history.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => { HIST = j; }).catch(() => {});
