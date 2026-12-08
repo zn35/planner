@@ -149,7 +149,8 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .dpick .chip{min-height:28px;padding:2px 9px;font-size:12.5px;border-radius:2px}
 .fnote{font-size:12px;color:var(--ink2);margin:2px 0 6px;line-height:1.4}
 .dpick .note{color:var(--ink2);font-size:12.5px;margin-left:4px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr));gap:10px 16px;margin:10px 0 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px 16px;margin:10px 0 6px}
+.cards.wide{grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr))}
 .card{border-left:3px solid;padding:1px 0 2px 9px;font-size:13px;line-height:1.4;color:var(--ink2);min-width:0}
 .card .cn{font-weight:700;color:var(--ink);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .cv{font-size:19px;font-weight:700;color:var(--ink)}
@@ -351,7 +352,7 @@ tr.toprow td:first-child{padding-left:10px}
 <li><b>Percentile bar:</b> where the latest flow sits among every daily flow within a week either side of today's date over the last 20 years. Shaded = 10th to 90th percentile, tick = median, dot = now. Rebuilt every Monday and Thursday from USGS and DWR daily records.</li>
 <li><b>Steady / changed:</b> how long the flow has stayed within 10% of the latest reading. A change of 10% or more in the last 24 hours shows as an arrow with the percent. The line below gives the change over 24, 48 and 72 hours.</li>
 <li><b>Bad readings:</b> zero or negative values, and one or two readings that jump to 3× (or below a third of) the level on both sides and then snap back, are hidden and counted. A real release change lasts, so it is never hidden.</li>
-<li><b>Daily high trend:</b> the chosen day's high against the average high of the 3 calendar days just before it (for Thursday: Monday, Tuesday and Wednesday), shaded grey on the small line. ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”. Past days are Open-Meteo's analysis, later days its forecast (best match, whatever the forecast source above).</li>
+<li><b>Daily high trend:</b> the chosen day's high (its warmest hour, from the forecast source shown on the chart) against the average high of the 2 days just before it, which are named on the card and shaded grey on the small line. ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”. Yesterday's high comes from Open-Meteo's daily record, since the charts start today.</li>
 </ul>
 </details>
 
@@ -987,7 +988,7 @@ function buildCharts(){
     if (k!=='flow' && !sel.length) continue;
     const p = document.createElement('section'); p.className='panel';
     const sub = k==='flow' ? `cfs · measured · last 7 days and today, all hours` : `${v.unit} · ${srcNote(v)}`;
-    p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2>${k==='flow'?'':dayPick(k)}<div class="cards" data-k="${esc(k)}"></div>${k==='flow'?'<p class="fnote">Steady N days: the flow has stayed within 10% of the latest reading for N days (bad gauge readings are removed first). “7+” means the whole 7-day record. An arrow means it changed 10% or more in the last 24 hours.</p>':''}${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
+    p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2>${k==='flow'?'':dayPick(k)}<div class="cards${k==='flow'||k==='t'?' wide':''}" data-k="${esc(k)}"></div>${k==='flow'?'<p class="fnote">Steady N days: the flow has stayed within 10% of the latest reading for N days (bad gauge readings are removed first). “7+” means the whole 7-day record. An arrow means it changed 10% or more in the last 24 hours.</p>':''}${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
     wrap.appendChild(p);
     const f = {v, dom: k==='flow'?DM.flow:DM.wx, svg:p.querySelector('.fig svg'), tip:p.querySelector('.tip')}; figs.push(f);
     const move = e => { if (!f.geo) return; const r=f.svg.getBoundingClientRect(), x=e.clientX-r.left;
@@ -1040,28 +1041,36 @@ function flowInfo(L){
 }
 // Daily high trend: a day is warming or cooling when its high is 6°F or more above or below the average of the 3 days before.
 const TREND_F = 6;
-// Daily high trend for one day: its forecast high against the average high of the 3 calendar days before it
-// (past days are Open-Meteo's analysis, later days its forecast). Arrow when the gap is TREND_F°F or more.
+// Daily high for a day: the highest hour of that day in the forecast source shown on the chart (so it matches the
+// temperature chart); days before the chart starts come from Open-Meteo's daily high (best match).
+function dayHigh(L, key, X, j){
+  const hs = []; for (let i=0;i<times.length;i++) if (times[i].toDateString()===key){ const y = raw(L,S.src,'t',i); if (y!=null) hs.push(y); }
+  if (hs.length >= 18) return Math.max(...hs);
+  return X && X.v[j]!=null ? X.v[j] : null;
+}
+// Daily high trend for one day: its high against the average high of the 2 days just before it.
+const TREND_N = 2;
 function trendInfo(L, dk){
-  const X = L.dmax; if (!X || !X.v.some(v=>v!=null)) return null;
+  const X = L.dmax; if (!X || !X.d) return null;
   const ds = X.d.map(d => new Date(d+'T12:00:00')), today = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate(), 12);
-  const j = ds.findIndex(d => d.toDateString()===dk); if (j<0 || X.v[j]==null) return null;
-  const W=200, Hh=30, vals = X.v.filter(v=>v!=null), lo=Math.min(...vals), hi=Math.max(...vals), sp=Math.max(hi-lo, 8);
-  const xy = q => [4 + q*(W-8)/(X.v.length-1), 4 + (Hh-8)*(1-(X.v[q]-lo)/sp)];
-  const seg = (a,b) => X.v.slice(a,b+1).map((v,q)=>v==null?null:xy(a+q)).filter(Boolean).map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');
+  const H = ds.map((d,q) => dayHigh(L, d.toDateString(), X, q));
+  const j = ds.findIndex(d => d.toDateString()===dk); if (j<0 || H[j]==null) return null;
+  const W=200, Hh=30, vals = H.filter(v=>v!=null), lo=Math.min(...vals), hi=Math.max(...vals), sp=Math.max(hi-lo, 8);
+  const xy = q => [4 + q*(W-8)/(H.length-1), 4 + (Hh-8)*(1-(H[q]-lo)/sp)];
+  const seg = (a,b) => H.slice(a,b+1).map((v,q)=>v==null?null:xy(a+q)).filter(Boolean).map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');
   const tIdx = ds.findIndex(d => d >= today);
   let svg = `<svg class="spark" viewBox="0 0 ${W} ${Hh}" aria-hidden="true">`;
-  if (j>=3) svg += `<rect x="${(xy(j-3)[0]-3).toFixed(1)}" y="0" width="${(xy(j-1)[0]-xy(j-3)[0]+6).toFixed(1)}" height="${Hh}" fill="var(--grid)"/>`;
+  if (j>=TREND_N) svg += `<rect x="${(xy(j-TREND_N)[0]-3).toFixed(1)}" y="0" width="${(xy(j-1)[0]-xy(j-TREND_N)[0]+6).toFixed(1)}" height="${Hh}" fill="var(--grid)"/>`;
   if (tIdx>0) svg += `<polyline points="${seg(0,tIdx)}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
-  svg += `<polyline points="${seg(Math.max(0,tIdx),X.v.length-1)}" fill="none" stroke="${COL[L.id]}" stroke-width="2"/>`;
+  svg += `<polyline points="${seg(Math.max(0,tIdx),H.length-1)}" fill="none" stroke="${COL[L.id]}" stroke-width="2"/>`;
   const [x,y] = xy(j); svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${COL[L.id]}"/></svg>`;
-  const v = Math.round(X.v[j]), dn = DOW[ds[j].getDay()];
-  const prev = j>=3 ? X.v.slice(j-3, j) : [];
-  if (prev.length<3 || prev.some(q=>q==null)) return {html: svg + `<div class="tr">${dn} high <b>${v}°</b></div>`, compact: `${dn} high <b>${v}°</b>`};
-  const avg = prev.reduce((a,b)=>a+b,0)/3, dl = X.v[j]-avg, r = Math.abs(Math.round(dl));
-  const span = DOW[ds[j-3].getDay()]+'–'+DOW[ds[j-1].getDay()];
-  const tag = dl>=TREND_F ? `<span class="u">↑ ${r}° warmer</span>` : dl<=-TREND_F ? `<span class="d">↓ ${r}° colder</span>` : `→ about the same (${dl>=0?'+':'−'}${r}°)`;
-  const txt = `${dn} high <b>${v}°</b> · ${tag} vs. ${span} avg ${Math.round(avg)}°`;
+  const v = Math.round(H[j]), dn = DOW[ds[j].getDay()];
+  const prev = j>=TREND_N ? H.slice(j-TREND_N, j) : [];
+  if (prev.length<TREND_N || prev.some(q=>q==null)) return {html: svg + `<div class="tr">${dn} high <b>${v}°</b></div>`, compact: `${dn} high <b>${v}°</b>`};
+  const avg = prev.reduce((a,b)=>a+b,0)/TREND_N, dl = H[j]-avg, r = Math.abs(Math.round(dl));
+  const base = prev.map((q,i)=>DOW[ds[j-TREND_N+i].getDay()]+' '+Math.round(q)+'°').join(', ');
+  const tag = dl>=TREND_F ? `<span class="u">↑ ${r}° warmer</span> than` : dl<=-TREND_F ? `<span class="d">↓ ${r}° colder</span> than` : `→ about the same (${r===0?'±':dl>0?'+':'−'}${r}°) as`;
+  const txt = `${dn} high <b>${v}°</b> · ${tag} ${base} (avg ${Math.round(avg)}°)`;
   return {html: svg + `<div class="tr">${txt}</div>`, compact: txt};
 }
 // One card per river above each chart: the latest flow with its history and trend, or the weather average
