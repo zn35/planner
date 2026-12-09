@@ -1195,15 +1195,21 @@
    },
    {
     "shop": "Sunrise Anglers",
-    "date": "2026-12-01",
+    "date": "2026-12-09",
     "url": "https://fishingreports.orvis.com/west/colorado/boulder-creek",
     "water": "46°F",
-    "conditions": "Entering winter; the canyon will start to freeze in colder weather. Midges, Baetis and Mysis. Fish from sun-up through the warmest part of the day: nymph rig, dries with droppers in pockets, high-stick tight holes; smaller browns will rise. Via the Orvis report page.",
+    "conditions": "Big bump in flows; fish are cold but eating bigger offerings. Midges on the middle stem and upper South Boulder; midges, Baetis and Mysis at Walker. Nymph rig, dries with droppers in pockets, high-stick tight holes. Ice on the South Boulder trail. Via the Orvis report page.",
     "flies": [
      {
       "type": "Nymph",
       "pattern": "I Can See It Midge",
       "size": "#18–24",
+      "color": "black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "I Can See It Midge",
+      "size": "#18–20",
       "color": "black"
      },
      {
@@ -2951,5 +2957,5 @@
    }
   ]
  },
- "checked": "2026-12-09T09:53:25-07:00"
+ "checked": "2026-12-09T13:53:33-07:00"
 }
