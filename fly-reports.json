@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "rivers": {
   "deckers": [
    {
@@ -602,7 +602,7 @@
   "blue": [
    {
     "shop": "Cutthroat Anglers",
-    "date": "2026-12-03",
+    "date": "2026-12-08",
     "url": "https://www.fishcolorado.com/pages/blue-river-silverthorne",
     "water": "40°F out of the dam",
     "conditions": "Low and clear, low 60s cfs (Current Conditions says 53). Technical. Mysis near the dam; #18–24 Baetis, egg and midge patterns downstream through town. Skip bigger nymphs; sight fish slowly and nymph under a small indicator, adding split shot as needed.",
@@ -2633,10 +2633,10 @@
    },
    {
     "shop": "Sunrise Anglers",
-    "date": "2026-12-01",
+    "date": "2026-12-09",
     "url": "https://fishingreports.orvis.com/west/colorado/big-thompson",
-    "water": "40°F",
-    "conditions": "Adams Tunnel flow back up to about 550 cfs. Below Lake Estes: midges, Baetis and dead eggs, plus small scuds and soft hackles; odd Baetis hatch. Double dries on long leaders in big slicks, or indicator nymph. Via the Orvis report page.",
+    "water": "38°F",
+    "conditions": "Adams Tunnel back up to about 550 cfs. Below Lake Estes: midges, Baetis and dead eggs; odd Baetis hatch, more midges. Browns done spawning. Best sunrise to 2 pm: double dries on long leaders in big slicks, or indicator nymph. Tailrace below Estes Dam holds the most fish but is crowded. Via the Orvis report page.",
     "flies": [
      {
       "type": "Nymph",
@@ -2951,5 +2951,5 @@
    }
   ]
  },
- "checked": "2026-12-08T16:57:38-07:00"
+ "checked": "2026-12-09T09:53:25-07:00"
 }
