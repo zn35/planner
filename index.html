@@ -855,9 +855,17 @@ const fNowH = (NOW - FT0)/3600e3;
 const hShort = h => h===0?'12a':h<12?h+'a':h===12?'12p':(h-12)+'p';
 function domains(){
   return { wx:{name:'wx', times, sel, nowH},
-           flow:{name:'flow', times:ftimes, sel:ftimes.map((_,i)=>i), nowH:fNowH} };
+           flow:{name:'flow', times:ftimes, sel:ftimes.map((_,i)=>i).filter(i => !fDay() || ftimes[i].toDateString()===fDay()), nowH:fNowH} };
 }
 let hover = null; // {dom, j}
+// Flow chart zoom: all 7 days (default) or one day picked from the row above the flow chart.
+const fDays = [...new Set(ftimes.map(t=>t.toDateString()))];
+const fDay = () => fDays.includes(S.fday) ? S.fday : null;
+function flowPick(){ const d0 = fDay();
+  return `<div class="dpick fpick" role="group" aria-label="Days on the flow chart"><button class="chip" data-f="" aria-pressed="${!d0}">All 7 days</button>` +
+    fDays.map(d => `<button class="chip" data-f="${esc(d)}" aria-pressed="${d===d0}">${esc(d===todayKey?'Today':dayLab(d))}</button>`).join('') + `<span class="note">zoom in on one day</span></div>`; }
+document.addEventListener('click', e => { const b = e.target.closest('.fpick button[data-f]'); if (!b) return;
+  S.fday = b.dataset.f || null; save(); buildCharts(); fillCards(); });
 
 function drawFig(f){
   const s = f.svg, W = s.clientWidth, H = s.clientHeight; if (!W) return;
@@ -888,7 +896,7 @@ function drawFig(f){
     const i=SEL[j], contNext = j<n-1 && SEL[j+1]-SEL[j]===1;
     const x0 = X(j), x1 = contNext ? X(j+1) : x0;
     if (dom.name==='wx' && i < NH && contNext){ const xe = i+1<=NH ? x1 : x0+(x1-x0)*(NH-i); g+=`<rect x="${x0}" y="${m.t}" width="${Math.max(0,xe-x0)}" height="${ph}" fill="var(--past)"/>`; }
-    if (hasHL() && (dom.name!=='wx' || SUMSET.has(TT[i].toDateString()))){
+    if (hasHL() && dom.name==='wx' && SUMSET.has(TT[i].toDateString())){
       const h0 = TT[i].getHours()*60, h1 = h0 + 60, a = Math.max(h0, S.w0), b = Math.min(h1, S.w1);
       if (contNext && b>a){ const xa = x0+(x1-x0)*(a-h0)/60, xb = x0+(x1-x0)*(b-h0)/60;
         g+=`<rect x="${xa.toFixed(1)}" y="${m.t}" width="${Math.max(0,xb-xa).toFixed(1)}" height="${ph}" fill="var(--hl)"/>`; }
@@ -924,7 +932,7 @@ function drawFig(f){
   const jn = SEL.findIndex(i=>i>NH);
   if (jn>0 && SEL[jn]-SEL[jn-1]===1){ const xn = X(jn-1)+(X(jn)-X(jn-1))*(NH-SEL[jn-1]);
     g += `<line x1="${xn}" x2="${xn}" y1="${m.t-6}" y2="${base}" stroke="var(--ink)" stroke-width="1.5"/><text x="${xn-4}" y="${m.t-3}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">now</text>`; }
-  else if (dom.name==='flow'){ const xn = X(n-1); g += `<text x="${xn}" y="${m.t-3}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">latest</text>`; }
+  else if (dom.name==='flow' && !fDay()){ const xn = X(n-1); g += `<text x="${xn}" y="${m.t-3}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">latest</text>`; }
   // uncertainty band: only for the focused river, ensemble mode, member variables
   const ENSK = ['t','cc','ws','wg'];
   if (S.focus && S.src==='ens' && ENSK.includes(v.k) && dom.name==='wx'){
@@ -936,10 +944,13 @@ function drawFig(f){
         if (mv.length>1) run.push({x:X(j), lo:Math.min(...mv), hi:Math.max(...mv)}); else flush(); });
       flush(); } }
   // lines (break across gaps in time)
-  for (const sr of series){ let d='', pen=false, lastJ=-1; const op = (S.focus && S.focus!==sr.L.id) ? .22 : 1;
+  for (const sr of series){ let d='', pen=false, lastJ=-1, br=''; const op = (S.focus && S.focus!==sr.L.id) ? .22 : 1;
     sr.y.forEach((y,j)=>{ const gap = j>0 && SEL[j]-SEL[j-1]>1;
       if (y==null || gap) pen=false; if (y==null) return;
+      // flow: bridge hours with no gauge reading (up to 12 h) with a thin dashed line
+      if (v.k==='flow' && !pen && lastJ>=0 && j-lastJ>1 && j-lastJ<=13) br += `M${X(lastJ).toFixed(1)} ${Y(sr.y[lastJ]).toFixed(1)} L${X(j).toFixed(1)} ${Y(y).toFixed(1)} `;
       d += (pen?'L':'M') + X(j).toFixed(1) + ' ' + Y(y).toFixed(1) + ' '; pen=true; lastJ=j; });
+    if (br) g += `<path d="${br}" fill="none" stroke="${COL[sr.L.id]}" stroke-opacity="${op*.7}" stroke-width="1.3" stroke-dasharray="2 4"/>`;
     if (n===1 && sr.y[0]!=null) g += `<circle cx="${X(0)}" cy="${Y(sr.y[0])}" r="5" fill="${COL[sr.L.id]}"/>`;
     g += `<path d="${d}" fill="none" stroke="${COL[sr.L.id]}"${DASH[sr.L.id]?` stroke-dasharray="${DASH[sr.L.id]}"`:''} stroke-opacity="${op}" stroke-width="${S.focus===sr.L.id?2.5:2}" stroke-linejoin="round" stroke-linecap="round"/>`;
     if (v.k==='flow' && lastJ>=0){ sr.endX = X(lastJ); sr.endY = Y(sr.y[lastJ]); sr.endV = sr.y[lastJ]; }
@@ -1005,7 +1016,7 @@ function buildCharts(){
     if (k!=='flow' && !wrap.querySelector('.dpick.master')) wrap.insertAdjacentHTML('beforeend', dayPick('all'));
     const p = document.createElement('section'); p.className='panel';
     const sub = k==='flow' ? `cfs · measured · last 7 days and today, all hours` : `${v.unit} · ${srcNote(v)}`;
-    p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2>${k==='flow'?'':dayPick(k)}<div class="cards${k==='flow'||k==='t'?' wide':''}" data-k="${esc(k)}"></div>${k==='flow'?'<p class="fnote"><b>Steady N days</b> = within 10% of the latest reading for N days (7+ = all week). <b>↑/↓</b> = moved 10% or more in 24 h. Bad gauge readings are left out.</p>':''}${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
+    p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2>${k==='flow'?flowPick():dayPick(k)}<div class="cards${k==='flow'||k==='t'?' wide':''}" data-k="${esc(k)}"></div>${k==='flow'?'<p class="fnote"><b>Steady N days</b> = no shift bigger than 5% (or 3 cfs) for N days (7+ = all week). <b>↑/↓</b> = the flow shifted that much within the last day. Bad gauge readings are left out; dashed line = no gauge readings.</p>':''}${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
     wrap.appendChild(p);
     const f = {v, dom: k==='flow'?DM.flow:DM.wx, svg:p.querySelector('.fig svg'), tip:p.querySelector('.tip')}; figs.push(f);
     const move = e => { if (!f.geo) return; const r=f.svg.getBoundingClientRect(), x=e.clientX-r.left;
@@ -1038,20 +1049,27 @@ function flowInfo(L){
     out += `<div class="pbar" title="Shaded: 10th–90th percentile (${Math.round(H.p10)}–${Math.round(H.p90)} cfs). Tick: median (${Math.round(H.p50)} cfs). Dot: now."><div class="pband"></div><div class="pmed"></div><div class="pdot" style="left:${Math.max(2,Math.min(98,H.pct)).toFixed(1)}%"></div></div>`
          + `<small title="${esc(H.years)}, daily flows within a week of ${esc(md)}">${esc(ordinal(H.pct))} percentile · median ${esc(Math.round(H.p50))}</small>`;
   }
-  // change over the last 24, 48 and 72 hours (nearest good reading within 2 hours)
-  const back = h => { for (let d=0; d<=2; d++){ for (const j of [i-h-d, i-h+d]) if (j>=0 && j<i && vv[j]!=null) return vv[j]; } return null; };
-  const pc = h => { const b = back(h); return b ? (now-b)/b*100 : null; };
+  // change over the last 24, 48 and 72 hours: latest level vs the level then (median of the readings within 2 h,
+  // so one noisy reading at either end does not swing the number)
+  const med = a => median(a.filter(x=>x!=null));
+  const lvl = med(vv.slice(Math.max(0,i-2), i+1));
+  const back = h => { const c = i-h; if (c<0) return null; return med(vv.slice(Math.max(0,c-2), c+3)); };
+  const pc = h => { const b = back(h); return b ? (lvl-b)/b*100 : null; };
   const c24 = pc(24), c48 = pc(48), c72 = pc(72);
   const fp = x => x==null ? '–' : (x>=0.5 ? '+' : x<=-0.5 ? '−' : '±') + Math.abs(Math.round(x)) + '%';
-  // how long the flow has stayed within 10% of the latest reading
-  let j0 = i; for (let j=i-1; j>=0; j--){ if (vv[j]==null) continue; if (Math.abs(vv[j]-now)/now > 0.10) break; j0 = j; }
+  // Steady: how long the flow has stayed within 5% (or 3 cfs) of its current level. A single stray hour is
+  // ignored; two hours in a row outside the band mark the last real shift.
+  const band = Math.max(0.05*lvl, 3);
+  let j0 = i, out1 = -1;
+  for (let j=i-1; j>=0; j--){ if (vv[j]==null) continue;
+    if (Math.abs(vv[j]-lvl) <= band){ j0 = j; out1 = -1; } else if (out1<0) out1 = j; else break; }
   const brk = (() => { for (let j=j0-1; j>=0; j--) if (vv[j]!=null) return true; return false; })();
   const hrs = (tNow - ftimes[j0])/3600e3, dys = Math.floor(hrs/24);
+  const pre = brk ? med(vv.slice(Math.max(0,j0-4), j0)) : null, sh = pre ? (lvl-pre)/pre*100 : null;
   let chip;
-  if (!brk) chip = `<span class="fchip ok" title="Within 10% of the latest reading for the whole ${Math.floor(hrs/24)}-day record shown here">Steady ${Math.floor(hrs/24)}+ days</span>`;
-  else if (hrs < 24) chip = (c24!=null && Math.abs(c24) >= 10) ? `<span class="fchip chg">${c24>0?'↑':'↓'} ${Math.abs(Math.round(c24))}% in 24 h</span>`
-                                                           : `<span class="fchip chg">Changed ${Math.max(1,Math.round(hrs))} h ago</span>`;
-  else chip = `<span class="fchip ${dys>=3?'ok':'mute'}" title="Within 10% of the latest reading for ${dys} day${dys>1?'s':''}">Steady ${dys} day${dys>1?'s':''}</span>`;
+  if (!brk) chip = `<span class="fchip ok" title="No shift bigger than 5% for the whole ${dys}-day record shown here">Steady ${dys}+ days</span>`;
+  else if (hrs < 24) chip = `<span class="fchip chg" title="Shifted from about ${Math.round(pre)} to ${Math.round(lvl)} cfs">${sh>0?'↑':'↓'} ${Math.abs(Math.round(sh))}% · ${Math.max(1,Math.round(hrs))} h ago</span>`;
+  else chip = `<span class="fchip ${dys>=3?'ok':'mute'}" title="No shift bigger than 5% for ${dys} day${dys>1?'s':''}; before that it was about ${Math.round(pre)} cfs">Steady ${dys} day${dys>1?'s':''}</span>`;
   out += `<div>${chip}</div><small>24h ${fp(c24)} · 48h ${fp(c48)} · 72h ${fp(c72)}</small>`;
   if (L.flow.bad) out += `<small>${L.flow.bad} bad reading${L.flow.bad>1?'s':''} hidden</small>`;
   return {html: out, compact: `<b>${esc(Math.round(now))} cfs</b> <small>${H && H.pct!=null ? esc(ordinal(H.pct))+' pct · ' : ''}</small>${chip}`};
