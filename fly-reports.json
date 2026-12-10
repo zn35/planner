@@ -184,10 +184,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-04",
+    "date": "2026-12-10",
     "url": "https://bluequillangler.com/pages/river-page-deckers",
     "water": null,
-    "conditions": "About 110 cfs on Dec 4, clear: approach quietly. Midges most dependable; small mayfly emergers in a brief afternoon window. Fish deeper runs, channels by weed beds and soft transitions with a light rig, late morning to early afternoon. Avoid redds; banks slick after the storm. Other flies from Pat Dorsey's Nov 11 guide report.",
+    "conditions": "About 127 cfs on Dec 10, up from November; clear with cold nights. Midges are the dependable winter food, with small mayflies possible in good light. Nymph the deeper side of riffle transitions, weed-edge channels and slower seams; a delicate emerger if fish rise. Use the mild days, avoid spawning gravel. Other flies from Pat Dorsey's Nov 11 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -2203,10 +2203,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-04",
+    "date": "2026-12-10",
     "url": "https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream",
     "water": null,
-    "conditions": "About 114 cfs below Spinney (Dec 3); confirm the gauge before driving. Small midge pupae and sparse mayfly nymphs are the starting point. Look in deeper bends, undercuts and sheltered lanes; avoid redds and keep fish wet in freezing air. Check wind and road. Other flies from Pat Dorsey's Nov 11 guide report.",
+    "conditions": "About 74 cfs below Spinney (Dec 9), down from last week, so shallow runs are thin and more technical. Small midges and sparse mayfly nymphs; fish deeper bends, undercut banks and sheltered seams, not shallow gravel. A mild afternoon may bring a short feeding window. Check wind and the Spinney release before driving; avoid redds. Other flies from Pat Dorsey's Nov 11 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -2957,5 +2957,5 @@
    }
   ]
  },
- "checked": "2026-12-10T13:48:23-07:00"
+ "checked": "2026-12-10T16:53:45-07:00"
 }
