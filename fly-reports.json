@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "rivers": {
   "deckers": [
    {
@@ -1623,10 +1623,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-04",
+    "date": "2026-12-10",
     "url": "https://bluequillangler.com/pages/river-page-cheesman-canyon-1",
     "water": null,
-    "conditions": "About 103 cfs (Dec 3). Small midge pupae are the main food; Baetis emergers when mayflies show; don't count on an afternoon dry-fly hatch. Start in deeper runs and seams, watch shelves as it warms, adjust depth before changing flies. Snow may make the Gill Trail hazardous; protect redds. Other flies from Pat Dorsey's Nov 11 guide report.",
+    "conditions": "About 124 cfs below the dam (Dec 9), up from fall flows, opening more holding water. Midges are the main food; small Baetis emergers when fish show interest. Fish late morning to midafternoon in protected seams and deeper runs, shelves on mild afternoons; adjust weight gradually. Check the Gill Trail for snow and ice; avoid redds. Other flies from Pat Dorsey's Dec 8 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -1696,32 +1696,8 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Buckskin",
-      "size": "#18–20",
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Sparkle Dun (BWO)",
-      "size": "#18–20",
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "CDC Biot Trico Comparadun",
-      "size": "#22–24",
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Sparkle Dun (PMD)",
-      "size": "#18",
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Elk Hair Caddis",
-      "size": "#14–16",
+      "pattern": "Pat's Midge",
+      "size": null,
       "color": null
      },
      {
@@ -1841,10 +1817,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-04",
+    "date": "2026-12-10",
     "url": "https://bluequillangler.com/pages/river-page-11-mile-canyon",
     "water": null,
-    "conditions": "About 79 cfs (Dec 3). No dependable hatch; start with small midges in gentle seams and deeper pockets, Baetis emergers when mayflies show, dries if fish rise. Midday is best. Wade little, protect spawning gravel, check the canyon road for snow and ice. Other flies from Pat Dorsey's Nov 11 guide report.",
+    "conditions": "About 80 cfs (Dec 9). Start with small midges, add sparse Baetis emergers when fish feed higher; don't count on a dry-fly hatch. Fish deeper channels, protected pockets and slow seams, riffle edges in the warmest hours; only the first mile below the dam is open, lower stretches frozen. Wade little, avoid spawning gravel, check access. Other flies from Pat Dorsey's Dec 8 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -1890,7 +1866,7 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Micro San Juan Worm",
+      "pattern": "Red Flossy Worm",
       "size": "#18",
       "color": null
      },
@@ -1914,32 +1890,8 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Buckskin",
-      "size": "#18–20",
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Improved Sparkle Dun BWO",
-      "size": "#20–22",
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Sparkle Dun",
-      "size": "#18–20",
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "CDC Biot Trico Comparadun",
-      "size": "#22–24",
-      "color": null
-     },
-     {
-      "type": "Dry",
-      "pattern": "Elk Hair Caddis",
-      "size": "#14–16",
+      "pattern": "Pat's Midge",
+      "size": "#20–24",
       "color": null
      },
      {
@@ -1964,22 +1916,52 @@
    },
    {
     "shop": "Royal Gorge Anglers",
-    "date": "2026-11-25",
+    "date": "2026-12-09",
     "url": "https://fishingreports.orvis.com/west/colorado/south-platte-river-11-mile-canyon",
     "water": "38°F",
-    "conditions": "Tip of the week: don't forget the dry flies. Via the Orvis report page.",
+    "conditions": "Winter nymphing: fish the midge life cycle with a focus subsurface. Best 10 am to 1 pm, from Springer Gulch up. Pick the warm days. Via the Orvis report page.",
     "flies": [
      {
       "type": "Nymph",
       "pattern": "RS2",
       "size": "#20–22",
-      "color": "black"
+      "color": "Black"
      },
      {
       "type": "Dry",
-      "pattern": "PMD Thorax Dun",
+      "pattern": "Pale Morning Dun Thorax",
       "size": "#22",
-      "color": null
+      "color": "Dun"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Sparkle Dun",
+      "size": "#20",
+      "color": "black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juan's Slim Shady",
+      "size": "#22",
+      "color": "BWO"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Ice Queen",
+      "size": "#22",
+      "color": "black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Copper John",
+      "size": "#20",
+      "color": "black"
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Rainbow Warrior",
+      "size": "#22",
+      "color": "Pearl"
      }
     ]
    }
@@ -2415,11 +2397,17 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-04",
+    "date": "2026-12-10",
     "url": "https://bluequillangler.com/pages/river-page-williams-fork",
     "water": null,
-    "conditions": "About 21 cfs below the reservoir (Dec 3). Fishing discouraged: the shop says choose another fishery until releases improve and stay stable, and leave refuge pools, spawning gravel and recovering browns alone. No current fly recommendation; flies are from Pat Dorsey's Nov 11 report.",
+    "conditions": "About 25 cfs below the reservoir (Dec 9), up from 21 but not enough for habitat recovery; reservoir about 23% full. Fishing discouraged until flows recover; if you go, handle trout with extra care and fish slow runs and deeper pools. No current fly recommendation; flies are from Pat Dorsey's Dec 8 report.",
     "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": "#20–22",
+      "color": null
+     },
      {
       "type": "Nymph",
       "pattern": "Top Secret Baetis",
@@ -2434,20 +2422,26 @@
      },
      {
       "type": "Nymph",
+      "pattern": "Chocolate Foam Wing Emerger",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
       "pattern": "Micro San Juan Worm",
       "size": "#18",
       "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Hot Tail Flash Egg",
-      "size": "#16",
+      "pattern": "Mercury Midge",
+      "size": "#20–22",
       "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Buckskin",
-      "size": "#18–20",
+      "pattern": "Top Secret Midge",
+      "size": "#22",
       "color": null
      },
      {
@@ -2463,27 +2457,15 @@
       "color": null
      },
      {
-      "type": "Nymph",
-      "pattern": "Juju Baetis",
-      "size": "#20–22",
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Chocolate Foam Wing Emerger",
-      "size": "#20–22",
-      "color": null
-     },
-     {
       "type": "Dry",
       "pattern": "Parachute Adams",
-      "size": "#24",
+      "size": "#20–24",
       "color": null
      },
      {
       "type": "Dry",
-      "pattern": "Sparkle Dun",
-      "size": "#18–20",
+      "pattern": "Griffith's Gnat",
+      "size": null,
       "color": null
      }
     ]
@@ -2957,5 +2939,5 @@
    }
   ]
  },
- "checked": "2026-12-10T16:53:45-07:00"
+ "checked": "2026-12-11T09:53:42-07:00"
 }
