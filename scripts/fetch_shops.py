@@ -1,0 +1,78 @@
+"""Open every fly-shop report page in a real (headless) browser and save its visible text.
+
+Runs on GitHub Actions before each fly-report refresh. For each unique URL in fly-reports.json it writes
+shop-pages/<slug>.txt (the page text as a reader sees it) and records the outcome in shop-pages/status.json:
+  {url: {"ok": bool, "fetched": ISO time, "file": name, "chars": n, "dates": [...], "error": str|null, "last_ok": ISO}}
+The refresher reads these files instead of fetching pages itself, so pages that need JavaScript or show a
+"verifying your browser" screen are handled here, the same way every time.
+"""
+import json, re, time, datetime as dt
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'shop-pages'
+OUT.mkdir(exist_ok=True)
+CHALLENGE = re.compile(r'(verif|one moment|just a moment|checking your browser|please wait)', re.I)
+DATE_PATTERNS = [
+    r'\b\d{1,2}[/-]\d{1,2}[/-]20\d\d\b',
+    r'\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+20\d\d\b',
+    r'\b20\d\d-\d\d-\d\d\b',
+]
+
+def slug(url):
+    s = re.sub(r'^https?://(www\.)?', '', url).rstrip('/')
+    return re.sub(r'[^A-Za-z0-9]+', '-', s).strip('-')[:120]
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+
+def main():
+    reports = json.loads((ROOT / 'fly-reports.json').read_text())
+    urls = sorted({e['url'] for shops in reports['rivers'].values() for e in shops})
+    status_path = OUT / 'status.json'
+    old = json.loads(status_path.read_text()) if status_path.exists() else {}
+    status = {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(
+            user_agent='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+            viewport={'width': 1280, 'height': 1600}, locale='en-US', timezone_id='America/Denver')
+        for url in urls:
+            rec = {'ok': False, 'fetched': now(), 'file': f'{slug(url)}.txt', 'chars': 0, 'dates': [], 'error': None}
+            page = ctx.new_page()
+            try:
+                for attempt in range(2):
+                    try:
+                        page.goto(url, wait_until='domcontentloaded', timeout=45000); break
+                    except Exception:
+                        if attempt: raise
+                        time.sleep(5)
+                for _ in range(20):   # wait out "verifying your browser" screens (up to ~40 s)
+                    if not CHALLENGE.search(page.title() or ''): break
+                    page.wait_for_timeout(2000)
+                try: page.wait_for_load_state('networkidle', timeout=15000)
+                except Exception: pass
+                page.wait_for_timeout(2000)
+                text = page.evaluate('document.body ? document.body.innerText : ""') or ''
+                text = re.sub(r'\n{3,}', '\n\n', text).strip()
+                if CHALLENGE.search(page.title() or '') or len(text) < 400:
+                    raise RuntimeError(f'page did not load (title: {page.title()!r}, {len(text)} chars)')
+                (OUT / rec['file']).write_text(f'URL: {url}\nFETCHED: {rec["fetched"]}\nTITLE: {page.title()}\n\n{text}\n')
+                found = []
+                for pat in DATE_PATTERNS:
+                    found += [m.group(0) for m in re.finditer(pat, text[:8000], re.I)]
+                rec.update(ok=True, chars=len(text), dates=found[:8], last_ok=rec['fetched'])
+            except Exception as e:
+                rec['error'] = str(e)[:300]
+                prev = old.get(url, {})
+                if prev.get('last_ok'): rec['last_ok'] = prev['last_ok']
+            finally:
+                page.close()
+            status[url] = rec
+            print('OK  ' if rec['ok'] else 'FAIL', url, rec['dates'][:3] if rec['ok'] else rec['error'])
+        browser.close()
+    status_path.write_text(json.dumps(status, indent=1) + '\n')
+
+if __name__ == '__main__':
+    main()
