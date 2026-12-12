@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-williams-fork
-FETCHED: 2026-12-12T18:37:03+00:00
+FETCHED: 2026-12-12T18:48:54+00:00
 TITLE: River Page - Williams Fork | The Blue Quill Angler
 
 Skip to content
@@ -98,11 +98,11 @@ Dec 12
 5-Day Weather Outlook
 Sat, Dec 12
 🌧️
-20° / 9°
+21° / 3°
 Forecast outlook
 Sun, Dec 13
 ☁️
-19° / 3°
+19° / 1°
 Forecast outlook
 Mon, Dec 14
 🌧️

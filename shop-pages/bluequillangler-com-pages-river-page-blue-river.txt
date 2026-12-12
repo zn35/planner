@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-blue-river
-FETCHED: 2026-12-12T18:35:43+00:00
+FETCHED: 2026-12-12T18:47:42+00:00
 TITLE: River Page - Blue River | The Blue Quill Angler
 
 Skip to content
@@ -98,7 +98,7 @@ Dec 12
 5-Day Weather Outlook
 Sat, Dec 12
 🌧️
-15° / -4°
+14° / -4°
 Forecast outlook
 Sun, Dec 13
 ☁️
@@ -151,7 +151,7 @@ Mon, Dec 14
 23° / 7°
 Forecast outlook
 Tue, Dec 15
-☁️
+🌡️
 33° / 12°
 Forecast outlook
 Wed, Dec 16
