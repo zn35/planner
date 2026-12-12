@@ -28,7 +28,7 @@ def slug(url):
 def title(page):
     # A page that redirects while loading makes title() fail mid-navigation; let it settle and ask again.
     for _ in range(5):
-        try: return title(page)
+        try: return page.title() or ''
         except Exception:
             try: page.wait_for_load_state('domcontentloaded', timeout=15000)
             except Exception: pass
