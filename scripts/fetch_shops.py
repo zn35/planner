@@ -18,6 +18,7 @@ DATE_PATTERNS = [
     r'\b\d{1,2}[/-]\d{1,2}[/-]20\d\d\b',
     r'\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+20\d\d\b',
     r'\b20\d\d-\d\d-\d\d\b',
+    r'\b\d{1,2}/\d{1,2}/\d\d\b',          # Orvis: "Last Updated: 12/7/26"
 ]
 
 def slug(url):
@@ -34,7 +35,8 @@ def main():
     old = json.loads(status_path.read_text()) if status_path.exists() else {}
     status = {}
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        # HTTP/1.1 only: one shop's server drops HTTP/2 connections from headless Chrome.
+        browser = p.chromium.launch(args=['--disable-http2'])
         ctx = browser.new_context(
             user_agent='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
             viewport={'width': 1280, 'height': 1600}, locale='en-US', timezone_id='America/Denver')
