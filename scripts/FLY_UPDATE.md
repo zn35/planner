@@ -9,7 +9,13 @@ Goal: refresh `fly-reports.json` in this repo so the planner shows each shop's l
    - `water` (water temperature as the shop states it, or null);
    - `conditions` (1–3 short sentences in plain words);
    - `flies`: a list of `{type, pattern, size, color}`, where `type` is `Nymph`, `Dry` or `Streamer`.
-2. For every entry, open its `url` (WebFetch first; use the browser if the page needs JavaScript or WebFetch fails) and find the report date the shop shows.
+2. Pull the latest `main` first (`git pull`). A GitHub Action (`.github/workflows/shop-pages.yml`) opens every shop page in a headless browser about 20 minutes before each run and saves what it shows:
+   - `shop-pages/status.json` maps each `url` to `{ok, fetched, file, dates, error, last_ok}`.
+   - `shop-pages/<file>` is the page's full visible text.
+   For every entry, look up its `url` in `status.json`:
+   - **`ok` is true:** read `shop-pages/<file>` and find the report date the shop shows (the `dates` list is only a hint; read the text). Do not fetch the page yourself.
+   - **`ok` is false, or the url is missing:** try the page yourself (WebFetch, then the browser). If that also fails, keep the entry unchanged and list the shop as "couldn't check" in your summary.
+   Then, for each entry:
    - **Same date as stored:** leave the entry exactly as it is.
    - **Newer date:** rebuild the entry from the new report:
      - `date`: the shop's date.
@@ -28,4 +34,4 @@ Goal: refresh `fly-reports.json` in this repo so the planner shows each shop's l
 
 - Use only what the shop's page says. If a report is ambiguous, keep the old value.
 - Do not add or remove shops or rivers. The list is managed by the owner.
-- Do not edit any other file.
+- Do not edit any other file (the Action owns `shop-pages/`).

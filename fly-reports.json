@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "rivers": {
   "deckers": [
    {
@@ -965,14 +965,14 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-11-18",
+    "date": "2026-12-10",
     "url": "https://bluequillangler.com/pages/river-page-blue-river",
-    "water": null,
-    "conditions": "Technical and clear: stealth, depth control and drag-free drifts. Fish deeper slots and soft seams. Pat Dorsey's guide report Nov 11.",
+    "water": "40°F",
+    "conditions": "About 63 cfs, clear and low: technical fishing. Fish deeper slots, slower runs and pools just off the main current. Sporadic midges all day: small larvae and pupae, mysis near the dam, a sparse emerger when fish rise. Pat Dorsey's guide report Dec 8.",
     "flies": [
      {
       "type": "Nymph",
-      "pattern": "Dorsey's Mercury Black Beauty",
+      "pattern": "Mercury Black Beauty",
       "size": "#20–22",
       "color": null
      },
@@ -984,12 +984,6 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Juju Baetis",
-      "size": "#20–22",
-      "color": null
-     },
-     {
-      "type": "Nymph",
       "pattern": "Mysis imitation",
       "size": null,
       "color": null
@@ -997,67 +991,73 @@
      {
       "type": "Nymph",
       "pattern": "Top Secret Midge",
-      "size": null,
+      "size": "#20–22",
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Manhattan Midge",
-      "size": null,
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
+      "size": "#20–22",
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Top Secret Baetis",
-      "size": null,
+      "size": "#20–22",
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Chocolate Foam Wing Emerger",
-      "size": null,
+      "size": "#20–24",
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Micro San Juan Worm",
-      "size": null,
+      "size": "#18",
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Red Larva",
-      "size": null,
+      "size": "#20–22",
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Mercury Blood Midge",
-      "size": null,
+      "size": "#20",
       "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Buckskin",
-      "size": null,
+      "pattern": "Flashback Mercury Black Beauty",
+      "size": "#20",
       "color": null
      },
      {
-      "type": "Dry",
-      "pattern": "Mathew's Sparkle Dun",
-      "size": null,
+      "type": "Nymph",
+      "pattern": "Pat's Midge",
+      "size": "#20–24",
       "color": null
      },
      {
       "type": "Dry",
       "pattern": "Mole Fly",
-      "size": null,
+      "size": "#22",
       "color": null
      },
      {
       "type": "Dry",
       "pattern": "Parachute Adams",
-      "size": null,
+      "size": "#20–24",
       "color": null
      }
     ]
@@ -2678,10 +2678,10 @@
    },
    {
     "shop": "Rocky Mountain Anglers",
-    "date": "2026-11-13",
+    "date": "2026-12-11",
     "url": "https://rockymtanglers.com/river-reports/big-thompson-river/",
     "water": null,
-    "conditions": "About 25 cfs below Lake Estes. Midges the main food: nymph poison tungs, red larvae, foamback emergers; Griffith's Gnat and Mole Fly on top. In the canyon fish sunny, mid-depth pockets.",
+    "conditions": "Below Lake Estes bouncing between about 10 and 15–20 cfs. Midges the main food: Poison Tungs, red larvae and foamback emergers; Griffith's Gnat and Mole Fly on top. In the canyon only the sunny top mile is open before ice; nymph a Hare's Ear or caddis larva to an RS2, Black Beauty, Zebra Midge or blue Poison Tung with light weight. The inlet is icing up.",
     "flies": [
      {
       "type": "Nymph",
