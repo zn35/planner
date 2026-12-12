@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-11-mile-canyon
-FETCHED: 2026-12-12T18:47:24+00:00
+FETCHED: 2026-12-12T19:08:27+00:00
 TITLE: River Page - 11 Mile Canyon | The Blue Quill Angler
 
 Skip to content
@@ -93,7 +93,7 @@ CFS
 80
 80
 Dec 7
-Dec 9
+Dec 10
 Dec 12
 5-Day Weather Outlook
 Sat, Dec 12
