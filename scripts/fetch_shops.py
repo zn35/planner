@@ -25,6 +25,16 @@ def slug(url):
     s = re.sub(r'^https?://(www\.)?', '', url).rstrip('/')
     return re.sub(r'[^A-Za-z0-9]+', '-', s).strip('-')[:120]
 
+def title(page):
+    # A page that redirects while loading makes title() fail mid-navigation; let it settle and ask again.
+    for _ in range(5):
+        try: return title(page)
+        except Exception:
+            try: page.wait_for_load_state('domcontentloaded', timeout=15000)
+            except Exception: pass
+            page.wait_for_timeout(1500)
+    return ''
+
 def now():
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
 
@@ -51,16 +61,16 @@ def main():
                         if attempt: raise
                         time.sleep(5)
                 for _ in range(20):   # wait out "verifying your browser" screens (up to ~40 s)
-                    if not CHALLENGE.search(page.title() or ''): break
+                    if not CHALLENGE.search(title(page)): break
                     page.wait_for_timeout(2000)
                 try: page.wait_for_load_state('networkidle', timeout=15000)
                 except Exception: pass
                 page.wait_for_timeout(2000)
                 text = page.evaluate('document.body ? document.body.innerText : ""') or ''
                 text = re.sub(r'\n{3,}', '\n\n', text).strip()
-                if CHALLENGE.search(page.title() or '') or len(text) < 400:
-                    raise RuntimeError(f'page did not load (title: {page.title()!r}, {len(text)} chars)')
-                (OUT / rec['file']).write_text(f'URL: {url}\nFETCHED: {rec["fetched"]}\nTITLE: {page.title()}\n\n{text}\n')
+                if CHALLENGE.search(title(page)) or len(text) < 400:
+                    raise RuntimeError(f'page did not load (title: {title(page)!r}, {len(text)} chars)')
+                (OUT / rec['file']).write_text(f'URL: {url}\nFETCHED: {rec["fetched"]}\nTITLE: {title(page)}\n\n{text}\n')
                 found = []
                 for pat in DATE_PATTERNS:
                     found += [m.group(0) for m in re.finditer(pat, text[:8000], re.I)]
