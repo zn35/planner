@@ -21,6 +21,8 @@ DATE_PATTERNS = [
     r'\b\d{1,2}/\d{1,2}/\d\d\b',          # Orvis: "Last Updated: 12/7/26"
 ]
 
+HTTP1_HOSTS = ('rockymtanglers.com',)
+
 def slug(url):
     s = re.sub(r'^https?://(www\.)?', '', url).rstrip('/')
     return re.sub(r'[^A-Za-z0-9]+', '-', s).strip('-')[:120]
@@ -45,14 +47,17 @@ def main():
     old = json.loads(status_path.read_text()) if status_path.exists() else {}
     status = {}
     with sync_playwright() as p:
-        # HTTP/1.1 only: one shop's server drops HTTP/2 connections from headless Chrome.
-        browser = p.chromium.launch(args=['--disable-http2'])
-        ctx = browser.new_context(
+        # Most sites: a normal browser. Sites listed in HTTP1_HOSTS drop HTTP/2 connections from headless
+        # Chrome, so they get a second browser limited to HTTP/1.1.
+        browser = p.chromium.launch()
+        browser1 = p.chromium.launch(args=['--disable-http2'])
+        mk = lambda b: b.new_context(
             user_agent='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
             viewport={'width': 1280, 'height': 1600}, locale='en-US', timezone_id='America/Denver')
+        ctx, ctx1 = mk(browser), mk(browser1)
         for url in urls:
             rec = {'ok': False, 'fetched': now(), 'file': f'{slug(url)}.txt', 'chars': 0, 'dates': [], 'error': None}
-            page = ctx.new_page()
+            page = (ctx1 if any(h in url for h in HTTP1_HOSTS) else ctx).new_page()
             try:
                 for attempt in range(2):
                     try:
@@ -83,7 +88,7 @@ def main():
                 page.close()
             status[url] = rec
             print('OK  ' if rec['ok'] else 'FAIL', url, rec['dates'][:3] if rec['ok'] else rec['error'])
-        browser.close()
+        browser.close(); browser1.close()
     status_path.write_text(json.dumps(status, indent=1) + '\n')
 
 if __name__ == '__main__':
