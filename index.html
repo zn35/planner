@@ -202,6 +202,7 @@ ul.fl li small{color:var(--ink2);white-space:nowrap}
 tr.toprow td{background:var(--panel);padding-left:10px;border-bottom:2px solid var(--rule)}
 tr.toprow td:first-child{padding-left:10px}
 .bdg{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:3px 5px;border:1.5px solid var(--ink);color:var(--ink);vertical-align:1px}
+ul.fl.foods{display:flex;flex-wrap:wrap;gap:4px 18px}
 .bdg.all{background:var(--ink);color:var(--bg)}
 @media(max-width:700px){tr.toprow{background:var(--panel);padding:10px 10px 4px}tr.toprow td{padding-left:0;border:0}}
 .hot{margin-top:16px;padding:14px 16px 12px;background:var(--panel)}
@@ -1229,10 +1230,37 @@ const FLY = (() => {
     if (f.type==='Dry' && /midge/i.test(f.pattern)) return 'Midge dry';
     return f.pattern; };
   const TYPE_NAME = {Nymph:'Nymph', Dry:'Dry', Streamer:'Streamer'};
+  // Food groups: what a fly imitates, so "midges, full lifecycle (no pattern named)" and a Black Beauty both count
+  // as midges. First match wins; order matters (e.g. "Pat's Midge" is a midge, not a stonefly).
+  const FOOD = [
+    [/midge|black beauty|zebra|disco|wd-?40|bling|brassie|jedi|not much|blood|red larva|mercury (black|blood)|griffith|gnat|mole fly|poison tung|top secret midge|chironomid|foamback|tailwater tiny/i,'Midges'],
+    [/pmd|pale morning/i,'PMDs'], [/trico/i,'Tricos'],
+    [/baetis|bwo|blue[- ]wing|\brs-?2\b|pheasant tail|juju|micro mayfly|barr'?s emerger|foam ?wing|sipper|olive haze|mayfly|darth|sparkle ?dun|compar[a]?dun|hackle stacker/i,'BWOs'],
+    [/mysis/i,'Mysis'], [/scud|sow ?bug|shrimp|ray charles/i,'Scuds & sow bugs'], [/worm/i,'Worms'], [/egg|sunny side/i,'Eggs'],
+    [/caddis/i,'Caddis'], [/stone|rubber leg|get-?it-?down/i,'Stoneflies'], [/crane ?fly/i,'Crane flies'],
+    [/leech|bugger|dungeon|sculp|minnow|streamer|slump|peanut|gonga|geisha|slum lord/i,'Streamers & leeches'],
+    [/\bant\b|beetle|hopper|chubb|stomper|parachute adams|purple haze|humpy|copper john|prince|rainbow warrior|spanish bullet|duracell|hare'?s ear|"?it"? bug|tung stud|the ticket|sloan/i,'Attractors & terrestrials'],
+  ];
+  const food = f => { for (const [re, n] of FOOD) if (re.test(f.pattern)) return n; return f.type==='Streamer' ? 'Streamers & leeches' : null; };
+  // A general entry like "Caddis larva (no pattern named)" counts toward its food group, not as a fly pattern.
+  const generic = f => /no pattern named/i.test(f.pattern);
+  // The food a shop's write-up mentions first ("Midges now the main food; BWOs on overcast afternoons" → Midges).
+  function lead(text){ let best = null, at = Infinity;
+    for (const [re, n] of FOOD){ const m = re.exec(text||''); if (m && m.index < at){ at = m.index; best = n; } }
+    return best; }
+  function foods(list){
+    const m = new Map();
+    for (const r of list){ const seen = new Set(), ld = lead(r.conditions);
+      for (const f of r.flies){ const g = food(f); if (!g) continue; let o = m.get(g);
+        if (!o){ o = {name:g, shops:[], n:0}; m.set(g, o); }
+        o.n++; if (!seen.has(g)){ seen.add(g); o.shops.push(r.shop); if (g===ld) o.lead = (o.lead||0) + 1; } } }
+    // Ordered by shops, then by how many write-ups lead with it, then by how many of their flies imitate it.
+    return [...m.values()].sort((a,b) => b.shops.length - a.shops.length || (b.lead||0) - (a.lead||0) || b.n - a.n || a.name.localeCompare(b.name));
+  }
   function rank(list){
     const m = new Map();
     for (const r of list){ const w = Math.exp(-Math.max(0, age(r.date))/14); const seen = new Set();
-      for (const f of r.flies){ const n = family(f); let o = m.get(n);
+      for (const f of r.flies){ if (generic(f)) continue; const n = family(f); let o = m.get(n);
         if (!o){ o = {name:n, shops:[], w:0, types:{}, sizes:[]}; m.set(n, o); }
         o.types[f.type] = (o.types[f.type]||0) + 1;
         (String(f.size||'').match(/\d+/g)||[]).forEach(x => o.sizes.push(+x));
@@ -1249,7 +1277,7 @@ const FLY = (() => {
   function byType(list){
     const m = new Map();
     for (const r of list){ const w = Math.exp(-Math.max(0, age(r.date))/14);
-      for (const f of r.flies){ const n = family(f), k = f.type+'|'+n; let o = m.get(k);
+      for (const f of r.flies){ if (generic(f)) continue; const n = family(f), k = f.type+'|'+n; let o = m.get(k);
         if (!o){ o = {name:n, type:f.type, shops:new Set(), w:0, sizes:[]}; m.set(k, o); }
         (String(f.size||'').match(/\d+/g)||[]).forEach(x => o.sizes.push(+x));
         if (!o.shops.has(r.shop)){ o.shops.add(r.shop); o.w += w; } } }
@@ -1288,7 +1316,13 @@ const FLY = (() => {
     const sz = a => { if (!a.length) return ''; const lo = Math.min(...a), hi = Math.max(...a); return lo===hi ? '#'+lo : '#'+lo+'–'+hi; };
     if (n === 1) h += `<tr class="toprow"><td colspan="${shown.length+1}"><b>Most listed across shops</b><span class="fd">Only one shop has a current report for this river, so there is nothing to compare yet.</span></td></tr>`;
     else {
-    h += `<tr class="toprow"><td><b>Most listed across shops</b><span class="fd">How many of the ${n} shops list each fly. Similar patterns count together (Mercury RS2 and CDC RS2 count as RS2).</span></td>`;
+    const fg = foods(list);
+    if (fg.length){ const ftk = tab+'|foods', fall = expanded.has(ftk), fvis = fall ? fg : fg.slice(0, 5);
+      h += `<tr class="toprow"><td><b>Main foods across shops</b><span class="fd">How many of the ${n} shops point to each food, by any fly that imitates it, named or not. Ties go to the food their write-ups mention first.</span></td>` +
+        `<td colspan="${shown.length}"><ul class="fl foods">` + fvis.map(o =>
+          `<li title="${e(o.shops.join(', '))} · ${o.n} fl${o.n===1?'y':'ies'} listed"><b>${e(o.name)}</b> <span class="bdg${o.shops.length===n?' all':''}">${o.shops.length}/${n}</span> <small>${o.n} fl${o.n===1?'y':'ies'}</small></li>`).join('') + '</ul>' +
+        (fg.length > 5 ? `<button class="lnk" data-x="${e(ftk)}">${fall ? 'show fewer' : '+ '+(fg.length-5)+' more'}</button>` : '') + '</td></tr>'; }
+    h += `<tr class="toprow"><td><b>Most listed across shops</b><span class="fd">How many of the ${n} shops list each named fly. Similar patterns count together (Mercury RS2 and CDC RS2 count as RS2).</span></td>`;
     for (const [t, label] of shown){
       const arr = top[t] || [], tk = tab+'|top|'+t, all = expanded.has(tk), vis = all ? arr : arr.slice(0, 3);
       if (!arr.length){ h += `<td><span class="flab">${label}: most listed</span><span class="none">No ${label.toLowerCase()} on more than one list</span></td>`; continue; }
