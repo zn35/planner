@@ -1,5 +1,5 @@
 URL: https://anglerscovey.com/fishing-locations/south-platte-river-dream-stream/
-FETCHED: 2026-12-13T00:26:51+00:00
+FETCHED: 2026-12-13T17:29:52+00:00
 TITLE: South Platte River – Dream Stream - Angler's Covey
 
 Skip to content
@@ -69,9 +69,9 @@ NEWSLETTER ARCHIVE
 SHOP ONLINE
 WHERE TO GO
 SOUTH PLATTE RIVER – DREAM STREAM
-Flow 74 ft3/s
-Temp 16 °F
-Wind 8 MPH NW
+Flow 86 ft3/s
+Temp 12 °F
+Wind 6 MPH W
 VIEW INFO
 CURRENT REPORTS
 OPEN 9 AM TO 6 PM DAILY
