@@ -150,8 +150,12 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .fnote{font-size:12px;color:var(--ink2);margin:2px 0 6px;line-height:1.4}
 .dpick .note{color:var(--ink2);font-size:12.5px;margin-left:4px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:10px 16px;margin:10px 0 6px}
-.dpick.master{padding:8px 0;margin:18px 0 0;border-bottom:1px solid var(--grid)}
-.dpick .mlab{font-weight:600;font-size:13.5px;margin-right:4px}
+.dpick.master{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:30px 0 4px;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:8px;background:var(--panel)}
+.dpick.master .mhead{display:flex;flex-direction:column;gap:2px;flex:1 1 220px;min-width:0}
+.dpick.master .mlab{font:700 16px Archivo,sans-serif;letter-spacing:.01em}
+.dpick.master .msub{font-size:12.5px;color:var(--ink2);line-height:1.35}
+.dpick.master .mdays{display:flex;flex-wrap:wrap;gap:6px}
+.dpick.master .chip{min-height:38px;padding:5px 15px;font-size:14px;font-weight:600;border-radius:6px}
 .dpick .own{all:unset;cursor:pointer;font-size:12.5px;color:var(--ink2);text-decoration:underline;margin-left:6px}.dpick .own:focus-visible{outline:3px solid var(--red)}.dpick .own[hidden]{display:none}
 .cards.wide{grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr))}
 .card{border-left:3px solid;padding:1px 0 2px 9px;font-size:13px;line-height:1.4;color:var(--ink2);min-width:0}
@@ -354,7 +358,7 @@ tr.toprow td:first-child{padding-left:10px}
 
 <details><summary>Number cards, the Summarize picker and Compare rivers</summary>
 <ul class="notes">
-<li><b>Days:</b> the page opens on tomorrow; add days in the calendar. “Day for all weather numbers”, above the first weather chart, sets the day for every weather card and for Compare rivers. Each chart (and the table) also has its own row of day buttons to pick a different day for just that one; “↺ back to …” returns it to the central day, and picking a new central day resets them all.</li>
+<li><b>Days:</b> the page opens on tomorrow; add days in the calendar. “Weather day”, the highlighted bar above the first weather chart, sets the day for every weather card and for Compare rivers. Each chart (and the table) also has its own row of day buttons to pick a different day for just that one; “↺ back to …” returns it to the central day, and picking a new central day resets them all.</li>
 <li><b>Cards:</b> one per river above each chart, in the river's line color. Weather cards give the average for the chosen day inside the fishing window, with the lowest and highest hour in brackets. Flow cards always show the latest reading.</li>
 <li><b>Percentile bar:</b> where the latest flow sits among every daily flow within a week either side of today's date over the last 20 years. Shaded = 10th to 90th percentile, tick = median, dot = now. Rebuilt every Monday and Thursday from USGS and DWR daily records.</li>
 <li><b>Steady / changed:</b> how long the flow has stayed within 10% of the latest reading. A change of 10% or more in the last 24 hours shows as an arrow with the percent. The line below gives the change over 24, 48 and 72 hours.</li>
@@ -829,8 +833,8 @@ const dayLab = k => { const d = new Date(k); return DOW[d.getDay()]+' '+d.getDat
 // One-day picker (buttons for the shown days); with a single day shown it is just a label.
 function dayPick(k){ const win = hasHL() ? fmtM(S.w0)+'–'+(S.w1>=1440?'midnight':fmtM(S.w1)) : 'all hours', dk = dayFor(k);
   if (S.days.length<2) return k==='all' ? '' : `<div class="dpick" data-p="${esc(k)}"><span class="note">${esc(dayLab(dk))} · ${esc(win)}</span></div>`;
-  const lead = k==='all' ? '<span class="mlab">Day for all weather numbers</span>' : '';
-  const tail = k==='all' ? `<span class="note">${esc(win)} · each chart and the table can still pick its own</span>`
+  const lead = k==='all' ? `<div class="mhead"><span class="mlab">Weather day</span><span class="msub">Sets the numbers on every weather chart and in Compare rivers (${esc(win)}). Each chart can still pick its own day.</span></div><div class="mdays">` : '';
+  const tail = k==='all' ? `</div>`
     : `<span class="note">${esc(win)}</span><button class="own" data-r="${esc(k)}" ${ownDay(k)?'':'hidden'}>↺ back to ${esc(dayLab(dayFor('all')))}</button>`;
   return `<div class="dpick${k==='all'?' master':''}" data-p="${esc(k)}" role="group" aria-label="${k==='all'?'Day for all weather numbers':'Day for these numbers'}">` + lead + S.days.map(d => `<button class="chip" data-d="${esc(d)}" aria-pressed="${d===dk}">${esc(dayLab(d))}</button>`).join('') + tail + `</div>`; }
 // Keep every picker's buttons in step with the central day and any overrides.
