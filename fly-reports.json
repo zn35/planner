@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "rivers": {
   "deckers": [
    {
@@ -902,10 +902,10 @@
    },
    {
     "shop": "Breckenridge Outfitters",
-    "date": "2026-12-07",
+    "date": "2026-12-14",
     "url": "https://fishingreports.orvis.com/west/colorado/blue-river",
     "water": "50°F",
-    "conditions": "Water low below Dillon Dam and getting low in Breckenridge; high below Green Mountain Reservoir. Fishing well below the dam and north of Silverthorne: nymph there, best 8 am–1 pm. Via the Orvis report page.",
+    "conditions": "Water getting low in Breckenridge, low below Dillon Dam in Silverthorne and high below Green Mountain Reservoir. Fishing well below the dam and north of Silverthorne: nymph there, best 8 am–1 pm. Via the Orvis report page.",
     "flies": [
      {
       "type": "Nymph",
@@ -2939,5 +2939,5 @@
    }
   ]
  },
- "checked": "2026-12-14T13:47:01-07:00"
+ "checked": "2026-12-14T16:47:37-07:00"
 }
