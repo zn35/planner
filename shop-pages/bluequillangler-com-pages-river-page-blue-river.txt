@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-blue-river
-FETCHED: 2026-12-14T17:55:24+00:00
+FETCHED: 2026-12-14T21:29:13+00:00
 TITLE: River Page - Blue River | The Blue Quill Angler
 
 Skip to content
@@ -75,7 +75,7 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 Blue River — Below Dillon
-USGS • Updated Dec 14, 10:15 AM
+USGS • Updated Dec 14, 2:15 PM
 CURRENT FLOW
 59
 CFS
@@ -93,16 +93,16 @@ CFS
 72
 59
 Dec 9
-Dec 11
+Dec 12
 Dec 14
 5-Day Weather Outlook
 Mon, Dec 14
 ☁️
-16° / 5°
+15° / 4°
 Forecast outlook
 Tue, Dec 15
 🌧️
-32° / 12°
+31° / 12°
 Forecast outlook
 Wed, Dec 16
 🌧️
@@ -117,9 +117,9 @@ Fri, Dec 18
 25° / 6°
 Forecast outlook
 Blue River — Below Green Mountain Reservoir
-USGS • Updated Dec 14, 10:00 AM
+USGS • Updated Dec 14, 2:00 PM
 CURRENT FLOW
-147
+153
 CFS
 HISTORICAL REF.
 275
@@ -135,20 +135,20 @@ CFS
 165
 55
 Dec 9
-Dec 11
+Dec 12
 Dec 14
 5-Day Weather Outlook
 Mon, Dec 14
 ☁️
-22° / 10°
+21° / 10°
 Forecast outlook
 Tue, Dec 15
 🌧️
-38° / 15°
+37° / 17°
 Forecast outlook
 Wed, Dec 16
 ☁️
-25° / 8°
+25° / 7°
 Forecast outlook
 Thu, Dec 17
 🌧️
