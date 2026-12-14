@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream
-FETCHED: 2026-12-14T00:20:28+00:00
+FETCHED: 2026-12-14T17:55:43+00:00
 TITLE: River Page - Charlie Meyers SWA (Dream Stream) | The Blue Quill Angler
 
 Skip to content
@@ -75,9 +75,9 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — Dream Stream
-Colorado DWR • Updated Dec 13, 3:00 PM
+Colorado DWR • Updated Dec 14, 9:00 AM
 CURRENT FLOW
-76
+91
 CFS
 HISTORICAL REF.
 Not Available
@@ -92,29 +92,29 @@ CFS
 113
 91
 69
-Dec 8
+Dec 9
 Dec 11
-Dec 13
+Dec 14
 5-Day Weather Outlook
-Sun, Dec 13
-☁️
-22° / -3°
-Forecast outlook
 Mon, Dec 14
 ☁️
-23° / 0°
+22° / 4°
 Forecast outlook
 Tue, Dec 15
 ☁️
-35° / 9°
+37° / 6°
 Forecast outlook
 Wed, Dec 16
-🌧️
-31° / 8°
+☁️
+29° / 7°
 Forecast outlook
 Thu, Dec 17
 ☁️
-36° / 7°
+37° / 7°
+Forecast outlook
+Fri, Dec 18
+☁️
+30° / 9°
 Forecast outlook
 
 BUILD YOUR FLY BOX
@@ -123,13 +123,13 @@ Recommended flies for Dream Stream
 
 Selected by the Blue Quill Angler team for fishing Dream Stream. See the fishing reports above for specific patterns, sizes, and techniques.
 
-Dorseys Mercury Flashback Black Beauty
-SHOP FLY
 Top Secret Midge
 SHOP FLY
-San Juan Worm
+Dorseys Mercury Flashback Black Beauty
 SHOP FLY
 Dorsey's Mercury Midge
+SHOP FLY
+San Juan Worm
 SHOP FLY
 Parachute Adams
 SHOP FLY
