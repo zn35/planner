@@ -602,10 +602,10 @@
   "blue": [
    {
     "shop": "Cutthroat Anglers",
-    "date": "2026-12-09",
+    "date": "2026-12-15",
     "url": "https://www.fishcolorado.com/pages/blue-river-silverthorne",
     "water": "40°F out of the dam",
-    "conditions": "Low and clear, low 60s cfs (Current Conditions says 53); can stain after snow. Technical. Mysis near the dam; #18–24 Baetis, egg and midge patterns downstream through town. Skip bigger nymphs, use one small split shot, and sight fish: expect many repeat drifts for picky fish.",
+    "conditions": "Low and clear at 59 cfs, settled in the low 60s; can stain after snow. Technical. Mysis near the dam; #18–24 Baetis, egg and midge patterns downstream through town. Skip bigger nymphs, use one small split shot, and sight fish: picky fish may take 20–30 drifts.",
     "flies": [
      {
       "type": "Nymph",
@@ -2939,5 +2939,5 @@
    }
   ]
  },
- "checked": "2026-12-15T13:47:09-07:00"
+ "checked": "2026-12-15T16:47:29-07:00"
 }
