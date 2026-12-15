@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "rivers": {
   "deckers": [
    {
@@ -543,10 +543,10 @@
    },
    {
     "shop": "Royal Gorge Anglers",
-    "date": "2026-12-07",
+    "date": "2026-12-15",
     "url": "https://www.royalgorgeanglers.com/fishing-reports/arkansas-river-tailwater-report/",
     "water": null,
-    "conditions": "Stained, about 2 ft visibility. Midges now the main food; BWOs on overcast afternoons. Best 9 am–3 pm. Indicator or tight-line nymphing in deeper runs, tailouts and soft seams with long leaders and 5X–6X; double dry or light dry-dropper when fish rise. No specific patterns named.",
+    "conditions": "Stained, about 2 ft visibility. Winter mode: midges are the main food, BWOs secondary. Best 9 am–3 pm. Indicator or tight-line nymphing in deeper runs, soft seams, tailouts and slower water with long leaders and 5X–6X; midday midge rises allow double dry or light dry-dropper. No specific patterns named.",
     "flies": [
      {
       "type": "Nymph",
@@ -2939,5 +2939,5 @@
    }
   ]
  },
- "checked": "2026-12-15T09:47:29-07:00"
+ "checked": "2026-12-15T13:47:09-07:00"
 }
