@@ -1,5 +1,5 @@
 URL: https://www.fishcolorado.com/pages/blue-river-silverthorne
-FETCHED: 2026-12-15T17:53:11+00:00
+FETCHED: 2026-12-15T21:38:24+00:00
 TITLE: Blue River In Silverthorne – Cutthroat Anglers
 
 Skip to content
@@ -9,9 +9,9 @@ Search
 Cart
 BLUE RIVER IN SILVERTHORNE
 
- UPDATED: 12/9/2026
+ UPDATED: 12/15/2026
 
-Flow: 63 CFS River Graph
+Flow: 59 CFS River Graph
 
 GUIDE TIP OF THE WEEK:
 
@@ -19,11 +19,11 @@ Flows have settled into the low 60’s for a bit now. Fishing will be technical 
 
 CURRENT CONDITIONS:
 
-River flow: 53 CFS
+River flow: 59 CFS
 
 Water temperature: 40 degrees out of the dam
 
-Water clarity:Clear but keep an out during or after snowstorms, snow removal will cause water to stain
+Water clarity: Clear but keep an eye during or after snowstorms, snow removal will cause water to stain
 
 CURRENT FOOD SOURCES:
 
