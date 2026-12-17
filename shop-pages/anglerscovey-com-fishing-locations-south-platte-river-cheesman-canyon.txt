@@ -1,5 +1,5 @@
 URL: https://anglerscovey.com/fishing-locations/south-platte-river-cheesman-canyon/
-FETCHED: 2026-12-16T23:52:07+00:00
+FETCHED: 2026-12-17T20:58:30+00:00
 TITLE: South Platte River – Cheesman Canyon - Angler's Covey
 
 Skip to content
@@ -69,8 +69,8 @@ NEWSLETTER ARCHIVE
 SHOP ONLINE
 WHERE TO GO
 SOUTH PLATTE RIVER – CHEESMAN CANYON
-Flow 89 ft3/s
-Temp 27 °F
+Flow 97 ft3/s
+Temp 48 °F
 Wind 2 MPH SW
 VIEW INFO
 CURRENT REPORTS

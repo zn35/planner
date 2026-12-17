@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-11-mile-canyon
-FETCHED: 2026-12-17T17:04:57+00:00
+FETCHED: 2026-12-17T20:58:45+00:00
 TITLE: River Page - 11 Mile Canyon | The Blue Quill Angler
 
 Skip to content
@@ -75,9 +75,9 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — 11 Mile Canyon
-Colorado DWR • Updated Dec 17, 8:00 AM
+Colorado DWR • Updated Dec 17, 12:00 PM
 CURRENT FLOW
-81
+80
 CFS
 HISTORICAL REF.
 Not Available
@@ -93,28 +93,28 @@ CFS
 81
 80
 Dec 12
-Dec 14
+Dec 15
 Dec 17
 5-Day Weather Outlook
 Thu, Dec 17
 ☁️
-45° / 6°
+44° / 6°
 Forecast outlook
 Fri, Dec 18
 ☁️
-44° / 8°
+43° / 10°
 Forecast outlook
 Sat, Dec 19
 ☁️
-41° / 17°
+40° / 22°
 Forecast outlook
 Sun, Dec 20
 ☁️
-39° / 19°
+42° / 18°
 Forecast outlook
 Mon, Dec 21
 ☁️
-40° / 22°
+39° / 22°
 Forecast outlook
 
 BUILD YOUR FLY BOX
