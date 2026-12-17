@@ -4,10 +4,10 @@
   "deckers": [
    {
     "shop": "Flies & Lies",
-    "date": "2026-11-27",
+    "date": "2026-12-17",
     "url": "https://www.flies-n-lies.com/fishing-report",
-    "water": "38–40°F in the mornings",
-    "conditions": "Clear and low. Bite slow until about 9:30–10 am. Midges are the main food, some Baetis on warmer days. Egg bites good in shelves, riffles and lighter pocket water. Browns spawning: watch for redds.",
+    "water": null,
+    "conditions": "90 cfs below Cheesman Dam and at Trumbull, water clear. A midge game: fish deeper runs, slow seams and pockets, best from about 10 am and in sunny spots. Red, tan and black midges best; lead with a small Perdigon, leech or scud and trail a small midge or emerger, with occasional dry fly chances when midges hatch.",
     "flies": [
      {
       "type": "Nymph",
@@ -17,33 +17,39 @@
      },
      {
       "type": "Nymph",
-      "pattern": "BH Hare's Ear",
-      "size": "#20",
-      "color": null
+      "pattern": "Lite Bright Perdigon",
+      "size": "#18",
+      "color": "blue or black"
      },
      {
       "type": "Nymph",
-      "pattern": "Jedi Master",
-      "size": "#22–24",
+      "pattern": "UV Scud",
+      "size": "#16",
       "color": "olive"
      },
      {
       "type": "Nymph",
-      "pattern": "Not Much",
-      "size": "#20–24",
-      "color": "black"
+      "pattern": "Mini Leech",
+      "size": "#16",
+      "color": "brown"
      },
      {
       "type": "Nymph",
-      "pattern": "Juan's Money Midge",
-      "size": "#22–24",
+      "pattern": "Black Beauty",
+      "size": "#20–24",
       "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Zebra Midge",
-      "size": "#20",
-      "color": "red"
+      "pattern": "Demon Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "UV Midge",
+      "size": "#22–24",
+      "color": "brown"
      },
      {
       "type": "Nymph",
@@ -53,13 +59,13 @@
      },
      {
       "type": "Nymph",
-      "pattern": "WD-40",
-      "size": "#22",
-      "color": "brown"
+      "pattern": "Bling Midge",
+      "size": "#22–24",
+      "color": "tan or grey"
      },
      {
       "type": "Dry",
-      "pattern": "Hackle Wing BWO",
+      "pattern": "Fore and Aft",
       "size": "#22–24",
       "color": null
      },
@@ -73,19 +79,13 @@
       "type": "Dry",
       "pattern": "Mole Fly",
       "size": "#22–24",
-      "color": null
+      "color": "brown"
      },
      {
       "type": "Streamer",
       "pattern": "BH Krystal Bugger",
       "size": "#10",
       "color": "black or white"
-     },
-     {
-      "type": "Streamer",
-      "pattern": "Mini Peanut Envy",
-      "size": "#10",
-      "color": "cream or olive"
      }
     ]
    },
@@ -1536,10 +1536,10 @@
    },
    {
     "shop": "Flies & Lies",
-    "date": "2026-11-27",
+    "date": "2026-12-17",
     "url": "https://www.flies-n-lies.com/fishing-report",
-    "water": "38–40°F in the mornings",
-    "conditions": "Combined Deckers / Cheesman report. Clear and low. Bite slow until about 9:30–10 am. Midges are the main food, some Baetis on warmer days. Egg bites good in shelves, riffles and lighter pocket water. Browns spawning: watch for redds.",
+    "water": null,
+    "conditions": "Combined Deckers / Cheesman report. 90 cfs below Cheesman Dam and at Trumbull, water clear. A midge game: fish deeper runs, slow seams and pockets, best from about 10 am and in sunny spots. Red, tan and black midges best; lead with a small Perdigon, leech or scud and trail a small midge or emerger, with occasional dry fly chances when midges hatch.",
     "flies": [
      {
       "type": "Nymph",
@@ -1549,33 +1549,39 @@
      },
      {
       "type": "Nymph",
-      "pattern": "BH Hare's Ear",
-      "size": "#20",
-      "color": null
+      "pattern": "Lite Bright Perdigon",
+      "size": "#18",
+      "color": "blue or black"
      },
      {
       "type": "Nymph",
-      "pattern": "Jedi Master",
-      "size": "#22–24",
+      "pattern": "UV Scud",
+      "size": "#16",
       "color": "olive"
      },
      {
       "type": "Nymph",
-      "pattern": "Not Much",
-      "size": "#20–24",
-      "color": "black"
+      "pattern": "Mini Leech",
+      "size": "#16",
+      "color": "brown"
      },
      {
       "type": "Nymph",
-      "pattern": "Juan's Money Midge",
-      "size": "#22–24",
+      "pattern": "Black Beauty",
+      "size": "#20–24",
       "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Zebra Midge",
-      "size": "#20",
-      "color": "red"
+      "pattern": "Demon Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "UV Midge",
+      "size": "#22–24",
+      "color": "brown"
      },
      {
       "type": "Nymph",
@@ -1585,13 +1591,13 @@
      },
      {
       "type": "Nymph",
-      "pattern": "WD-40",
-      "size": "#22",
-      "color": "brown"
+      "pattern": "Bling Midge",
+      "size": "#22–24",
+      "color": "tan or grey"
      },
      {
       "type": "Dry",
-      "pattern": "Hackle Wing BWO",
+      "pattern": "Fore and Aft",
       "size": "#22–24",
       "color": null
      },
@@ -1605,19 +1611,13 @@
       "type": "Dry",
       "pattern": "Mole Fly",
       "size": "#22–24",
-      "color": null
+      "color": "brown"
      },
      {
       "type": "Streamer",
       "pattern": "BH Krystal Bugger",
       "size": "#10",
       "color": "black or white"
-     },
-     {
-      "type": "Streamer",
-      "pattern": "Mini Peanut Envy",
-      "size": "#10",
-      "color": "cream or olive"
      }
     ]
    },
@@ -2678,10 +2678,10 @@
    },
    {
     "shop": "Rocky Mountain Anglers",
-    "date": "2026-12-11",
+    "date": "2026-12-17",
     "url": "https://rockymtanglers.com/river-reports/big-thompson-river/",
     "water": null,
-    "conditions": "Below Lake Estes bouncing between about 10 and 15–20 cfs. Midges the main food: Poison Tungs, red larvae and foamback emergers; Griffith's Gnat and Mole Fly on top. In the canyon only the sunny top mile is open before ice; nymph a Hare's Ear or caddis larva to an RS2, Black Beauty, Zebra Midge or blue Poison Tung with light weight. The inlet is icing up.",
+    "conditions": "Below Lake Estes bumping back up to about 15–20 cfs at times and likely to keep bouncing. Midges the main food at the tailwater: Poison Tungs, red larvae and foamback emergers; Griffith's Gnat and Mole Fly on top. In the canyon only sunnier water in the top mile or so; fish sunny mid-depth runs with a caddis larva on point. The inlet is past its prime and icing up.",
     "flies": [
      {
       "type": "Nymph",
@@ -2834,6 +2834,24 @@
       "color": null
      },
      {
+      "type": "Nymph",
+      "pattern": "Leech",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Worm",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Egg",
+      "size": null,
+      "color": null
+     },
+     {
       "type": "Dry",
       "pattern": "Micro Chubby",
       "size": "#14–18",
@@ -2939,5 +2957,5 @@
    }
   ]
  },
- "checked": "2026-12-17T13:47:00-07:00"
+ "checked": "2026-12-17T16:47:00-07:00"
 }
