@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "rivers": {
   "deckers": [
    {
@@ -1195,10 +1195,10 @@
    },
    {
     "shop": "Sunrise Anglers",
-    "date": "2026-12-09",
+    "date": "2026-12-16",
     "url": "https://fishingreports.orvis.com/west/colorado/boulder-creek",
-    "water": "46°F",
-    "conditions": "Big bump in flows; fish are cold but eating bigger offerings. Midges on the middle stem and upper South Boulder; midges, Baetis and Mysis at Walker. Nymph rig, dries with droppers in pockets, high-stick tight holes. Ice on the South Boulder trail. Via the Orvis report page.",
+    "water": "38°F",
+    "conditions": "Entering winter; the canyon will start to freeze, so pick sunny days. Middle stem at minimum flow with midges the norm until February; small browns rise, so slow down and hit your target. South Boulder below Gross Dam has ideal flows but an icy trail; midges, Baetis and Mysis at Walker. Nymph rig, dries with droppers in pockets, high-stick tight holes. Via the Orvis report page.",
     "flies": [
      {
       "type": "Nymph",
@@ -2939,5 +2939,5 @@
    }
   ]
  },
- "checked": "2026-12-16T16:47:15-07:00"
+ "checked": "2026-12-17T09:48:00-07:00"
 }
