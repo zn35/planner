@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "rivers": {
   "deckers": [
    {
@@ -2292,10 +2292,10 @@
   "williamsfork": [
    {
     "shop": "Cutthroat Anglers",
-    "date": "2026-12-03",
+    "date": "2026-12-18",
     "url": "https://fishcolorado.com/pages/williams-fork-river",
-    "water": "In the 40s°F",
-    "conditions": "About 17–20 cfs, just above winter minimum, clear. The shop suggests fishing elsewhere for now. If you go: light nymph rig with Baetis and midges, small dries, or strip leeches and buggers.",
+    "water": "In the 30s°F",
+    "conditions": "Flows up a bit to about 40 cfs, clear; the shop now calls it a good option. Focus on deeper slow water, drop-offs and seams with a light nymph rig of Baetis nymphs and midges; small dries can work, and stripped leeches and buggers are worth a try.",
     "flies": [
      {
       "type": "Nymph",
@@ -2957,5 +2957,5 @@
    }
   ]
  },
- "checked": "2026-12-18T13:47:05-07:00"
+ "checked": "2026-12-18T16:47:00-07:00"
 }
