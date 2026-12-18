@@ -1,5 +1,5 @@
 URL: https://anglerscovey.com/fishing-locations/south-platte-river-deckers/
-FETCHED: 2026-12-17T23:50:14+00:00
+FETCHED: 2026-12-18T16:56:20+00:00
 TITLE: South Platte River – Deckers - Angler's Covey
 
 Skip to content
@@ -70,8 +70,8 @@ SHOP ONLINE
 WHERE TO GO
 SOUTH PLATTE RIVER – DECKERS
 Flow 91 ft3/s
-Temp 45 °F
-Wind 2 MPH NE
+Temp 29 °F
+Wind 7 MPH S
 VIEW INFO
 CURRENT REPORTS
 OPEN 9 A.M. TO 6 P.M. DAILY

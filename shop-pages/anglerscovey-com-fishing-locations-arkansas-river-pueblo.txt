@@ -1,5 +1,5 @@
 URL: https://anglerscovey.com/fishing-locations/arkansas-river-pueblo
-FETCHED: 2026-12-17T23:50:05+00:00
+FETCHED: 2026-12-18T16:56:11+00:00
 TITLE: Arkansas River – Pueblo - Angler's Covey
 
 Skip to content
@@ -69,9 +69,9 @@ NEWSLETTER ARCHIVE
 SHOP ONLINE
 WHERE TO GO
 ARKANSAS RIVER – PUEBLO
-Flow 67 ft3/s
-Temp 57 °F
-Wind 7 MPH S
+Flow 68 ft3/s
+Temp 35 °F
+Wind 2 MPH S
 VIEW INFO
 CURRENT REPORTS
 OPEN 9 AM TO 6 PM DAILY
