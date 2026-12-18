@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-cheesman-canyon-1
-FETCHED: 2026-12-18T16:57:26+00:00
+FETCHED: 2026-12-18T20:57:34+00:00
 TITLE: River Page - Cheesman Canyon | The Blue Quill Angler
 
 Skip to content
@@ -75,7 +75,7 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — Cheesman Canyon
-Colorado DWR • Updated Dec 18, 8:00 AM
+Colorado DWR • Updated Dec 18, 12:00 PM
 CURRENT FLOW
 114
 CFS
@@ -93,7 +93,7 @@ CFS
 82
 51
 Dec 13
-Dec 15
+Dec 16
 Dec 18
 5-Day Weather Outlook
 Fri, Dec 18
@@ -102,19 +102,19 @@ Fri, Dec 18
 Forecast outlook
 Sat, Dec 19
 ☁️
-56° / 34°
+57° / 36°
 Forecast outlook
 Sun, Dec 20
 ☁️
-46° / 28°
+46° / 32°
 Forecast outlook
 Mon, Dec 21
 ☁️
 47° / 31°
 Forecast outlook
 Tue, Dec 22
-🌧️
-31° / 14°
+❄️
+33° / 13°
 Forecast outlook
 
 BUILD YOUR FLY BOX
