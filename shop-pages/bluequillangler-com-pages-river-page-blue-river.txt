@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-blue-river
-FETCHED: 2026-12-18T23:50:56+00:00
+FETCHED: 2026-12-19T16:56:43+00:00
 TITLE: River Page - Blue River | The Blue Quill Angler
 
 Skip to content
@@ -42,11 +42,11 @@ ON THE WATER
 Current fishing report
 
 Report updated
-December 10, 2026
+December 18, 2026
 
-The Blue below Dillon Reservoir continues to offer a technical winter option, with a December 9 reported flow near 63 cfs. The relatively steady release makes Silverthorne worth considering during mild weather, although clear water and limited depth demand a deliberate approach. Look for trout holding just off the main current in deeper slots and along submerged structure. Small midge larvae and pupae should form the foundation of your fly selection, with mysis shrimp particularly relevant near the dam. A sparse emerger can be useful when fish move higher in the water column. Avoid excessive weight in shallow lanes and keep your shadow away from feeding fish. Check road conditions and bank ice, and remember that releases below Green Mountain Reservoir are separate.
+The two Blue River tailwaters are experiencing very different conditions. Below Dillon Reservoir, reported flow remains relatively steady near 59 cfs, offering a technical winter option where adequate holding water exists. Below Green Mountain Reservoir, Friday afternoon discharge was reported near 93 cfs, well below seasonal norms, and reservoir operating records confirm that releases have declined substantially since earlier this week. We encourage anglers to give the most restricted sections a rest, particularly where trout are concentrated or spawning activity persists. In Silverthorne, concentrate on deeper slots and protected seams using small midge larvae, pupae and mysis shrimp patterns near the dam. Keep rigs light, avoid spawning gravel and minimize handling. Check the latest releases, ice conditions and weather before departing.
 Fishing tips
-Try Mercury Black Beauty #20–22 and Mercury RS2 #20–24; carry mysis near Dillon. Adjust depth before changing flies.
+Silverthorne: Mercury Black Beauty #20–22, Mercury RS2 #20–24 and mysis near Dillon. Favor alternatives to restricted water below Green Mountain.
 
 FROM OUR HEAD GUIDE
 
@@ -76,12 +76,12 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 Blue River — Below Dillon
-USGS • Updated Dec 18, 4:15 PM
+USGS • Updated Dec 19, 9:15 AM
 CURRENT FLOW
 59
 CFS
 HISTORICAL REF.
-81
+80
 Historical average
 WATER TEMP
 39°
@@ -93,37 +93,37 @@ CFS
 81
 70
 59
-Dec 13
+Dec 14
 Dec 16
-Dec 18
+Dec 19
 5-Day Weather Outlook
-Fri, Dec 18
-☁️
-33° / 2°
-Forecast outlook
 Sat, Dec 19
-☁️
-41° / 23°
+🌡️
+41° / 26°
 Forecast outlook
 Sun, Dec 20
 ☁️
-43° / 21°
+46° / 25°
 Forecast outlook
 Mon, Dec 21
 🌧️
-35° / 8°
+36° / 10°
 Forecast outlook
 Tue, Dec 22
 ❄️
-9° / -5°
+11° / -8°
+Forecast outlook
+Wed, Dec 23
+🌧️
+4° / -9°
 Forecast outlook
 Blue River — Below Green Mountain Reservoir
-USGS • Updated Dec 18, 4:00 PM
+USGS • Updated Dec 19, 9:00 AM
 CURRENT FLOW
-98
+99
 CFS
 HISTORICAL REF.
-272
+275
 Historical average
 WATER TEMP
 --
@@ -135,29 +135,29 @@ CFS
 275
 184
 93
-Dec 13
+Dec 14
 Dec 16
-Dec 18
+Dec 19
 5-Day Weather Outlook
-Fri, Dec 18
-☁️
-31° / 6°
-Forecast outlook
 Sat, Dec 19
 ☁️
-46° / 24°
+46° / 28°
 Forecast outlook
 Sun, Dec 20
 ☁️
-44° / 28°
+51° / 30°
 Forecast outlook
 Mon, Dec 21
-🌧️
-39° / 12°
+❄️
+40° / 13°
 Forecast outlook
 Tue, Dec 22
 ❄️
-13° / -1°
+15° / 0°
+Forecast outlook
+Wed, Dec 23
+🌧️
+9° / -3°
 Forecast outlook
 
 BUILD YOUR FLY BOX

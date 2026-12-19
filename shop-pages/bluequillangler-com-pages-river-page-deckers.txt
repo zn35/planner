@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-deckers
-FETCHED: 2026-12-18T23:51:51+00:00
+FETCHED: 2026-12-19T16:57:38+00:00
 TITLE: River Page - Deckers | The Blue Quill Angler
 
 Skip to content
@@ -40,11 +40,11 @@ ON THE WATER
 Current fishing report
 
 Report updated
-December 10, 2026
+December 18, 2026
 
-Deckers has gained additional water this week, with a December 10 gauge-derived report showing approximately 127 cfs. This is encouraging for winter habitat and gives anglers more choices than the shallow conditions experienced in November. Clear water and cold nights still make presentation important. Focus on the deeper side of riffle transitions, weed-edge channels and slower seams where trout can feed efficiently. Midges are the dependable winter food source, with occasional small mayfly activity possible during favorable light. A delicate emerger presentation may work when fish rise, but nymphing remains the more reliable starting point. Take advantage of mild daytime weather before colder conditions return, check slippery banks and avoid disturbing remaining spawning gravel or repeatedly targeting resting fish.
+Deckers received an encouraging increase in flows Thursday afternoon, rising from around 90 cfs to nearly 119 cfs below Brush Creek near Trumbull. The improvement is holding, with approximately 118 cfs reported Friday afternoon, close to the seasonal median. Additional discharge may provide more usable winter holding water if sustained. Focus on deeper runs, weed-edge channels and protected current seams during the warmer hours of the day. Small midges remain a sensible starting point; carry sparse emergers for fish feeding higher in the water column and watch for actual rises before switching to dries. Adjust weight and depth to the increased current rather than relying on a fixed setup. Avoid spawning gravel, minimize fish handling and check local wind and access conditions before traveling.
 Fishing tips
-Use Mercury Black Beauty #20–22 and Mercury RS2 #20–24; add Juju Baetis #20–22 as needed. Adjust depth and weight.
+Try Mercury Black Beauty #20–22, Mercury RS2 #20–24 and Juju Baetis #20–22. Adjust weight and depth to improved flows.
 
 FROM OUR HEAD GUIDE
 
@@ -74,12 +74,12 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — Deckers
-USGS • Updated Dec 18, 3:45 PM
+USGS • Updated Dec 19, 8:45 AM
 CURRENT FLOW
 118
 CFS
 HISTORICAL REF.
-135
+133
 Historical average
 WATER TEMP
 --
@@ -91,29 +91,29 @@ CFS
 135
 112
 89
-Dec 13
+Dec 14
 Dec 16
-Dec 18
+Dec 19
 5-Day Weather Outlook
-Fri, Dec 18
-☁️
-55° / 24°
-Forecast outlook
 Sat, Dec 19
 ☁️
-58° / 37°
+59° / 41°
 Forecast outlook
 Sun, Dec 20
 ☁️
-51° / 35°
+63° / 40°
 Forecast outlook
 Mon, Dec 21
 ☁️
-51° / 28°
+51° / 30°
 Forecast outlook
 Tue, Dec 22
 ❄️
-28° / 12°
+30° / 14°
+Forecast outlook
+Wed, Dec 23
+☁️
+21° / 8°
 Forecast outlook
 
 BUILD YOUR FLY BOX
@@ -126,9 +126,9 @@ Tungsten Pat's Rubber Legs
 SHOP FLY
 Griffith's Gnat
 SHOP FLY
-Rs-2 Emerger
-SHOP FLY
 Top Secret Midge
+SHOP FLY
+Rs-2 Emerger
 SHOP FLY
 Dorseys Mercury Flashback Black Beauty
 SHOP FLY
@@ -136,15 +136,15 @@ Manhattan Midge
 SHOP FLY
 Sparkle Dun Blue Wing Olive
 SHOP FLY
+Top Secret Baetis
+SHOP FLY
 Hi-Vis Parachute Adams
 SHOP FLY
-Top Secret Baetis
+Improved Sparkle Dun Pmd
 SHOP FLY
 Buckskin
 SHOP FLY
-Juan's Splitback Shady
-SHOP FLY
-Improved Sparkle Dun Pmd
+Elk Hair Caddis
 SHOP FLY
 View All Recommended Flies →
 
