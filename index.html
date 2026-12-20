@@ -139,7 +139,7 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .pmed{position:absolute;left:50%;top:-3px;width:2px;height:12px;margin-left:-1px;background:var(--ink2)}
 .pdot{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);box-sizing:border-box}
 .fchip{display:inline-block;font-size:12px;line-height:18px;height:auto;min-height:0;padding:1px 7px;border:0;border-radius:2px;margin-top:6px;white-space:nowrap;font-weight:400}
-.tr{font-size:12.5px;line-height:1.6;color:var(--ink2)}.tr b{font-weight:600;color:var(--ink)}.tr .u{color:light-dark(#b42318,#f39a90)}.tr .d{color:light-dark(#1a5aa6,#8dbaf2)}
+.tr{font-size:12.5px;line-height:1.6;color:var(--ink2)}.tr b{font-weight:600;color:var(--ink)}.tr .u{color:light-dark(#b42318,#f39a90)}.tr .d{color:light-dark(#1a5aa6,#8dbaf2)}.tr.air{border-top:1px dashed var(--line);margin-top:4px;padding-top:2px;cursor:help}
 .fchip.ok{background:light-dark(#e1f3ea,#12301f);color:light-dark(#0b6b47,#7cd8ae)}
 .fchip.chg{background:light-dark(#fdecd9,#3a2614);color:light-dark(#99470a,#f2a35e)}
 .fchip.mute{background:var(--grid);color:var(--ink2)}
@@ -364,6 +364,7 @@ tr.toprow td:first-child{padding-left:10px}
 <li><b>Steady / changed:</b> how long the flow has stayed within 10% of the latest reading. A change of 10% or more in the last 24 hours shows as an arrow with the percent. The line below gives the change over 24, 48 and 72 hours.</li>
 <li><b>Bad readings:</b> zero or negative values, and one or two readings that jump to 3× (or below a third of) the level on both sides and then snap back, are hidden and counted. A real release change lasts, so it is never hidden.</li>
 <li><b>Daily high trend:</b> the chosen day's high against the average high of the 2 days just before it, which are named on the card and shaded grey on the small line. Every high is worked out the same way as the numbers on the card above it: the warmest hour inside the fishing window (or inside the hours shown, with no window), from the forecast source shown on the chart. So the chosen day's high is always the top of the card's range, and the earlier days' highs are what their own cards show when you pick them. Past days use the same models' hourly values from Open-Meteo (best match stands in for the NWS office forecast, which has no past hours). ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
+<li><b>Last 30 days:</b> the average daily air temperature (day and night) over the 30 days ending the chosen day, against the usual average for the same 30 days in 2000 to last year. “Warmer” or “colder than usual” when it is 4°F or more away, otherwise “normal”. Past days come from the ERA5-Land historical record; the days it has not caught up on yet, and the days ahead, are the average of 5 forecast models, shifted by each river’s usual gap between the models and that record. Updated twice a day; hover for the numbers.</li>
 </ul>
 </details>
 
@@ -610,6 +611,12 @@ function retryInBackground(first = 30e3){
 // percentile of daily flow within ±7 days of each week of the year. Used to place today's flow against history.
 let HIST = null;
 const HISTP = fetch('flow-history.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => { HIST = j; }).catch(() => {});
+// Air vs usual (air-history.json, rebuilt twice a day by .github/workflows/air-history.yml): for each river and day,
+// the average daily mean air temperature over the 30 days ending that day, against the usual value for the same
+// 30 days in past years. 'w' / 'c' when it is 4°F or more above / below usual.
+let AIR = null;
+const AIRP = fetch('air-history.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => { AIR = j; }).catch(() => {});
+
 function histPct(id, val, date){
   const R = HIST && HIST.rivers && HIST.rivers[id]; if (!R || val==null) return null;
   const doy = Math.round((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) - Date.UTC(date.getFullYear(),0,1))/864e5);
@@ -1094,7 +1101,20 @@ function flowInfo(L){
   if (L.flow.bad) out += `<small>${L.flow.bad} bad reading${L.flow.bad>1?'s':''} hidden</small>`;
   return {html: out, compact: `<b>${esc(Math.round(now))} cfs</b> <small>${H && H.pct!=null ? esc(ordinal(H.pct))+' pct · ' : ''}</small>${chip}`};
 }
-// Daily high trend: a day is warming or cooling when its high is 6°F or more above or below the average of the 2 days before.
+function airNote(L, dk){
+  if (!AIR || !AIR.rivers) return null;
+  const id = (AIR.alias && AIR.alias[L.id]) || L.wxFrom || L.id, R = AIR.rivers[id];
+  const d = new Date(dk); if (!R || isNaN(d)) return null;
+  const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`, x = R.days && R.days[iso];
+  if (!x) return null;
+  const word = x.label==='w' ? '<span class="u">warmer than usual</span>' : x.label==='c' ? '<span class="d">colder than usual</span>' : 'normal';
+  const b = AIR.baseline || [], sg = x.diff>0 ? '+' : x.diff<0 ? '−' : '±';
+  const tip = `Average daily air temperature (day and night) over the 30 days ending ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]} ${d.getMonth()+1}/${d.getDate()}: ${x.avg.toFixed(1)}°F. ` +
+    `Usual for those 30 days (${b[0]}–${b[1]}): ${x.usual.toFixed(1)}°F, so ${sg}${Math.abs(x.diff).toFixed(1)}°F. ` +
+    `“Warmer” or “colder than usual” means ${AIR.band||4}°F or more away from usual.` + (x.fc ? ` ${x.fc} of the 30 days are forecast or not yet in the historical record (model average, adjusted to it).` : '');
+  const txt = `Last 30 days: ${word}`;
+  return {html: `<div class="tr air" title="${esc(tip)}">${txt}</div>`, compact: `<span title="${esc(tip)}">${word}</span>`};
+}// Daily high trend: a day is warming or cooling when its high is 6°F or more above or below the average of the 2 days before.
 const TREND_F = 6;
 // Daily high for a day: the highest hour of that day in the forecast source shown on the chart (so it matches the
 // temperature chart); days before the chart starts come from Open-Meteo's daily high (best match).
@@ -1155,7 +1175,7 @@ function fillCards(){
       if (k==='flow'){ const f = flowInfo(L); return cardHead(L) + (f ? f.html : '–') + '</div>'; }
       const ys = use.map(i=>raw(L,S.src,k,i)).filter(y=>y!=null);
       let h = cardHead(L) + (ys.length ? `<span class="cv">${esc(fmtV(v, ys.reduce((a,b)=>a+b,0)/ys.length))}</span> <small style="display:inline">avg (${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small>` : '–');
-      if (k==='t'){ const t = trendInfo(L, dayFor('t')); if (t) h += t.html; }
+      if (k==='t'){ const t = trendInfo(L, dayFor('t')); if (t) h += t.html; const a = airNote(L, dayFor('t')); if (a) h += a.html; }
       return h + '</div>'; }).join(''); });
 }
 // Day buttons: one row per chart and one for the table; picking a day changes only that chart's (or the table's) numbers.
@@ -1185,6 +1205,7 @@ function summary(){
       const mean=ys.reduce((x,y)=>x+y,0)/ys.length;
       return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
     if (k==='t') h += `<tr><td>Daily high trend</td>` + locs.map(L=>{ const t=trendInfo(L,dayFor('table')); return `<td class="cmp">${t?t.compact:'–'}</td>`; }).join('') + '</tr>';
+    if (k==='t' && AIR) h += `<tr><td>Last 30 days (air)</td>` + locs.map(L=>{ const a=airNote(L,dayFor('table')); return `<td class="cmp">${a?a.compact:'–'}</td>`; }).join('') + '</tr>';
   }
   $('sum').innerHTML = h + '</tbody>';
 }
@@ -1192,6 +1213,7 @@ function summary(){
 function update(){ renderControls(); sel = selection(); hover=null; legend(); buildCharts(); fillCards(); summary(); save(); FLY.render(S.locs, Object.fromEntries(D.locs.map(L=>[L.id, SW(L.id)]))); }
 update();
 HISTP.then(() => { try { fillCards(); summary(); } catch(e){} });
+AIRP.then(() => { try { fillCards(); summary(); } catch(e){} });
 }
 // ================= FLY SHOP REPORTS =================
 // Reads fly-reports.json (same folder as this page) and draws one block per selected river:
