@@ -4,8 +4,8 @@ For each day from yesterday to 8 days ahead (Denver time), it averages the daily
 over the 30 days ending that day and compares it with the usual value for the same 30 days in past years.
 
   usual     air-normals.json: for every calendar day, the average over the baseline years of the 30-day
-            mean ending that day (ERA5-Land reanalysis via Open-Meteo). Built once and rebuilt each
-            January when a new year joins the baseline; that is the only large download.
+            mean ending that day (ERA5-Land reanalysis via Open-Meteo). Built once, 4 rivers per run so as
+            to stay under Open-Meteo's hourly cap, and rebuilt each January when a new year joins the baseline.
   observed  ERA5-Land daily means for the last 60 days (it lags about 5-7 days).
   forecast  The mean of 5 models (ECMWF, GFS, ICON, GEM, NBM) for the gap and the days ahead, from
             Open-Meteo's historical-forecast API. It is shifted by the river's offset: the average of
@@ -67,36 +67,49 @@ def trailing(series, day):
     vals = [series.get(day - dt.timedelta(days=k)) for k in range(WIN)]
     return None if any(v is None for v in vals) else sum(vals) / WIN
 
-def build_normals(y1):
-    out = {'built': dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), 'years': [BASE_Y0, y1],
-           'source': 'ERA5-Land daily mean air temperature (Open-Meteo archive)', 'window_days': WIN, 'rivers': {}}
+def era_chunked(lat, lon, a, b, years=2):
+    """Open-Meteo counts a long request as many calls (one per ~2 weeks of data) and caps calls per
+    minute and per hour, so long records are fetched 2 years at a time with a pause in between."""
+    out, y = {}, a.year
+    while y <= b.year:
+        s, e = max(a, dt.date(y, 1, 1)), min(b, dt.date(y + years - 1, 12, 31))
+        out.update(_era(lat, lon, s, e)); y += years; time.sleep(8)
+    return out
+
+def build_normals(normals, y1, limit):
+    """Add up to `limit` rivers' normals per run (each one is ~700 calls against Open-Meteo's hourly cap)."""
+    done = 0
     for rid, (lat, lon) in RIVERS.items():
+        if rid in normals['rivers'] or done >= limit: continue
         print('normals', rid, file=sys.stderr)
-        s = _era(lat, lon, dt.date(BASE_Y0 - 1, 12, 1), dt.date(y1, 12, 31))
+        s = era_chunked(lat, lon, dt.date(BASE_Y0 - 1, 12, 1), dt.date(y1, 12, 31))
         acc = {}
         d = dt.date(BASE_Y0, 1, 1)
         while d <= dt.date(y1, 12, 31):
             m = trailing(s, d)
             if m is not None: acc.setdefault(d.strftime('%m-%d'), []).append(m)
             d += dt.timedelta(days=1)
-        out['rivers'][rid] = {k: round(sum(v) / len(v), 2) for k, v in sorted(acc.items())}
-        time.sleep(20)
-    return out
+        normals['rivers'][rid] = {k: round(sum(v) / len(v), 2) for k, v in sorted(acc.items())}
+        normals['built'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes')
+        json.dump(normals, open(NORMALS, 'w'), separators=(',', ':'))   # keep progress if a later river fails
+        done += 1
 
 def main():
     today = dt.datetime.now(ZoneInfo(TZ)).date()
     y1 = today.year - 1
-    normals = None
-    if os.path.exists(NORMALS):
-        normals = json.load(open(NORMALS))
-        if normals.get('years', [0, 0])[1] != y1 or set(normals.get('rivers', {})) != set(RIVERS): normals = None
-    if normals is None or '--normals' in sys.argv:
-        normals = build_normals(y1)
-        json.dump(normals, open(NORMALS, 'w'), separators=(',', ':'))
+    normals = json.load(open(NORMALS)) if os.path.exists(NORMALS) else None
+    if not normals or normals.get('years', [0, 0])[1] != y1 or '--normals' in sys.argv:   # new year joins the baseline
+        normals = {'years': [BASE_Y0, y1], 'source': 'ERA5-Land daily mean air temperature (Open-Meteo archive)',
+                   'window_days': WIN, 'rivers': {}}
+    try:
+        build_normals(normals, y1, limit=4)
+    except Exception as e:
+        print('normals stopped:', e, file=sys.stderr)
     a, b = today - dt.timedelta(days=60), today + dt.timedelta(days=9)
     out = {'updated': dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), 'today': today.isoformat(),
            'band': BAND, 'window_days': WIN, 'baseline': normals['years'], 'alias': ALIAS, 'rivers': {}}
     for rid, (lat, lon) in RIVERS.items():
+        if rid not in normals['rivers']: continue
         try:
             E = _era(lat, lon, a, today)
             F = daily('historical-forecast-api.open-meteo.com/v1/forecast', lat, lon, a, b, MODELS)
