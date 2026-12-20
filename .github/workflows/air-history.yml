@@ -1,0 +1,30 @@
+name: Air temperature vs usual
+on:
+  schedule:
+    - cron: '17 12 * * *'   # 5:17 am Denver (MST)
+    - cron: '17 0 * * *'    # 5:17 pm Denver (MST)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: air-history
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/air_history.py
+      - name: Commit if changed
+        run: |
+          git config user.name "air-history bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add air-history.json air-normals.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Air temperature vs usual"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1
