@@ -139,7 +139,7 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .pmed{position:absolute;left:50%;top:-3px;width:2px;height:12px;margin-left:-1px;background:var(--ink2)}
 .pdot{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);box-sizing:border-box}
 .fchip{display:inline-block;font-size:12px;line-height:18px;height:auto;min-height:0;padding:1px 7px;border:0;border-radius:2px;margin-top:6px;white-space:nowrap;font-weight:400}
-.tr{font-size:12.5px;line-height:1.6;color:var(--ink2)}.tr b{font-weight:600;color:var(--ink)}.tr .u{color:light-dark(#b42318,#f39a90)}.tr .d{color:light-dark(#1a5aa6,#8dbaf2)}.tr.low{border-top:1px dashed var(--line);margin-top:4px;padding-top:2px}
+.tr{font-size:12.5px;line-height:1.6;color:var(--ink2)}.tr b{font-weight:600;color:var(--ink)}.tr .u{color:light-dark(#b42318,#f39a90)}.tr .d{color:light-dark(#1a5aa6,#8dbaf2)}
 .tr.air{border-top:1px dashed var(--line);margin-top:4px;padding-top:2px;cursor:help}
 .fchip.ok{background:light-dark(#e1f3ea,#12301f);color:light-dark(#0b6b47,#7cd8ae)}
 .fchip.chg{background:light-dark(#fdecd9,#3a2614);color:light-dark(#99470a,#f2a35e)}
@@ -165,6 +165,18 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .card small{display:block;font-size:12px;line-height:1.35}
 .card .spark{width:100%}
 .spark{display:block;width:190px;height:30px;margin-top:2px}
+.tblk{margin-top:8px;padding-top:6px;border-top:1px solid var(--grid)}
+.tblk .tsp{width:100%;height:40px;margin:0 0 3px}
+.tkey{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:var(--ink2);margin-bottom:4px}
+.tkey i{display:inline-block;width:14px;height:0;border-top:2px solid currentColor;vertical-align:middle;margin-right:4px}
+.tkey i.kl{border-top-style:dashed}.tkey i.kg{height:9px;border:0;background:var(--grid);width:10px}
+.trow{display:grid;grid-template-columns:68px 44px 1fr;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid var(--grid);cursor:help}
+.trow:last-of-type{border-bottom:0}
+.trow .tl{font-size:12px;color:var(--ink2)}.trow .tv{font-weight:700;color:var(--ink);font-size:14px;text-align:right}
+.trow .fchip{margin:0;justify-self:start;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tdet{all:unset;cursor:pointer;font-size:12px;color:var(--ink2);text-decoration:underline dotted;margin-top:4px;display:inline-block}
+.tdl{margin:4px 0 0;padding-left:16px;font-size:12px;line-height:1.45;color:var(--ink2)}
+
 h3{font-size:22px;font-stretch:112%;font-weight:800;margin:40px 0 0;border-top:3px solid var(--rule);padding-top:12px}
 .scroll{overflow-x:auto}
 .tag{margin:2px 0 6px;color:var(--ink2);font-size:15px}
@@ -1115,7 +1127,7 @@ function airNote(L, dk){
     `Usual for those 30 days (${b[0]}–${b[1]}): ${x.usual.toFixed(1)}°F, so ${sg}${Math.abs(x.diff).toFixed(1)}°F. ` +
     `“Warmer” or “colder than usual” means ${AIR.band||4}°F or more away from usual.` + (x.fc ? ` ${x.fc} of the 30 days are forecast or not yet in the historical record (model average, adjusted to it).` : '');
   const txt = `Last 30 days: ${word}`;
-  return {html: `<div class="tr air" title="${esc(tip)}">${txt}</div>`, compact: `<span title="${esc(tip)}">${word}</span>`};
+  return {html: `<div class="tr air" title="${esc(tip)}">${txt}</div>`, compact: `<span title="${esc(tip)}">${word}</span>`, diff: x.diff, label: x.label, tip};
 }// Daily high trend: a day is warming or cooling when its high is 6°F or more above or below the average of the 2 days before.
 const TREND_F = 6;
 // Daily high for a day: the highest hour of that day in the forecast source shown on the chart (so it matches the
@@ -1149,37 +1161,68 @@ function nightLow(L, key){
   const ev = dayHours(L, pk).filter(x => x.h>=NIGHT.e), mo = dayHours(L, key).filter(x => x.h<=NIGHT.m);
   const ys = ev.concat(mo).map(x=>x.v).filter(y=>y!=null);
   return ev.length + mo.length >= (24-NIGHT.e) + (NIGHT.m+1) && ys.length === ev.length + mo.length ? Math.min(...ys) : null; }
-function trendCore(L, dk, valFn, o){
+// Daily series for the temperature card: highs and overnight lows for every day we have, past days in grey.
+function tDayKeys(L){
   const keys = []; const add = d => { const k = d.toDateString(); if (!keys.includes(k)) keys.push(k); };
   if (L.tp){ const T = new Date(L.tp.start + ':00'), n = (L.tp.m.bm||[]).length; for (let j=0;j<n;j+=1) add(new Date(T.getTime()+j*3600e3)); }
-  times.forEach(add);
-  const ds = keys.map(k => new Date(k)), today = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
-  const H = keys.map(k => valFn(L, k));
-  const j = keys.indexOf(dk); if (j<0 || H[j]==null) return null;
-  const W=200, Hh=30, vals = H.filter(v=>v!=null), lo=Math.min(...vals), hi=Math.max(...vals), sp=Math.max(hi-lo, 8);
-  const xy = q => [4 + q*(W-8)/(H.length-1), 4 + (Hh-8)*(1-(H[q]-lo)/sp)];
-  const seg = (a,b) => H.slice(a,b+1).map((v,q)=>v==null?null:xy(a+q)).filter(Boolean).map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');
-  const tIdx = ds.findIndex(d => d >= today);
-  let svg = `<svg class="spark" viewBox="0 0 ${W} ${Hh}" aria-hidden="true">`;
-  if (j>=TREND_N) svg += `<rect x="${(xy(j-TREND_N)[0]-3).toFixed(1)}" y="0" width="${(xy(j-1)[0]-xy(j-TREND_N)[0]+6).toFixed(1)}" height="${Hh}" fill="var(--grid)"/>`;
-  if (tIdx>0) svg += `<polyline points="${seg(0,tIdx)}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
-  svg += `<polyline points="${seg(Math.max(0,tIdx),H.length-1)}" fill="none" stroke="${COL[L.id]}" stroke-width="2"${o.dash?' stroke-dasharray="4 3"':''}/>`;
-  const [x,y] = xy(j); svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${COL[L.id]}"/></svg>`;
-  const v = Math.round(H[j]), dn = DOW[ds[j].getDay()];
-  const lab = `<div class="tr${o.cls?' '+o.cls:''}" style="opacity:.75">${o.label}</div>`;
-  const prev = j>=TREND_N ? H.slice(j-TREND_N, j) : [];
-  if (prev.length<TREND_N || prev.some(q=>q==null)) return {html: lab + svg + `<div class="tr">${o.head(dn)} <b>${v}°</b></div>`, compact: `${o.head(dn)} <b>${v}°</b>`};
-  const pr = prev.map(Math.round), avg = pr.reduce((a,b)=>a+b,0)/TREND_N, r = Math.abs(v-Math.round(avg)), dl = (v>=Math.round(avg)?1:-1)*r;  // from the rounded numbers shown, so the text adds up
-  const base = prev.map((q,i)=>o.name(DOW[ds[j-TREND_N+i].getDay()])+' '+Math.round(q)+'°').join(', ');
-  const tag = r>0 && dl>=TREND_F ? `<span class="u">↑ ${r}° warmer</span> than` : dl<=-TREND_F ? `<span class="d">↓ ${r}° colder</span> than` : `→ about the same (${r===0?'±':dl>0?'+':'−'}${r}°) as`;
-  const txt = `${o.head(dn)} <b>${v}°</b> · ${tag} ${base} (their average ${Math.round(avg)}°)`;
-  return {html: lab + svg + `<div class="tr">${txt}</div>`, compact: txt};
-}
-function trendInfo(L, dk){
-  return trendCore(L, dk, dayHigh, {label: `Highs, ${esc(hiBasis())}`, head: dn => `${dn} high`, name: dn => dn}); }
-function lowInfo(L, dk){
-  return trendCore(L, dk, nightLow, {label: 'Overnight lows, 6 pm–9 am', cls: 'low', dash: true,
-    head: dn => `Night into ${dn}: low`, name: dn => dn}); }
+  times.forEach(add); return keys; }
+// One comparison: the chosen day's value against the average of the 2 days (or nights) before it.
+function cmpPrev(keys, V, j){
+  if (j<0 || V[j]==null) return null;
+  const v = Math.round(V[j]), prev = j>=TREND_N ? V.slice(j-TREND_N, j) : [];
+  if (prev.length<TREND_N || prev.some(q=>q==null)) return {v};
+  const pr = prev.map(Math.round), avg = Math.round(pr.reduce((a,b)=>a+b,0)/TREND_N), r = Math.abs(v-avg), dl = (v>=avg?1:-1)*r;
+  const base = pr.map((q,i)=>DOW[new Date(keys[j-TREND_N+i]).getDay()]+' '+q+'°').join(', ');
+  return {v, avg, r, dl, base, dir: r>0 && dl>=TREND_F ? 1 : dl<=-TREND_F ? -1 : 0}; }
+const tChip = (c, unit) => !c || c.avg==null ? '<span class="fchip mute">no comparison</span>'
+  : c.dir>0 ? `<span class="fchip up">↑ ${c.r}° warmer</span>` : c.dir<0 ? `<span class="fchip dn">↓ ${c.r}° colder</span>`
+  : `<span class="fchip mute">≈ same (${c.r===0?'±':c.dl>0?'+':'−'}${c.r}°)</span>`;
+// Small chart: highs on top, lows below, the gap between them shaded; the 2 days compared against shaded grey.
+function tSpark(L, keys, Hi, Lo, j){
+  const W=220, Hh=40, vals = Hi.concat(Lo).filter(v=>v!=null); if (!vals.length) return '';
+  const lo=Math.min(...vals), hi=Math.max(...vals), sp=Math.max(hi-lo, 10), n = keys.length;
+  const X = q => 4 + q*(W-8)/Math.max(n-1,1), Y = v => 3 + (Hh-6)*(1-(v-lo)/sp);
+  const today = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()), tIdx = keys.findIndex(k => new Date(k) >= today);
+  const pts = (V,a,b) => V.slice(a,b+1).map((v,q)=>v==null?null:[X(a+q),Y(v)]).filter(Boolean);
+  const pl = (P,col,dash) => P.length>1 ? `<polyline points="${P.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2"${dash?' stroke-dasharray="4 3"':''}/>` : '';
+  let svg = `<svg class="spark tsp" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-hidden="true">`;
+  if (j>=TREND_N) svg += `<rect x="${(X(j-TREND_N)-4).toFixed(1)}" y="0" width="${(X(j-1)-X(j-TREND_N)+8).toFixed(1)}" height="${Hh}" fill="var(--grid)"/>`;
+  const band = keys.map((k,q)=> Hi[q]!=null && Lo[q]!=null ? q : null).filter(q=>q!=null);
+  if (band.length>1) svg += `<polygon points="${band.map(q=>X(q).toFixed(1)+','+Y(Hi[q]).toFixed(1)).concat(band.slice().reverse().map(q=>X(q).toFixed(1)+','+Y(Lo[q]).toFixed(1))).join(' ')}" fill="${COL[L.id]}" opacity=".10"/>`;
+  const c0 = Math.max(0,tIdx);
+  for (const [V,dash] of [[Hi,false],[Lo,true]]){ if (tIdx>0) svg += pl(pts(V,0,tIdx),'var(--line)',dash); svg += pl(pts(V,c0,n-1),COL[L.id],dash); }
+  svg += `<line x1="${X(j).toFixed(1)}" x2="${X(j).toFixed(1)}" y1="0" y2="${Hh}" stroke="${COL[L.id]}" stroke-width="1" opacity=".5"/>`;
+  if (Hi[j]!=null) svg += `<circle cx="${X(j).toFixed(1)}" cy="${Y(Hi[j]).toFixed(1)}" r="3.4" fill="${COL[L.id]}"/>`;
+  if (Lo[j]!=null) svg += `<circle cx="${X(j).toFixed(1)}" cy="${Y(Lo[j]).toFixed(1)}" r="3.4" fill="var(--bg,#fff)" stroke="${COL[L.id]}" stroke-width="2"/>`;
+  return svg + '</svg>'; }
+// Everything the temperature card and the Compare table need for one river and day.
+function tempInfo(L, dk){
+  const keys = tDayKeys(L), j = keys.indexOf(dk); if (j<0) return null;
+  const Hi = keys.map(k=>dayHigh(L,k)), Lo = keys.map(k=>nightLow(L,k));
+  const hc = cmpPrev(keys, Hi, j), lc = cmpPrev(keys, Lo, j), a = airNote(L, dk), dn = DOW[new Date(dk).getDay()];
+  return {keys, j, Hi, Lo, hc, lc, a, dn}; }
+const TDET = {open:false};
+function tempBlock(L, dk){
+  const t = tempInfo(L, dk); if (!t || (!t.hc && !t.lc && !t.a)) return '';
+  const row = (lab, val, chip, tip) => `<div class="trow" title="${esc(tip)}"><span class="tl">${lab}</span><span class="tv">${val}</span>${chip}</div>`;
+  const hTip = t.hc ? `Warmest hour ${hiBasis()} on ${t.dn}` + (t.hc.avg!=null ? `, against ${t.hc.base} (their average ${t.hc.avg}°)` : '') : '';
+  const lTip = t.lc ? `Coldest hour 6 pm–9 am, night into ${t.dn}` + (t.lc.avg!=null ? `, against the nights into ${t.lc.base} (their average ${t.lc.avg}°)` : '') : '';
+  let h = `<div class="tblk">` + tSpark(L, t.keys, t.Hi, t.Lo, t.j) +
+    `<div class="tkey"><span><i class="kh"></i>day high</span><span><i class="kl"></i>night low</span><span><i class="kg"></i>2 days before</span></div>`;
+  if (t.hc) h += row('Day high', `${t.hc.v}°`, tChip(t.hc), hTip);
+  if (t.lc) h += row('Night low', `${t.lc.v}°`, tChip(t.lc), lTip);
+  if (t.a) h += row('30 days', `${t.a.diff>0?'+':t.a.diff<0?'−':'±'}${Math.abs(t.a.diff).toFixed(1)}°`, `<span class="fchip ${t.a.label==='w'?'up':t.a.label==='c'?'dn':'mute'}">${t.a.label==='w'?'warmer than usual':t.a.label==='c'?'colder than usual':'normal'}</span>`, t.a.tip);
+  const det = [hTip, lTip, t.a ? t.a.tip : ''].filter(Boolean).map(x=>`<li>${esc(x)}.</li>`.replace('..','.')).join('');
+  h += `<button class="tdet" aria-expanded="${TDET.open}">${TDET.open?'Hide details':'Details'}</button>` + (TDET.open ? `<ul class="tdl">${det}</ul>` : '');
+  return h + '</div>'; }
+document.addEventListener('click', e => { if (!e.target.closest('.tdet')) return; TDET.open = !TDET.open; fillCards(); });
+// Compare table: number and chip, the wording in the tooltip.
+function tempCell(L, dk, which){
+  const t = tempInfo(L, dk); if (!t) return '–';
+  if (which==='a'){ if (!t.a) return '–'; return `<span title="${esc(t.a.tip)}"><b>${t.a.diff>0?'+':t.a.diff<0?'−':'±'}${Math.abs(t.a.diff).toFixed(1)}°</b> <span class="fchip ${t.a.label==='w'?'up':t.a.label==='c'?'dn':'mute'}">${t.a.label==='w'?'warmer than usual':t.a.label==='c'?'colder than usual':'normal'}</span></span>`; }
+  const c = which==='h' ? t.hc : t.lc; if (!c) return '–';
+  const tip = c.avg!=null ? `${which==='h'?t.dn+' high':'Night into '+t.dn+': low'} ${c.v}° against ${c.base} (their average ${c.avg}°)` : '';
+  return `<span title="${esc(tip)}"><b>${c.v}°</b> ${tChip(c)}</span>`; }
 // One card per river above each chart: the latest flow with its history and trend, or the weather average
 // (lowest–highest hour) for the summarized days and hours.
 const cardHead = L => `<div class="card" style="border-left-color:${COL[L.id]};${DASH[L.id]?'border-left-style:dashed':''}"><div class="cn" title="${esc(L.name)}">${esc(L.name)}</div>`;
@@ -1190,7 +1233,7 @@ function fillCards(){
       if (k==='flow'){ const f = flowInfo(L); return cardHead(L) + (f ? f.html : '–') + '</div>'; }
       const ys = use.map(i=>raw(L,S.src,k,i)).filter(y=>y!=null);
       let h = cardHead(L) + (ys.length ? `<span class="cv">${esc(fmtV(v, ys.reduce((a,b)=>a+b,0)/ys.length))}</span> <small style="display:inline">avg (${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small>` : '–');
-      if (k==='t'){ const t = trendInfo(L, dayFor('t')); if (t) h += t.html; const n = lowInfo(L, dayFor('t')); if (n) h += n.html; const a = airNote(L, dayFor('t')); if (a) h += a.html; }
+      if (k==='t') h += tempBlock(L, dayFor('t'));
       return h + '</div>'; }).join(''); });
 }
 // Day buttons: one row per chart and one for the table; picking a day changes only that chart's (or the table's) numbers.
@@ -1219,9 +1262,9 @@ function summary(){
       if (!ys.length) return '<td>–</td>';
       const mean=ys.reduce((x,y)=>x+y,0)/ys.length;
       return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
-    if (k==='t') h += `<tr><td>Daily high trend</td>` + locs.map(L=>{ const t=trendInfo(L,dayFor('table')); return `<td class="cmp">${t?t.compact:'–'}</td>`; }).join('') + '</tr>';
-    if (k==='t') h += `<tr><td>Overnight low trend</td>` + locs.map(L=>{ const t=lowInfo(L,dayFor('table')); return `<td class="cmp">${t?t.compact:'–'}</td>`; }).join('') + '</tr>';
-    if (k==='t' && AIR) h += `<tr><td>Last 30 days (air)</td>` + locs.map(L=>{ const a=airNote(L,dayFor('table')); return `<td class="cmp">${a?a.compact:'–'}</td>`; }).join('') + '</tr>';
+    if (k==='t') h += `<tr><td>Day high <small>vs 2 days before</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'h')}</td>`).join('') + '</tr>' +
+      `<tr><td>Night low <small>vs 2 nights before</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'l')}</td>`).join('') + '</tr>';
+    if (k==='t' && AIR) h += `<tr><td>Last 30 days <small>vs usual</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'a')}</td>`).join('') + '</tr>';
   }
   $('sum').innerHTML = h + '</tbody>';
 }
