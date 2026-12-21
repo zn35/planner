@@ -139,7 +139,8 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .pmed{position:absolute;left:50%;top:-3px;width:2px;height:12px;margin-left:-1px;background:var(--ink2)}
 .pdot{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);box-sizing:border-box}
 .fchip{display:inline-block;font-size:12px;line-height:18px;height:auto;min-height:0;padding:1px 7px;border:0;border-radius:2px;margin-top:6px;white-space:nowrap;font-weight:400}
-.tr{font-size:12.5px;line-height:1.6;color:var(--ink2)}.tr b{font-weight:600;color:var(--ink)}.tr .u{color:light-dark(#b42318,#f39a90)}.tr .d{color:light-dark(#1a5aa6,#8dbaf2)}.tr.air{border-top:1px dashed var(--line);margin-top:4px;padding-top:2px;cursor:help}
+.tr{font-size:12.5px;line-height:1.6;color:var(--ink2)}.tr b{font-weight:600;color:var(--ink)}.tr .u{color:light-dark(#b42318,#f39a90)}.tr .d{color:light-dark(#1a5aa6,#8dbaf2)}.tr.low{border-top:1px dashed var(--line);margin-top:4px;padding-top:2px}
+.tr.air{border-top:1px dashed var(--line);margin-top:4px;padding-top:2px;cursor:help}
 .fchip.ok{background:light-dark(#e1f3ea,#12301f);color:light-dark(#0b6b47,#7cd8ae)}
 .fchip.chg{background:light-dark(#fdecd9,#3a2614);color:light-dark(#99470a,#f2a35e)}
 .fchip.mute{background:var(--grid);color:var(--ink2)}
@@ -364,6 +365,7 @@ tr.toprow td:first-child{padding-left:10px}
 <li><b>Steady / changed:</b> how long the flow has stayed within 10% of the latest reading. A change of 10% or more in the last 24 hours shows as an arrow with the percent. The line below gives the change over 24, 48 and 72 hours.</li>
 <li><b>Bad readings:</b> zero or negative values, and one or two readings that jump to 3× (or below a third of) the level on both sides and then snap back, are hidden and counted. A real release change lasts, so it is never hidden.</li>
 <li><b>Daily high trend:</b> the chosen day's high against the average high of the 2 days just before it, which are named on the card and shaded grey on the small line. Every high is worked out the same way as the numbers on the card above it: the warmest hour inside the fishing window (or inside the hours shown, with no window), from the forecast source shown on the chart. So the chosen day's high is always the top of the card's range, and the earlier days' highs are what their own cards show when you pick them. Past days use the same models' hourly values from Open-Meteo (best match stands in for the NWS office forecast, which has no past hours). ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
+<li><b>Overnight low trend:</b> the coldest hour of the night leading into the chosen day (6 pm the evening before through 9 am), against the average of the 2 nights before it, from the same forecast source as the chart. Cold, clear nights pull the water down and push the morning bite later; cloudy, mild nights do the opposite. ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
 <li><b>Last 30 days:</b> the average daily air temperature (day and night) over the 30 days ending the chosen day, against the usual average for the same 30 days in 2000 to last year. “Warmer” or “colder than usual” when it is 4°F or more away, otherwise “normal”. Past days come from the ERA5-Land historical record; the days it has not caught up on yet, and the days ahead, are the average of 5 forecast models, shifted by each river’s usual gap between the models and that record. Updated twice a day; hover for the numbers.</li>
 </ul>
 </details>
@@ -1138,13 +1140,21 @@ function dayHigh(L, key){
   return need && ys.length >= need ? Math.max(...ys) : null; }
 const hiBasis = () => hasHL() ? `${fmtM(S.w0)}–${S.w1>=1440?'midnight':fmtM(S.w1)}` : (S.h0===0 && S.h1===23 ? 'all day' : `${fmtM(S.h0*60)}–${fmtM((S.h1+1)*60)}`);
 // Daily high trend for one day: its high against the average high of the 2 days just before it.
+// Overnight low trend works the same way on the night leading into each day.
 const TREND_N = 2;
-function trendInfo(L, dk){
+// Overnight low: the coldest hour from 6 pm the evening before through 9 am, on the chart's forecast source. Needs every hour.
+const NIGHT = {e:18, m:9};
+function nightLow(L, key){
+  const d = new Date(key), pk = new Date(d.getFullYear(), d.getMonth(), d.getDate()-1).toDateString();
+  const ev = dayHours(L, pk).filter(x => x.h>=NIGHT.e), mo = dayHours(L, key).filter(x => x.h<=NIGHT.m);
+  const ys = ev.concat(mo).map(x=>x.v).filter(y=>y!=null);
+  return ev.length + mo.length >= (24-NIGHT.e) + (NIGHT.m+1) && ys.length === ev.length + mo.length ? Math.min(...ys) : null; }
+function trendCore(L, dk, valFn, o){
   const keys = []; const add = d => { const k = d.toDateString(); if (!keys.includes(k)) keys.push(k); };
   if (L.tp){ const T = new Date(L.tp.start + ':00'), n = (L.tp.m.bm||[]).length; for (let j=0;j<n;j+=1) add(new Date(T.getTime()+j*3600e3)); }
   times.forEach(add);
   const ds = keys.map(k => new Date(k)), today = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
-  const H = keys.map(k => dayHigh(L, k));
+  const H = keys.map(k => valFn(L, k));
   const j = keys.indexOf(dk); if (j<0 || H[j]==null) return null;
   const W=200, Hh=30, vals = H.filter(v=>v!=null), lo=Math.min(...vals), hi=Math.max(...vals), sp=Math.max(hi-lo, 8);
   const xy = q => [4 + q*(W-8)/(H.length-1), 4 + (Hh-8)*(1-(H[q]-lo)/sp)];
@@ -1153,18 +1163,23 @@ function trendInfo(L, dk){
   let svg = `<svg class="spark" viewBox="0 0 ${W} ${Hh}" aria-hidden="true">`;
   if (j>=TREND_N) svg += `<rect x="${(xy(j-TREND_N)[0]-3).toFixed(1)}" y="0" width="${(xy(j-1)[0]-xy(j-TREND_N)[0]+6).toFixed(1)}" height="${Hh}" fill="var(--grid)"/>`;
   if (tIdx>0) svg += `<polyline points="${seg(0,tIdx)}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
-  svg += `<polyline points="${seg(Math.max(0,tIdx),H.length-1)}" fill="none" stroke="${COL[L.id]}" stroke-width="2"/>`;
+  svg += `<polyline points="${seg(Math.max(0,tIdx),H.length-1)}" fill="none" stroke="${COL[L.id]}" stroke-width="2"${o.dash?' stroke-dasharray="4 3"':''}/>`;
   const [x,y] = xy(j); svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${COL[L.id]}"/></svg>`;
   const v = Math.round(H[j]), dn = DOW[ds[j].getDay()];
+  const lab = `<div class="tr${o.cls?' '+o.cls:''}" style="opacity:.75">${o.label}</div>`;
   const prev = j>=TREND_N ? H.slice(j-TREND_N, j) : [];
-  if (prev.length<TREND_N || prev.some(q=>q==null)) return {html: `<div class="tr" style="opacity:.75">Highs, ${esc(hiBasis())}</div>` + svg + `<div class="tr">${dn} high <b>${v}°</b></div>`, compact: `${dn} high <b>${v}°</b>`};
+  if (prev.length<TREND_N || prev.some(q=>q==null)) return {html: lab + svg + `<div class="tr">${o.head(dn)} <b>${v}°</b></div>`, compact: `${o.head(dn)} <b>${v}°</b>`};
   const pr = prev.map(Math.round), avg = pr.reduce((a,b)=>a+b,0)/TREND_N, r = Math.abs(v-Math.round(avg)), dl = (v>=Math.round(avg)?1:-1)*r;  // from the rounded numbers shown, so the text adds up
-  const base = prev.map((q,i)=>DOW[ds[j-TREND_N+i].getDay()]+' '+Math.round(q)+'°').join(', ');
+  const base = prev.map((q,i)=>o.name(DOW[ds[j-TREND_N+i].getDay()])+' '+Math.round(q)+'°').join(', ');
   const tag = r>0 && dl>=TREND_F ? `<span class="u">↑ ${r}° warmer</span> than` : dl<=-TREND_F ? `<span class="d">↓ ${r}° colder</span> than` : `→ about the same (${r===0?'±':dl>0?'+':'−'}${r}°) as`;
-  const txt = `${dn} high <b>${v}°</b> · ${tag} ${base} (their average ${Math.round(avg)}°)`;
-  const lab = `<div class="tr" style="opacity:.75">Highs, ${esc(hiBasis())}</div>`;
+  const txt = `${o.head(dn)} <b>${v}°</b> · ${tag} ${base} (their average ${Math.round(avg)}°)`;
   return {html: lab + svg + `<div class="tr">${txt}</div>`, compact: txt};
 }
+function trendInfo(L, dk){
+  return trendCore(L, dk, dayHigh, {label: `Highs, ${esc(hiBasis())}`, head: dn => `${dn} high`, name: dn => dn}); }
+function lowInfo(L, dk){
+  return trendCore(L, dk, nightLow, {label: 'Overnight lows, 6 pm–9 am', cls: 'low', dash: true,
+    head: dn => `Night into ${dn}: low`, name: dn => dn}); }
 // One card per river above each chart: the latest flow with its history and trend, or the weather average
 // (lowest–highest hour) for the summarized days and hours.
 const cardHead = L => `<div class="card" style="border-left-color:${COL[L.id]};${DASH[L.id]?'border-left-style:dashed':''}"><div class="cn" title="${esc(L.name)}">${esc(L.name)}</div>`;
@@ -1175,7 +1190,7 @@ function fillCards(){
       if (k==='flow'){ const f = flowInfo(L); return cardHead(L) + (f ? f.html : '–') + '</div>'; }
       const ys = use.map(i=>raw(L,S.src,k,i)).filter(y=>y!=null);
       let h = cardHead(L) + (ys.length ? `<span class="cv">${esc(fmtV(v, ys.reduce((a,b)=>a+b,0)/ys.length))}</span> <small style="display:inline">avg (${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small>` : '–');
-      if (k==='t'){ const t = trendInfo(L, dayFor('t')); if (t) h += t.html; const a = airNote(L, dayFor('t')); if (a) h += a.html; }
+      if (k==='t'){ const t = trendInfo(L, dayFor('t')); if (t) h += t.html; const n = lowInfo(L, dayFor('t')); if (n) h += n.html; const a = airNote(L, dayFor('t')); if (a) h += a.html; }
       return h + '</div>'; }).join(''); });
 }
 // Day buttons: one row per chart and one for the table; picking a day changes only that chart's (or the table's) numbers.
@@ -1205,6 +1220,7 @@ function summary(){
       const mean=ys.reduce((x,y)=>x+y,0)/ys.length;
       return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
     if (k==='t') h += `<tr><td>Daily high trend</td>` + locs.map(L=>{ const t=trendInfo(L,dayFor('table')); return `<td class="cmp">${t?t.compact:'–'}</td>`; }).join('') + '</tr>';
+    if (k==='t') h += `<tr><td>Overnight low trend</td>` + locs.map(L=>{ const t=lowInfo(L,dayFor('table')); return `<td class="cmp">${t?t.compact:'–'}</td>`; }).join('') + '</tr>';
     if (k==='t' && AIR) h += `<tr><td>Last 30 days (air)</td>` + locs.map(L=>{ const a=airNote(L,dayFor('table')); return `<td class="cmp">${a?a.compact:'–'}</td>`; }).join('') + '</tr>';
   }
   $('sum').innerHTML = h + '</tbody>';
