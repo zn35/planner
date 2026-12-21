@@ -209,6 +209,16 @@ table.flyt th,table.flyt td{text-align:left;white-space:normal;vertical-align:to
 table.flyt th{font-size:13px;border-bottom:2px solid var(--rule)}
 table.flyt th small{font-weight:400;color:var(--ink2)}
 table.flyt col.cs{width:26%}
+.flywrap{overflow-x:auto;margin-top:14px;-webkit-overflow-scrolling:touch}
+table.flyt.fcols{margin-top:0;table-layout:fixed;min-width:calc(96px + var(--nc)*190px)}
+.hw{text-decoration:underline dotted;cursor:pointer;white-space:nowrap}
+table.flyt.fcols th,table.flyt.fcols td{padding:10px 12px;border-bottom:1px solid var(--grid);border-left:1px solid var(--grid)}
+table.flyt.fcols thead th{vertical-align:bottom;border-bottom:2px solid var(--rule);font-weight:400}
+table.flyt.fcols th.rh{width:96px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);border-left:0;padding-left:0;position:sticky;left:0;background:var(--bg);z-index:1}
+table.flyt.fcols .topc{background:var(--panel)}
+table.flyt.fcols thead th.topc{font-weight:800;font-size:15px}
+table.flyt.fcols ul.fl li small{white-space:normal}
+
 .shopn{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}.shopn:hover{text-decoration:underline}
 .fd{display:block;font-size:13px;color:var(--ink2);margin-top:2px}.fd.old{color:var(--red);font-weight:600}
 .cond{font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -240,12 +250,9 @@ tr.toprow td:first-child{padding-left:10px}
 .hot .how{font-size:12px;color:var(--ink2);margin:6px 0 0}
 @media(max-width:700px){.hotg{grid-template-columns:1fr}}
 @media(max-width:700px){
- table.flyt,table.flyt tbody,table.flyt tr,table.flyt td{display:block;width:auto}
- table.flyt thead,table.flyt colgroup{display:none}
- table.flyt tr{border-top:2px solid var(--rule);padding:10px 0 4px}
- table.flyt td{border:0;padding:4px 0 8px}
- .flab{display:block;font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
- td.empty-type{display:none}
+ table.flyt.fcols{min-width:calc(62px + var(--nc)*158px)}
+ table.flyt.fcols th.rh{width:62px;font-size:10px;letter-spacing:0}
+ table.flyt.fcols th,table.flyt.fcols td{padding:8px 8px}
 }
 @media(max-width:600px){.lab{width:100%}.fig{height:200px}table{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.chip,.seg button{transition:background .12s,color .12s}}
@@ -321,7 +328,7 @@ tr.toprow td:first-child{padding-left:10px}
 <div class="scroll"><table id="sum"></table></div>
 
 <h3 id="sec-flies">Fly shop reports</h3>
-<p class="notes" id="flynote">The latest report from each local fly shop, one river at a time (the tabs follow the rivers selected at the top). The first row shows the flies listed by the most shops for each type; below it, each row is a shop with its report date, conditions and recommended flies. A badge like 3/4 means three of the four shops list that fly. Tap a shop's name for the full report. <span id="flychk"></span></p>
+<p class="notes" id="flynote">The latest report from each local fly shop, one river at a time (the tabs follow the rivers selected at the top). The first column shows the flies listed by the most shops; each other column is a shop, with its report date, write-up and recommended flies. Rows follow the fly types picked under Show (nymphs, dries, streamers); on a phone, swipe sideways to see every shop. A badge like 3/4 means three of the four shops list that fly. Tap a shop's name for the full report. <span id="flychk"></span></p>
 <div class="flyctl" id="flyctl"></div>
 <div id="flies"></div>
 
@@ -1426,31 +1433,32 @@ const FLY = (() => {
     let h = `<div class="flytabs" role="tablist">` + ids.map(id =>
       `<button role="tab" data-tab="${e(id)}" aria-pressed="${id===tab}"><i style="${e(col[id]||'background:var(--ink2)')}"></i>${e(NAMES[id]||id)} <small style="font-weight:400">${data.rivers[id].length}</small></button>`).join('') + '</div>';
     const list = data.rivers[tab].slice().sort((a,b)=> b.date.localeCompare(a.date));
-    h += `<table class="flyt"><colgroup><col class="cs">${shown.map(()=>'<col>').join('')}</colgroup><thead><tr><th>Shop</th>` +
-      shown.map(([k,l]) => `<th>${l}</th>`).join('') + '</tr></thead><tbody>';
+    // One column for the cross-shop summary and one per shop; one row for the report text, then one per fly type shown.
     const {out: top, count} = byType(list), n = list.length;
     const sz = a => { if (!a.length) return ''; const lo = Math.min(...a), hi = Math.max(...a); return lo===hi ? '#'+lo : '#'+lo+'–'+hi; };
-    if (n === 1) h += `<tr class="toprow"><td colspan="${shown.length+1}"><b>Most listed across shops</b><span class="fd">Only one shop has a current report for this river, so there is nothing to compare yet.</span></td></tr>`;
-    else {
-    h += `<tr class="toprow"><td><b>Most listed across shops</b><span class="fd">How many of the ${n} shops back each fly. Similar patterns count together (Mercury RS2 and CDC RS2 count as RS2). A shop that recommends a food without naming a pattern (say, "midges") counts as backing the patterns other shops name for that food, shown as "by food" with a dashed badge.</span></td>`;
+    const multi = n > 1;
+    h += `<div class="flywrap"><table class="flyt fcols" style="--nc:${n + (multi?1:0)}"><thead><tr><th class="rh"></th>` +
+      (multi ? `<th class="topc">Most listed<span class="fd">across ${n} shops</span></th>` : '') +
+      list.map(r => { const a = age(r.date);
+        return `<th><a class="shopn" href="${e(r.url)}" target="_blank" rel="noopener">${e(r.shop)}&nbsp;↗</a>` +
+          `<span class="fd${a>14?' old':''}">${e(fmtDate(r.date))} · ${a<=0?'today':a===1?'1 day ago':a+' days ago'}${pageNote(r.url)}</span>` +
+          (r.water ? `<span class="fd">water ${e(r.water)}</span>` : '') + '</th>'; }).join('') + '</tr></thead><tbody>';
+    // Report row: each shop's write-up; the summary column explains how it counts.
+    h += `<tr><th class="rh">Report</th>` +
+      (multi ? `<td class="topc"><span class="fd">Badges: how many of the ${n} shops list the fly. <span class="ttip hw" tabindex="0" data-tip="Similar patterns count together (Mercury RS2 and CDC RS2 count as RS2). A shop that names only a food, such as &quot;midges&quot;, counts as backing the patterns other shops name for that food; those badges are dashed. Ties go to the fresher reports.">How it counts</span></span></td>` : '') +
+      list.map(r => { const ck = tab+'|'+r.shop+'|cond';
+        return `<td>` + (r.conditions ? `<div class="cond${expanded.has(ck)?' full':''}">${e(r.conditions)}</div>` +
+          (r.conditions.length > 120 ? `<button class="lnk" data-x="${e(ck)}">${expanded.has(ck)?'less':'more'}</button>` : '') : '<span class="none">–</span>') + '</td>'; }).join('') + '</tr>';
     for (const [t, label] of shown){
-      const arr = top[t] || [], tk = tab+'|top|'+t, all = expanded.has(tk), vis = all ? arr : arr.slice(0, 3);
-      if (!arr.length){ h += `<td><span class="flab">${label}: most listed</span><span class="none">No ${label.toLowerCase()} on more than one list</span></td>`; continue; }
-      h += `<td><span class="flab">${label}: most listed</span><ul class="fl">` + vis.map(o =>
-        `<li><b>${e(o.name)}</b> <span class="bdg${o.tot===n?' all':''}${o.implied.size?' imp':''}" title="${e('Named by: '+[...o.shops].join(', ')+(o.implied.size?'. Backed by food type: '+[...o.implied].join(', '):''))}">${o.tot}/${n}</span>${o.implied.size?` <small class="impn">${o.shops.size} by name, ${o.implied.size} by food</small>`:''}${o.sizes.length?` <small>${e(sz(o.sizes))}</small>`:''}</li>`).join('') + '</ul>' +
-        (arr.length > 3 ? `<button class="lnk" data-x="${e(tk)}">${all ? 'show fewer' : '+ '+(arr.length-3)+' more on 2+ lists'}</button>` : '') + '</td>';
-    }
-    h += '</tr>'; }
-    for (const r of list){
-      const key = tab+'|'+r.shop, a = age(r.date), ck = key+'|cond';
-      h += `<tr><td><a class="shopn" href="${e(r.url)}" target="_blank" rel="noopener">${e(r.shop)}&nbsp;↗</a>` +
-        `<span class="fd${a>14?' old':''}">${e(fmtDate(r.date))} · ${a<=0?'today':a===1?'1 day ago':a+' days ago'}${r.water?' · water '+e(r.water):''}${pageNote(r.url)}</span>` +
-        (r.conditions ? `<div class="cond${expanded.has(ck)?' full':''}">${e(r.conditions)}</div>` +
-          (r.conditions.length > 120 ? `<button class="lnk" data-x="${e(ck)}">${expanded.has(ck)?'less':'more'}</button>` : '') : '') + '</td>';
-      for (const [t, label] of shown){
-        const fl = r.flies.filter(f => f.type===t), tk = key+'|'+t, all = expanded.has(tk), vis = all ? fl : fl.slice(0, SHOW);
-        if (!fl.length){ h += `<td class="empty-type"><span class="flab">${label}</span><span class="none">–</span></td>`; continue; }
-        h += `<td><span class="flab">${label} (${fl.length})</span><ul class="fl">` + vis.map(f => {
+      h += `<tr><th class="rh">${label}</th>`;
+      if (multi){ const arr = top[t] || [], tk = tab+'|top|'+t, all = expanded.has(tk), vis = all ? arr : arr.slice(0, SHOW);
+        h += `<td class="topc">` + (!arr.length ? `<span class="none">None on 2+ lists</span>` : `<ul class="fl">` + vis.map(o =>
+          `<li><b>${e(o.name)}</b> <span class="bdg${o.tot===n?' all':''}${o.implied.size?' imp':''}" title="${e('Named by: '+[...o.shops].join(', ')+(o.implied.size?'. Backed by food type: '+[...o.implied].join(', '):''))}">${o.tot}/${n}</span>${o.sizes.length?` <small>${e(sz(o.sizes))}</small>`:''}</li>`).join('') + '</ul>' +
+          (arr.length > SHOW ? `<button class="lnk" data-x="${e(tk)}">${all ? 'show fewer' : '+ '+(arr.length-SHOW)+' more'}</button>` : '')) + '</td>'; }
+      for (const r of list){
+        const fl = r.flies.filter(f => f.type===t), tk = tab+'|'+r.shop+'|'+t, all = expanded.has(tk), vis = all ? fl : fl.slice(0, SHOW);
+        if (!fl.length){ h += `<td><span class="none">–</span></td>`; continue; }
+        h += `<td><ul class="fl">` + vis.map(f => {
           const extra = [f.size, f.color].filter(Boolean).join(' · ');
           const c = count[f.type+'|'+family(f)] || 0;
           return `<li>${e(f.pattern)}${c>=2?` <span class="bdg${c===n?' all':''}" title="On ${c} of ${n} shops' lists">${c}/${n}</span>`:''}${extra?` <small>${e(extra)}</small>`:''}</li>`; }).join('') + '</ul>' +
@@ -1458,7 +1466,7 @@ const FLY = (() => {
       }
       h += '</tr>';
     }
-    box.innerHTML = h + '</tbody></table>';
+    box.innerHTML = h + '</tbody></table></div>';
   }
   document.getElementById('flies').addEventListener('click', ev => {
     const t = ev.target.closest('[data-tab]'); if (t){ tab = t.dataset.tab; keep(TAB_KEY, tab); draw(); return; }
