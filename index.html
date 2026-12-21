@@ -170,7 +170,10 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .tkey{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:var(--ink2);margin-bottom:4px}
 .tkey i{display:inline-block;width:14px;height:0;border-top:2px solid currentColor;vertical-align:middle;margin-right:4px}
 .tkey i.kl{border-top-style:dashed}.tkey i.kg{height:9px;border:0;background:var(--grid);width:10px}
-.trow{display:grid;grid-template-columns:68px 44px 1fr;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid var(--grid);cursor:help}
+.trow{display:grid;grid-template-columns:68px 44px 1fr;align-items:center;gap:6px;padding:3px 2px;border-bottom:1px solid var(--grid);border-radius:3px}
+#tipbox{position:absolute;z-index:1000;display:none;background:light-dark(#1f2328,#f2f2f2);color:light-dark(#fff,#111);font-size:12.5px;line-height:1.45;padding:7px 9px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+.trow[data-tip],.ttip[data-tip]{cursor:pointer}.trow:hover,.trow:focus{background:light-dark(#f5f6f8,#171717);outline:0}
+
 .trow:last-of-type{border-bottom:0}
 .trow .tl{font-size:12px;color:var(--ink2)}.trow .tv{font-weight:700;color:var(--ink);font-size:14px;text-align:right}
 .trow .fchip{margin:0;justify-self:start;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -1204,7 +1207,7 @@ function tempInfo(L, dk){
 const TDET = {open:false};
 function tempBlock(L, dk){
   const t = tempInfo(L, dk); if (!t || (!t.hc && !t.lc && !t.a)) return '';
-  const row = (lab, val, chip, tip) => `<div class="trow" title="${esc(tip)}"><span class="tl">${lab}</span><span class="tv">${val}</span>${chip}</div>`;
+  const row = (lab, val, chip, tip) => `<div class="trow" data-tip="${esc(tip)}" tabindex="0"><span class="tl">${lab}</span><span class="tv">${val}</span>${chip}</div>`;
   const hTip = t.hc ? `Warmest hour ${hiBasis()} on ${t.dn}` + (t.hc.avg!=null ? `, against ${t.hc.base} (their average ${t.hc.avg}°)` : '') : '';
   const lTip = t.lc ? `Coldest hour 6 pm–9 am, night into ${t.dn}` + (t.lc.avg!=null ? `, against the nights into ${t.lc.base} (their average ${t.lc.avg}°)` : '') : '';
   let h = `<div class="tblk">` + tSpark(L, t.keys, t.Hi, t.Lo, t.j) +
@@ -1219,10 +1222,10 @@ document.addEventListener('click', e => { if (!e.target.closest('.tdet')) return
 // Compare table: number and chip, the wording in the tooltip.
 function tempCell(L, dk, which){
   const t = tempInfo(L, dk); if (!t) return '–';
-  if (which==='a'){ if (!t.a) return '–'; return `<span title="${esc(t.a.tip)}"><b>${t.a.diff>0?'+':t.a.diff<0?'−':'±'}${Math.abs(t.a.diff).toFixed(1)}°</b> <span class="fchip ${t.a.label==='w'?'up':t.a.label==='c'?'dn':'mute'}">${t.a.label==='w'?'warmer than usual':t.a.label==='c'?'colder than usual':'normal'}</span></span>`; }
+  if (which==='a'){ if (!t.a) return '–'; return `<span class="ttip" data-tip="${esc(t.a.tip)}" tabindex="0"><b>${t.a.diff>0?'+':t.a.diff<0?'−':'±'}${Math.abs(t.a.diff).toFixed(1)}°</b> <span class="fchip ${t.a.label==='w'?'up':t.a.label==='c'?'dn':'mute'}">${t.a.label==='w'?'warmer than usual':t.a.label==='c'?'colder than usual':'normal'}</span></span>`; }
   const c = which==='h' ? t.hc : t.lc; if (!c) return '–';
   const tip = c.avg!=null ? `${which==='h'?t.dn+' high':'Night into '+t.dn+': low'} ${c.v}° against ${c.base} (their average ${c.avg}°)` : '';
-  return `<span title="${esc(tip)}"><b>${c.v}°</b> ${tChip(c)}</span>`; }
+  return `<span class="ttip" data-tip="${esc(tip)}" tabindex="0"><b>${c.v}°</b> ${tChip(c)}</span>`; }
 // One card per river above each chart: the latest flow with its history and trend, or the weather average
 // (lowest–highest hour) for the summarized days and hours.
 const cardHead = L => `<div class="card" style="border-left-color:${COL[L.id]};${DASH[L.id]?'border-left-style:dashed':''}"><div class="cn" title="${esc(L.name)}">${esc(L.name)}</div>`;
@@ -1271,6 +1274,23 @@ function summary(){
 
 function update(){ renderControls(); sel = selection(); hover=null; legend(); buildCharts(); fillCards(); summary(); save(); FLY.render(S.locs, Object.fromEntries(D.locs.map(L=>[L.id, SW(L.id)]))); }
 update();
+// Instant tooltip for [data-tip]: shows on hover, keyboard focus or tap (the browser's own title tooltip is slow and absent on phones).
+(function(){
+  const tip = document.createElement('div'); tip.id = 'tipbox'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
+  let cur = null, at = 0;
+  const show = el => { const t = el.getAttribute('data-tip'); if (!t) return hide(); cur = el; at = Date.now(); tip.textContent = t; tip.style.display = 'block';
+    const r = el.getBoundingClientRect(), w = Math.min(320, window.innerWidth - 16); tip.style.maxWidth = w + 'px';
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = Math.min(Math.max(8, r.left), window.innerWidth - tw - 8), y = r.bottom + 6;
+    if (y + th > window.innerHeight - 8) y = r.top - th - 6;
+    tip.style.left = (x + window.scrollX) + 'px'; tip.style.top = (y + window.scrollY) + 'px'; };
+  const hide = () => { cur = null; tip.style.display = 'none'; };
+  document.addEventListener('pointerover', e => { if (e.pointerType!=='mouse') return; const el = e.target.closest('[data-tip]'); if (el && el!==cur) show(el); else if (!el && cur) hide(); });
+  document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) show(el); });
+  document.addEventListener('focusout', hide);
+  document.addEventListener('click', e => { const el = e.target.closest('[data-tip]'); if (el){ if (el===cur && Date.now()-at > 400 && e.pointerType!=='mouse') hide(); else if (el!==cur) show(el); } else hide(); });
+  window.addEventListener('scroll', () => { if (cur) hide(); }, {passive:true});
+})();
 HISTP.then(() => { try { fillCards(); summary(); } catch(e){} });
 AIRP.then(() => { try { fillCards(); summary(); } catch(e){} });
 }
