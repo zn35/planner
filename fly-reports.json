@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-21",
  "rivers": {
   "deckers": [
    {
@@ -184,10 +184,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "url": "https://bluequillangler.com/pages/river-page-deckers",
     "water": null,
-    "conditions": "Flows rose Thursday from about 90 to nearly 119 cfs below Brush Creek near Trumbull, holding near 118 cfs Friday, close to the seasonal median. Fish deeper runs, weed-edge channels and protected seams in the warmer hours with small midges; carry sparse emergers and wait for real rises before going to dries. Adjust weight for the extra current; avoid spawning gravel. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "About 119 cfs below Brush Creek near Trumbull late Dec 20, up from about 90 cfs before last week's increase. Strong wind and colder weather this week, so check access and forecasts. Fish deeper runs and protected seams with small Mercury Midges and Black Beauties, sparse emergers when fish feed higher; avoid spawning gravel and shelf ice. Other flies from Pat Dorsey's Dec 8 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -872,7 +872,7 @@
    },
    {
     "shop": "Breckenridge Outfitters",
-    "date": "2026-12-14",
+    "date": "2026-12-21",
     "url": "https://fishingreports.orvis.com/west/colorado/blue-river",
     "water": "50°F",
     "conditions": "Water getting low in Breckenridge, low below Dillon Dam in Silverthorne and high below Green Mountain Reservoir. Fishing well below the dam and north of Silverthorne: nymph there, best 8 am–1 pm. Via the Orvis report page.",
@@ -935,10 +935,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "url": "https://bluequillangler.com/pages/river-page-blue-river",
     "water": null,
-    "conditions": "Below Dillon about 59 cfs and steady, a technical winter option; below Green Mountain about 93 cfs Friday, well below normal, so give the restricted water a rest. In Silverthorne fish deeper slots and protected seams with small midge larvae, pupae and mysis near the dam. Keep rigs light, avoid spawning gravel, check ice. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "Below Dillon about 59 cfs early Dec 21; below Green Mountain about 107 cfs, still well below median, so rest that restricted water. In Silverthorne fish deeper slots and soft seams with small mysis, midge larvae and sparse emergers on a delicate rig. A winter storm and sharp cold are due this week; check travel and releases. Other flies from Pat Dorsey's Dec 8 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -1593,10 +1593,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "url": "https://bluequillangler.com/pages/river-page-cheesman-canyon-1",
     "water": null,
-    "conditions": "Releases are up: about 114 cfs below the dam on Dec 17 and near 118 cfs at Trumbull Friday, though the current dam release isn't confirmed, so check before hiking in. Trout favor deeper troughs, protected pockets and slow seams; start with small Mercury Midges, Top Secret Midges and sparse RS2s and adjust weight gradually. Check the Gill Trail for snow and ice; avoid spawning gravel. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "Releases improved: about 114 cfs below the dam (secondary reading) and near 119 cfs at Trumbull; verify the dam release before hiking in. Cold this week may make the Gill Trail slippery. Fish deeper troughs, protected pockets and soft seams in warmer hours with small Mercury Midges, Top Secret Midges and sparse RS2s; avoid spawning gravel. Other flies from Pat Dorsey's Dec 8 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -1787,10 +1787,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "url": "https://bluequillangler.com/pages/river-page-11-mile-canyon",
     "water": null,
-    "conditions": "Releases near 80 cfs (not independently verified). Fish deeper channels, protected pockets and soft seams in the warmest hours with small midge larvae and pupae; sparse Baetis emergers when trout feed higher, dries only after real surface activity. Shaded stretches hold ice; avoid shelf ice and spawning gravel and check canyon road access. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "Releases near 80 cfs (not freshly confirmed). The coming storm may make roads through Teller and Park counties and the canyon icy; postpone if access is unsafe. Fish deeper channels, protected pockets and soft seams in the warmest hours with small midge larvae and pupae, sparse Baetis emergers when fish feed higher; avoid shelf ice and spawning gravel. Other flies from Pat Dorsey's Dec 8 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -2155,10 +2155,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "url": "https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream",
     "water": null,
-    "conditions": "About 86 cfs (Dec 18 gauge report), a bit above earlier this month. Technical and exposed: wind and cold nights limit comfort and habitat. Target resident trout in deeper bends, undercut banks and slow seams in the warmest hours with small Mercury Midges, Top Secret Midges and sparse RS2s; avoid migratory or spawning fish and redds, and obey posted CPW restrictions. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "About 74 cfs recently reported (dam release not confirmed). Exposed and tough in strong wind and bitter cold; check forecast and roads. Target resident trout in deeper bends, undercut banks and slow seams in the warmest hours with small Mercury Midges and sparse RS2s; avoid migratory or spawning fish and redds, and obey posted CPW restrictions. Other flies from Pat Dorsey's Dec 8 guide report.",
     "flies": [
      {
       "type": "Nymph",
@@ -2168,7 +2168,7 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Mercury RS2",
+      "pattern": "RS2",
       "size": "#20–24",
       "color": null
      },
@@ -2355,10 +2355,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "url": "https://bluequillangler.com/pages/river-page-williams-fork",
     "water": null,
-    "conditions": "Flows rose Friday from about 32 to 40 cfs below the reservoir, still under half the seasonal median, and winter habitat isn't confirmed. Fishing discouraged: give it a rest until releases recover and choose another tailwater; watch USGS 09038500 below the reservoir. No current fly recommendation; flies are from Pat Dorsey's Dec 8 report.",
+    "conditions": "About 40 cfs below the reservoir, roughly half the median; better than last week's 32 cfs but habitat recovery isn't confirmed, and the cold spell may add ice. Give it a rest and choose another tailwater; watch USGS 09038500 below the reservoir. No current fly recommendation; flies are from Pat Dorsey's Dec 8 report.",
     "flies": [
      {
       "type": "Nymph",
@@ -2915,5 +2915,5 @@
    }
   ]
  },
- "checked": "2026-12-21T09:47:05-07:00"
+ "checked": "2026-12-21T13:47:46-07:00"
 }
