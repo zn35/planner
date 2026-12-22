@@ -176,8 +176,11 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 
 .trow:last-of-type{border-bottom:0}
 .trow .tl{font-size:12px;color:var(--ink2)}.trow .tv{font-weight:700;color:var(--ink);font-size:14px;text-align:right}
-.trow .fchip{margin:0;justify-self:start;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.trow .fchip{margin:0;justify-self:start;white-space:nowrap}
 .tdet{all:unset;cursor:pointer;font-size:12px;color:var(--ink2);text-decoration:underline dotted;margin-top:4px;display:inline-block}
+#sum tr.sub td:first-child{padding-left:18px;font-size:13px;color:var(--ink2);position:relative}
+#sum tr.sub td:first-child::before{content:'';position:absolute;left:7px;top:0;bottom:50%;width:6px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+#sum tr.sub td{border-top-color:transparent}
 .tdl{margin:4px 0 0;padding-left:16px;font-size:12px;line-height:1.45;color:var(--ink2)}
 
 h3{font-size:22px;font-stretch:112%;font-weight:800;margin:40px 0 0;border-top:3px solid var(--rule);padding-top:12px}
@@ -684,11 +687,11 @@ const VARS = [
  {k:'ws', name:'Wind', unit:'mph', dec:0, ref:10},
  {k:'wg', name:'Gusts', unit:'mph', dec:0},
  {k:'cc', name:'Cloud cover', unit:'%', dec:0, min:0, max:100},
+ {k:'sw', name:'Sun strength', unit:'W/m²', dec:0, note:'NWS office: best match', min:0},
  {k:'rh', name:'Humidity', unit:'%', dec:0, min:0, max:100},
  {k:'td', name:'Dew point', unit:'°F', dec:0},
  {k:'p',  name:'Pressure', unit:'inHg', dec:2, note:'sea-level · Open-Meteo only'},
  {k:'pp', name:'Chance of precipitation', unit:'%', dec:0, note:'Open-Meteo only', min:0, max:100},
- {k:'sw', name:'Sun strength', unit:'W/m²', dec:0, note:'NWS office: best match', min:0},
 ];
 function pick(L,s,k,i){ const a=L[s]&&L[s][k]; return a?a[i]:null; }
 function avg(a){ const v=a.filter(x=>x!=null&&!Number.isNaN(x)); return v.length? v.reduce((x,y)=>x+y,0)/v.length : null; }
@@ -773,7 +776,7 @@ function gchips(el, items, groups, sel, cb){
   el.onclick = e => { const b = e.target.closest('button'); if(!b) return; cb(b.dataset.k); };
 }
 const RIVER_GROUPS = [['South Platte',['deckers','cheesman','elevenmile','dreamstream']],['Colorado headwaters',['blue','williamsfork']],['Front Range',['sbc','bigt']],['Arkansas',['pueblo']]];
-const WX_VARS = ['t','ws','wg','cc','pp','rh','td','p','sw'], WA_VARS = ['flow'];
+const WX_VARS = ['t','ws','wg','cc','sw','pp','rh','td','p'], WA_VARS = ['flow'];
 const SHORT = {cheesman:'Cheesman', elevenmile:'Eleven Mile', blue:'Blue below Dillon', sbc:'South Boulder Creek', pueblo:'Pueblo tailwater'};
 const DEF_LOCS = ['deckers','blue','pueblo','sbc'], DEF_VARS = ['flow','t','ws','wg','cc','pp'];
 function chips(el, items, sel, cb){
@@ -1275,11 +1278,16 @@ function tempBlock(L, dk){
     `<div class="tkey"><span><i class="kh"></i>day high</span><span><i class="kl"></i>night low</span><span><i class="kg"></i>2 days before</span></div>`;
   if (t.hc) h += row('Day high', `${t.hc.v}°`, tChip(t.hc), hTip);
   if (t.lc) h += row('Night low', `${t.lc.v}°`, tChip(t.lc), lTip);
-  if (t.sc) h += row(sunLabel(), `${t.sc.v}%`, sunChip(t.sc), sunTip(t.sc, t.dn));
   if (t.a) h += row('30 days', `${t.a.diff>0?'+':t.a.diff<0?'−':'±'}${Math.abs(t.a.diff).toFixed(1)}°`, `<span class="fchip ${t.a.label==='w'?'up':t.a.label==='c'?'dn':'mute'}">${t.a.label==='w'?'warmer than usual':t.a.label==='c'?'colder than usual':'normal'}</span>`, t.a.tip);
-  const det = [hTip, lTip, t.sc ? sunTip(t.sc, t.dn) : '', t.a ? t.a.tip : ''].filter(Boolean).map(x=>`<li>${esc(x)}.</li>`.replace('..','.')).join('');
+  const det = [hTip, lTip, t.a ? t.a.tip : ''].filter(Boolean).map(x=>`<li>${esc(x)}.</li>`.replace('..','.')).join('');
   h += `<button class="tdet" aria-expanded="${TDET.open}">${TDET.open?'Hide details':'Details'}</button>` + (TDET.open ? `<ul class="tdl">${det}</ul>` : '');
   return h + '</div>'; }
+// Sun strength card: sun to the end of the fishing window, as a share of full (clear-sky) sun, against the 2 days before.
+function sunBlock(L, dk){
+  const keys = tDayKeys(L), j = keys.indexOf(dk), c = j<0 ? null : sunCmp(keys, j, L); if (!c) return '';
+  const tip = sunTip(c, DOW[new Date(dk).getDay()]);
+  return `<div class="tblk"><div class="trow" data-tip="${esc(tip)}" tabindex="0"><span class="tl">${esc(sunLabel())}</span><span class="tv">${c.v}%</span>${sunChip(c)}</div>` +
+    `<div class="tr" style="font-size:11px;opacity:.75;margin-top:2px">% of full sun · chip vs the 2 days before</div></div>`; }
 document.addEventListener('click', e => { if (!e.target.closest('.tdet')) return; TDET.open = !TDET.open; fillCards(); });
 // Compare table: number and chip, the wording in the tooltip.
 function tempCell(L, dk, which){
@@ -1300,6 +1308,7 @@ function fillCards(){
       const ys = use.map(i=>raw(L,S.src,k,i)).filter(y=>y!=null);
       let h = cardHead(L) + (ys.length ? `<span class="cv">${esc(fmtV(v, ys.reduce((a,b)=>a+b,0)/ys.length))}</span> <small style="display:inline">avg (${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small>` : '–');
       if (k==='t') h += tempBlock(L, dayFor('t'));
+      if (k==='sw') h += sunBlock(L, dayFor('sw'));
       return h + '</div>'; }).join(''); });
 }
 // Day buttons: one row per chart and one for the table; picking a day changes only that chart's (or the table's) numbers.
@@ -1328,10 +1337,9 @@ function summary(){
       if (!ys.length) return '<td>–</td>';
       const mean=ys.reduce((x,y)=>x+y,0)/ys.length;
       return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
-    if (k==='t') h += `<tr><td>Day high <small>vs 2 days before</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'h')}</td>`).join('') + '</tr>' +
-      `<tr><td>Night low <small>vs 2 nights before</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'l')}</td>`).join('') + '</tr>' +
-      `<tr><td>${sunLabel()} <small>% of full sun, vs 2 days before</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'s')}</td>`).join('') + '</tr>';
-    if (k==='t' && AIR) h += `<tr><td>Last 30 days <small>vs usual</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'a')}</td>`).join('') + '</tr>';
+    const sub = (lab, note, which) => `<tr class="sub"><td>${lab} <small>${note}</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),which)}</td>`).join('') + '</tr>';
+    if (k==='t') h += sub('Day high', 'vs 2 days before', 'h') + sub('Night low', 'vs 2 nights before', 'l') + (AIR ? sub('Last 30 days', 'vs usual', 'a') : '');
+    if (k==='sw') h += sub(esc(sunLabel()), '% of full sun, vs 2 days before', 's');
   }
   $('sum').innerHTML = h + '</tbody>';
 }
