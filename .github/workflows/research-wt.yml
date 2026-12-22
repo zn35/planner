@@ -2,7 +2,7 @@ name: research-wt
 on:
   push:
     branches: [research]
-    paths: ['research/wt_fetch.py', '.github/workflows/research-wt.yml']
+    paths: ['research/wt_fetch.py']
 jobs:
   fetch:
     runs-on: ubuntu-latest

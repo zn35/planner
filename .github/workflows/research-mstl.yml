@@ -1,0 +1,20 @@
+name: research-mstl
+on:
+  push:
+    branches: [research]
+    paths: ['research/mstl.py', '.github/workflows/research-mstl.yml']
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q statsmodels pandas numpy matplotlib
+      - run: python research/mstl.py
+      - if: always()
+        run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add research/out && git commit -m "mstl results" && git push origin HEAD:research || echo nothing
