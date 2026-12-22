@@ -1273,7 +1273,28 @@ function cloudAvg(L, key){   // average cloud cover over the fishing window (sam
   const v = [], endH = Math.floor(sunEnd()/60);
   for (let i=0;i<times.length;i++) if (times[i].toDateString()===key && (hasHL() ? inHL(i) : times[i].getHours()>=9 && times[i].getHours()<=endH)){ const x = raw(L,S.src,'cc',i); if (x!=null) v.push(x); }
   return v.length>=3 ? v.reduce((a,b)=>a+b,0)/v.length : null; }
-const THIN_CC = 40, THIN_SUN = 80;
+// Cloud character over the fishing window: cloud cover says how much of the sky has cloud, sunlight says how much
+// gets through. Lots of cloud with near-full sun = thin (high ice) cloud; lots of cloud with little sun = thick cloud.
+// Overcast of ordinary thickness lets through roughly a quarter to a third of full sun, so 40% or less with 70%+ cover is thick.
+const THIN_CC = 40, THIN_SUN = 80, THICK_CC = 70, THICK_SUN = 40;
+function cloudKind(L, key){
+  const R = RIVERS.find(r=>r.id===L.id) || {}; if (R.lat==null) return null;
+  const d = new Date(key), f = csFactor(L).f; let fc = 0, cs = 0, n = 0, ok = true;
+  for (let i=0;i<times.length;i++){ if (times[i].toDateString()!==key || !(hasHL() ? inHL(i) : times[i].getHours()>=9 && times[i].getHours()<=Math.floor(sunEnd()/60))) continue;
+    const v = raw(L,S.src,'sw',i); if (v==null){ ok = false; break; }
+    const h = times[i].getHours(); let c = 0; for (let k=0;k<6;k++) c += clearSky(R.lat, R.lon, ELEV_KM[L.id]||2, d.getFullYear(), d.getMonth(), d.getDate(), h-1+(k+0.5)/6);
+    fc += v; cs += f*c/6; n++; }
+  const cc = cloudAvg(L, key); if (!ok || n<2 || cs<50 || cc==null) return null;
+  const sp = Math.min(100, Math.round(100*fc/cs));
+  const kind = cc>=THIN_CC && sp>=THIN_SUN ? 'thin' : cc>=THICK_CC && sp<=THICK_SUN ? 'thick' : null;
+  return {cc: Math.round(cc), sp, kind}; }
+const cloudTip = (c, dn) => `${dn}, your window: cloud cover ${c.cc}%, sunlight ${c.sp}% of full sun. ` +
+  (c.kind==='thin' ? 'Lots of cloud but most of the sun gets through, so the cloud is thin: high ice cloud or haze, with a bright sky. '
+   : c.kind==='thick' ? 'Lots of cloud and little sun gets through, so the cloud is thick: a dim, flat-light day. ' : 'No clear sign of thin or thick cloud. ') +
+  `Thin = ${THIN_CC}%+ cover with ${THIN_SUN}%+ sun; thick = ${THICK_CC}%+ cover with ${THICK_SUN}% sun or less. Based on the models' cloud and sunlight forecasts; open-sky values.`;
+const cloudLab = c => c.kind==='thin' ? 'Thin high cloud likely' : c.kind==='thick' ? 'Thick cloud likely: dim light' : 'No strong thin/thick signal';
+function cloudBlock(L, dk){ const c = cloudKind(L, dk); if (!c || !c.kind) return '';
+  return `<div class="tblk"><div class="srow" data-tip="${esc(cloudTip(c, DOW[new Date(dk).getDay()]))}" tabindex="0"><span class="tl${c.kind?'':' thin'}">${c.kind?'<b class="tv" style="font-size:13px">'+cloudLab(c)+'</b>':cloudLab(c)}</span><span class="tl">· ${c.sp}% of full sun</span></div></div>`; }
 function sunShare(L, key){   // {pct, fc, cs} in kWh/m2 from midnight (sunrise in practice) to the window end
   const R = RIVERS.find(r=>r.id===L.id) || {}, lat = R.lat, lon = R.lon; if (lat==null) return null;
   const endH = Math.floor(sunEnd()/60), d = new Date(key);
@@ -1282,8 +1303,8 @@ function sunShare(L, key){   // {pct, fc, cs} in kWh/m2 from midnight (sunrise i
   for (const x of hs){ fc += x.v; let c = 0; for (let k=0;k<6;k++) c += clearSky(lat, lon, ELEV_KM[L.id]||2, d.getFullYear(), d.getMonth(), d.getDate(), x.h - 1 + (k+0.5)/6); cs += c/6; }
   if (cs < 50) return null;
   cs *= csFactor(L).f;
-  const pct = Math.min(100, Math.round(100*fc/cs)), cc = cloudAvg(L, key);
-  return {pct, fc: fc/1000, cs: cs/1000, cc, thin: cc!=null && cc>=THIN_CC && pct>=THIN_SUN}; }
+  const pct = Math.min(100, Math.round(100*fc/cs));
+  return {pct, fc: fc/1000, cs: cs/1000}; }
 function sunCmp(keys, j, L){
   const V = keys.map(k => sunShare(L, k)), c = V[j]; if (!c) return null;
   const prev = j>=TREND_N ? V.slice(j-TREND_N, j) : [];
@@ -1295,9 +1316,7 @@ const sunChip = c => !c || c.avg==null ? '<span class="fchip mute">no comparison
   : c.dir>0 ? `<span class="fchip up">↑ +${c.r} pts</span>` : c.dir<0 ? `<span class="fchip dn">↓ −${c.r} pts</span>`
   : `<span class="fchip mute">≈ same (${c.dl===0?'±0':(c.dl>0?'+':'−')+c.r} pts)</span>`;
 const sunTip = (c, dn) => !c ? '' : `${sunLabel()} on ${dn}: ${c.cur.fc.toFixed(1)} kWh/m² forecast of ${c.cur.cs.toFixed(1)} possible under a clear sky (${c.v}% of full sun)` +
-  (c.avg!=null ? `, against ${c.base} (their average ${c.avg}%)` : '') + '. Open-sky value: canyon walls can block low winter sun' +
-  (c.cur.cc==null ? '' : c.cur.thin ? `. Thin high cloud likely: cloud cover averages ${Math.round(c.cur.cc)}% over your window, but sunlight is near full sun, so the cloud is thin (high ice cloud) and lets most sun through`
-    : `. Cloud cover averages ${Math.round(c.cur.cc)}% over your window (the note "thin high cloud likely" shows at ${THIN_CC}%+ cloud with ${THIN_SUN}%+ sun)`);
+  (c.avg!=null ? `, against ${c.base} (their average ${c.avg}%)` : '') + '. Open-sky value: canyon walls can block low winter sun' ;
 // Everything the temperature card and the Compare table need for one river and day.
 function tempInfo(L, dk){
   const keys = tDayKeys(L), j = keys.indexOf(dk); if (j<0) return null;
@@ -1323,13 +1342,14 @@ function sunBlock(L, dk){
   const keys = tDayKeys(L), j = keys.indexOf(dk), c = j<0 ? null : sunCmp(keys, j, L); if (!c) return '';
   const cf = csFactor(L);
   const tip = sunTip(c, DOW[new Date(dk).getDay()]) + '. % of full sun = forecast sunlight from sunrise to the end of your fishing window, as a share of what a clear sky would give over the same hours. Full sun is set from the clearest midday in this forecast' + (cf.day ? ` (${DOW[new Date(cf.day).getDay()]})` : '') + ', so a clear day reads about 100%. The chip compares it with the 2 days before (↑ or ↓ at 15 points or more).';
-  return `<div class="tblk"><div class="srow" data-tip="${esc(tip)}" tabindex="0"><span><b class="tv">${c.v}%</b> <span class="tl">of full sun ${esc(sunLabel().replace(/^Sun /,''))}</span></span>${sunChip(c)}${c.cur.thin?'<span class="tl thin">thin high cloud likely</span>':''}</div></div>`; }
+  return `<div class="tblk"><div class="srow" data-tip="${esc(tip)}" tabindex="0"><span><b class="tv">${c.v}%</b> <span class="tl">of full sun ${esc(sunLabel().replace(/^Sun /,''))}</span></span>${sunChip(c)}</div></div>`; }
 document.addEventListener('click', e => { if (!e.target.closest('.tdet')) return; TDET.open = !TDET.open; fillCards(); });
 // Compare table: number and chip, the wording in the tooltip.
 function tempCell(L, dk, which){
+  if (which==='c'){ const c = cloudKind(L, dk); if (!c) return '–'; return `<span class="ttip" data-tip="${esc(cloudTip(c, DOW[new Date(dk).getDay()]))}" tabindex="0">${c.kind?'<b>'+(c.kind==='thin'?'Thin high':'Thick')+'</b>':'<span class="thin">–</span>'} <small>${c.sp}% sun</small></span>`; }
   const t = tempInfo(L, dk); if (!t) return '–';
   if (which==='a'){ if (!t.a) return '–'; return `<span class="ttip" data-tip="${esc(t.a.tip)}" tabindex="0"><b>${t.a.diff>0?'+':t.a.diff<0?'−':'±'}${Math.abs(t.a.diff).toFixed(1)}°</b> <span class="fchip ${t.a.label==='w'?'up':t.a.label==='c'?'dn':'mute'}">${t.a.label==='w'?'warmer than usual':t.a.label==='c'?'colder than usual':'normal'}</span></span>`; }
-  if (which==='s'){ const c = t.sc; if (!c) return '–'; return `<span class="ttip" data-tip="${esc(sunTip(c, t.dn))}" tabindex="0"><b>${c.v}%</b> ${sunChip(c)}${c.cur.thin?' <small class="thin">thin high cloud</small>':''}</span>`; }
+  if (which==='s'){ const c = t.sc; if (!c) return '–'; return `<span class="ttip" data-tip="${esc(sunTip(c, t.dn))}" tabindex="0"><b>${c.v}%</b> ${sunChip(c)}</span>`; }
   const c = which==='h' ? t.hc : t.lc; if (!c) return '–';
   const tip = c.avg!=null ? `${which==='h'?t.dn+' high':'Night into '+t.dn+': low'} ${c.v}° against ${c.base} (their average ${c.avg}°)` : '';
   return `<span class="ttip" data-tip="${esc(tip)}" tabindex="0"><b>${c.v}°</b> ${tChip(c)}</span>`; }
@@ -1345,6 +1365,7 @@ function fillCards(){
       let h = cardHead(L) + (ys.length ? `<span class="cv">${esc(fmtV(v, ys.reduce((a,b)=>a+b,0)/ys.length))}</span> <small style="display:inline">avg (${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small>` : '–');
       if (k==='t') h += tempBlock(L, dayFor('t'));
       if (k==='sw') h += sunBlock(L, dayFor('sw'));
+      if (k==='cc') h += cloudBlock(L, dayFor('cc'));
       return h + '</div>'; }).join(''); });
 }
 // Day buttons: one row per chart and one for the table; picking a day changes only that chart's (or the table's) numbers.
@@ -1375,6 +1396,7 @@ function summary(){
       return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
     const sub = (lab, note, which) => `<tr class="sub"><td>${lab} <small>${note}</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),which)}</td>`).join('') + '</tr>';
     if (k==='t') h += sub('Day high', 'vs 2 days before', 'h') + sub('Night low', 'vs 2 nights before', 'l') + (AIR ? sub('Last 30 days', 'vs usual', 'a') : '');
+    if (k==='cc') h += sub('Cloud type', 'thin or thick', 'c');
     if (k==='sw') h += sub('% of full sun '+esc(sunLabel().replace(/^Sun /,'')), '', 's');
   }
   $('sum').innerHTML = h + '</tbody>';
