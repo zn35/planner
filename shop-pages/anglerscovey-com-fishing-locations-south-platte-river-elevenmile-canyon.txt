@@ -1,5 +1,5 @@
 URL: https://anglerscovey.com/fishing-locations/south-platte-river-elevenmile-canyon/
-FETCHED: 2026-12-22T17:09:56+00:00
+FETCHED: 2026-12-22T23:53:54+00:00
 TITLE: South Platte River – Elevenmile Canyon - Angler's Covey
 
 Skip to content
@@ -70,8 +70,8 @@ SHOP ONLINE
 WHERE TO GO
 SOUTH PLATTE RIVER – ELEVENMILE CANYON
 Flow 80 ft3/s
-Temp 15 °F
-Wind 17 MPH N
+Temp 11 °F
+Wind 3 MPH N
 VIEW INFO
 CURRENT REPORTS
 OPEN 9 AM TO 6 PM DAILY
