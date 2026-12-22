@@ -170,7 +170,7 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .tkey{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:var(--ink2);margin-bottom:4px}
 .tkey i{display:inline-block;width:14px;height:0;border-top:2px solid currentColor;vertical-align:middle;margin-right:4px}
 .tkey i.kl{border-top-style:dashed}.tkey i.kg{height:9px;border:0;background:var(--grid);width:10px}
-.trow{display:grid;grid-template-columns:68px 44px 1fr;align-items:center;gap:6px;padding:3px 2px;border-bottom:1px solid var(--grid);border-radius:3px}
+.trow{display:grid;grid-template-columns:76px 40px 1fr;align-items:center;gap:6px;padding:3px 2px;border-bottom:1px solid var(--grid);border-radius:3px}
 #tipbox{position:absolute;z-index:1000;display:none;background:light-dark(#1f2328,#f2f2f2);color:light-dark(#fff,#111);font-size:12.5px;line-height:1.45;padding:7px 9px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
 .trow[data-tip],.ttip[data-tip]{cursor:pointer}.trow:hover,.trow:focus{background:light-dark(#f5f6f8,#171717);outline:0}
 
@@ -388,6 +388,7 @@ tr.toprow td:first-child{padding-left:10px}
 <li><b>Bad readings:</b> zero or negative values, and one or two readings that jump to 3× (or below a third of) the level on both sides and then snap back, are hidden and counted. A real release change lasts, so it is never hidden.</li>
 <li><b>Daily high trend:</b> the chosen day's high against the average high of the 2 days just before it, which are named on the card and shaded grey on the small line. Every high is worked out the same way as the numbers on the card above it: the warmest hour inside the fishing window (or inside the hours shown, with no window), from the forecast source shown on the chart. So the chosen day's high is always the top of the card's range, and the earlier days' highs are what their own cards show when you pick them. Past days use the same models' hourly values from Open-Meteo (best match stands in for the NWS office forecast, which has no past hours). ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
 <li><b>Overnight low trend:</b> the coldest hour of the night leading into the chosen day (6 pm the evening before through 9 am), against the average of the 2 nights before it, from the same forecast source as the chart. Cold, clear nights pull the water down and push the morning bite later; cloudy, mild nights do the opposite. ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
+<li><b>Sun to the end of your fishing window:</b> forecast sunlight from sunrise to the end of the fishing window (2 pm when no window is set), as a share of what a perfectly clear sky would give at that river, date and hours. Hours are weighted by how much sun was possible then, so clouds at midday count more than clouds at 8 am. The chip compares it with the 2 days before: ↑ or ↓ when it is 15 points or more above or below their average, otherwise “about the same”. Water warms from the sun it has already had, so more sun than recent days usually means warmer afternoon water than recently. It is an open-sky value: canyon walls block some low winter sun.</li>
 <li><b>Last 30 days:</b> the average daily air temperature (day and night) over the 30 days ending the chosen day, against the usual average for the same 30 days in 2000 to last year. “Warmer” or “colder than usual” when it is 4°F or more away, otherwise “normal”. Past days come from the ERA5-Land historical record; the days it has not caught up on yet, and the days ahead, are the average of 5 forecast models, shifted by each river’s usual gap between the models and that record. Updated twice a day; hover for the numbers.</li>
 </ul>
 </details>
@@ -496,7 +497,7 @@ function omURL(hourly, models){
 function omPastURL(){
   const p = new URLSearchParams({
     latitude: WX.map(r=>r.lat).join(','), longitude: WX.map(r=>r.lon).join(','),
-    hourly:'temperature_2m', models: Object.values(OM_MODELS).join(',')+',best_match',
+    hourly:'temperature_2m,shortwave_radiation', models: Object.values(OM_MODELS).join(',')+',best_match',
     temperature_unit:'fahrenheit', timezone:'America/Denver', past_days:'3', forecast_days:'1'});
   return 'https://api.open-meteo.com/v1/forecast?' + p.toString();
 }
@@ -591,7 +592,7 @@ async function loadLive(){
       nws = Object.assign(nwsHourly(pr, T0l, N), {office: NWS_OFFICE[pr.gridId] || pr.gridId || 'NWS', updated: pr.updateTime || null}); }
     const ph = dxA && dxA[li] && dxA[li].hourly;
     const tp = ph && ph.time ? {start: ph.time[0], m: Object.fromEntries(Object.entries(Object.assign({}, OM_MODELS, {bm:'best_match'}))
-      .map(([m, om]) => [m, g(ph, 'temperature_2m_'+om).slice(0, ph.time.length)]))} : null;
+      .map(([m, om]) => [m, g(ph, 'temperature_2m_'+om).slice(0, ph.time.length)])), sw: g(ph, 'shortwave_radiation_best_match').slice(0, ph.time.length)} : null;
     const fc = cleanFlow(meanArr(g0.id));
     return {id:r.id, name:r.name, sub:r.sub, bm, nbm, ens, nws, hrrrw:{ws:ens.hrrr.ws, wg:ens.hrrr.wg}, tp,
       flow:{gauge: g0.label + (has(g0.id) ? '' : ' (unavailable right now)'), v: fc.v, bad: fc.bad, src: g0.id}};
@@ -1205,12 +1206,59 @@ function tSpark(L, keys, Hi, Lo, j){
   if (Hi[j]!=null) svg += `<circle cx="${X(j).toFixed(1)}" cy="${Y(Hi[j]).toFixed(1)}" r="3.4" fill="${COL[L.id]}"/>`;
   if (Lo[j]!=null) svg += `<circle cx="${X(j).toFixed(1)}" cy="${Y(Lo[j]).toFixed(1)}" r="3.4" fill="var(--bg,#fff)" stroke="${COL[L.id]}" stroke-width="2"/>`;
   return svg + '</svg>'; }
+// Sun to the end of the fishing window, as a share of what a clear sky would give over the same hours.
+// Forecast sunlight is Open-Meteo best match (each hour is the average of the hour before it). The clear-sky value comes
+// from the sun's position (NOAA formulas) and a standard clear-air model (Meinel with the Laue height correction, plus
+// ~10% diffuse light), at the river's height. Both are open-sky values: canyon walls can block low winter sun.
+const ELEV_KM = {deckers:1.95, cheesman:2.0, elevenmile:2.6, dreamstream:2.62, blue:2.73, williamsfork:2.35, pueblo:1.45, sbc:1.75, bigt:1.6};
+const SUN_F = 15;   // percentage points that count as more or less sun than the 2 days before
+const sunEnd = () => hasHL() ? Math.min(S.w1, 1440) : 14*60;
+const sunLabel = () => { const e = sunEnd(); return 'Sun to ' + (e>=1440 ? 'midnight' : fmtM(e)); };
+function denverOffset(d){ try { const p = new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver', timeZoneName:'short'}).formatToParts(d).find(x=>x.type==='timeZoneName'); return p && /MDT/.test(p.value) ? -6 : -7; } catch(e){ return -7; } }
+function clearSky(lat, lon, elevKm, y, mo, d, hr){   // W/m2 at a local Denver clock time (hr may be fractional)
+  const off = denverOffset(new Date(y, mo, d, 12)), ut = new Date(Date.UTC(y, mo, d) + (hr - off)*3600e3);
+  const jd = ut.getTime()/864e5 + 2440587.5, n = jd - 2451545.0, rad = Math.PI/180;
+  const L = (280.46 + 0.9856474*n) % 360, g = (357.528 + 0.9856003*n) % 360;
+  const lam = L + 1.915*Math.sin(g*rad) + 0.020*Math.sin(2*g*rad), eps = 23.439 - 4e-7*n;
+  const dec = Math.asin(Math.sin(eps*rad)*Math.sin(lam*rad));
+  const ra = Math.atan2(Math.cos(eps*rad)*Math.sin(lam*rad), Math.cos(lam*rad))/rad;
+  const gmst = (280.46061837 + 360.98564736629*n) % 360, ha = (gmst + lon - ra)*rad;
+  const cz = Math.sin(lat*rad)*Math.sin(dec) + Math.cos(lat*rad)*Math.cos(dec)*Math.cos(ha);
+  if (cz <= 0.01) return 0;
+  const z = Math.acos(cz)/rad, am = 1/(cz + 0.50572*Math.pow(96.07995 - z, -1.6364));
+  const dni = 1353*((1 - 0.14*elevKm)*Math.pow(0.7, Math.pow(am, 0.678)) + 0.14*elevKm);
+  return 1.1*dni*cz; }
+function swHours(L, key){ const out = [];
+  for (let i=0;i<times.length;i++) if (times[i].toDateString()===key) out.push({h: times[i].getHours(), v: raw(L,S.src,'sw',i)});
+  if (!out.length && L.tp && L.tp.sw){ const T = new Date(L.tp.start + ':00');
+    for (let j=0;j<L.tp.sw.length;j++){ const t = new Date(T.getTime() + j*3600e3); if (t.toDateString()===key) out.push({h: t.getHours(), v: L.tp.sw[j]}); } }
+  return out; }
+function sunShare(L, key){   // {pct, fc, cs} in kWh/m2 from midnight (sunrise in practice) to the window end
+  const R = RIVERS.find(r=>r.id===L.id) || {}, lat = R.lat, lon = R.lon; if (lat==null) return null;
+  const endH = Math.floor(sunEnd()/60), d = new Date(key);
+  const hs = swHours(L, key).filter(x => x.h>=1 && x.h<=endH); if (hs.length < endH || hs.some(x=>x.v==null)) return null;
+  let fc = 0, cs = 0;
+  for (const x of hs){ fc += x.v; let c = 0; for (let k=0;k<6;k++) c += clearSky(lat, lon, ELEV_KM[L.id]||2, d.getFullYear(), d.getMonth(), d.getDate(), x.h - 1 + (k+0.5)/6); cs += c/6; }
+  if (cs < 50) return null;
+  return {pct: Math.min(100, Math.round(100*fc/cs)), fc: fc/1000, cs: cs/1000}; }
+function sunCmp(keys, j, L){
+  const V = keys.map(k => sunShare(L, k)), c = V[j]; if (!c) return null;
+  const prev = j>=TREND_N ? V.slice(j-TREND_N, j) : [];
+  if (prev.length<TREND_N || prev.some(q=>!q)) return {v: c.pct, cur: c};
+  const avg = Math.round(prev.reduce((a,q)=>a+q.pct,0)/TREND_N), dl = c.pct - avg;
+  const base = prev.map((q,i)=>DOW[new Date(keys[j-TREND_N+i]).getDay()]+' '+q.pct+'%').join(', ');
+  return {v: c.pct, cur: c, avg, dl, r: Math.abs(dl), base, dir: dl>=SUN_F ? 1 : dl<=-SUN_F ? -1 : 0}; }
+const sunChip = c => !c || c.avg==null ? '<span class="fchip mute">no comparison</span>'
+  : c.dir>0 ? `<span class="fchip up">↑ +${c.r} pts</span>` : c.dir<0 ? `<span class="fchip dn">↓ −${c.r} pts</span>`
+  : `<span class="fchip mute">≈ same (${c.dl===0?'±0':(c.dl>0?'+':'−')+c.r} pts)</span>`;
+const sunTip = (c, dn) => !c ? '' : `${sunLabel()} on ${dn}: ${c.cur.fc.toFixed(1)} kWh/m² forecast of ${c.cur.cs.toFixed(1)} possible under a clear sky (${c.v}% of full sun)` +
+  (c.avg!=null ? `, against ${c.base} (their average ${c.avg}%)` : '') + '. Open-sky value: canyon walls can block low winter sun';
 // Everything the temperature card and the Compare table need for one river and day.
 function tempInfo(L, dk){
   const keys = tDayKeys(L), j = keys.indexOf(dk); if (j<0) return null;
   const Hi = keys.map(k=>dayHigh(L,k)), Lo = keys.map(k=>nightLow(L,k));
-  const hc = cmpPrev(keys, Hi, j), lc = cmpPrev(keys, Lo, j), a = airNote(L, dk), dn = DOW[new Date(dk).getDay()];
-  return {keys, j, Hi, Lo, hc, lc, a, dn}; }
+  const hc = cmpPrev(keys, Hi, j), lc = cmpPrev(keys, Lo, j), a = airNote(L, dk), dn = DOW[new Date(dk).getDay()], sc = sunCmp(keys, j, L);
+  return {keys, j, Hi, Lo, hc, lc, a, dn, sc}; }
 const TDET = {open:false};
 function tempBlock(L, dk){
   const t = tempInfo(L, dk); if (!t || (!t.hc && !t.lc && !t.a)) return '';
@@ -1221,8 +1269,9 @@ function tempBlock(L, dk){
     `<div class="tkey"><span><i class="kh"></i>day high</span><span><i class="kl"></i>night low</span><span><i class="kg"></i>2 days before</span></div>`;
   if (t.hc) h += row('Day high', `${t.hc.v}°`, tChip(t.hc), hTip);
   if (t.lc) h += row('Night low', `${t.lc.v}°`, tChip(t.lc), lTip);
+  if (t.sc) h += row(sunLabel(), `${t.sc.v}%`, sunChip(t.sc), sunTip(t.sc, t.dn));
   if (t.a) h += row('30 days', `${t.a.diff>0?'+':t.a.diff<0?'−':'±'}${Math.abs(t.a.diff).toFixed(1)}°`, `<span class="fchip ${t.a.label==='w'?'up':t.a.label==='c'?'dn':'mute'}">${t.a.label==='w'?'warmer than usual':t.a.label==='c'?'colder than usual':'normal'}</span>`, t.a.tip);
-  const det = [hTip, lTip, t.a ? t.a.tip : ''].filter(Boolean).map(x=>`<li>${esc(x)}.</li>`.replace('..','.')).join('');
+  const det = [hTip, lTip, t.sc ? sunTip(t.sc, t.dn) : '', t.a ? t.a.tip : ''].filter(Boolean).map(x=>`<li>${esc(x)}.</li>`.replace('..','.')).join('');
   h += `<button class="tdet" aria-expanded="${TDET.open}">${TDET.open?'Hide details':'Details'}</button>` + (TDET.open ? `<ul class="tdl">${det}</ul>` : '');
   return h + '</div>'; }
 document.addEventListener('click', e => { if (!e.target.closest('.tdet')) return; TDET.open = !TDET.open; fillCards(); });
@@ -1230,6 +1279,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.tdet')) return
 function tempCell(L, dk, which){
   const t = tempInfo(L, dk); if (!t) return '–';
   if (which==='a'){ if (!t.a) return '–'; return `<span class="ttip" data-tip="${esc(t.a.tip)}" tabindex="0"><b>${t.a.diff>0?'+':t.a.diff<0?'−':'±'}${Math.abs(t.a.diff).toFixed(1)}°</b> <span class="fchip ${t.a.label==='w'?'up':t.a.label==='c'?'dn':'mute'}">${t.a.label==='w'?'warmer than usual':t.a.label==='c'?'colder than usual':'normal'}</span></span>`; }
+  if (which==='s'){ const c = t.sc; if (!c) return '–'; return `<span class="ttip" data-tip="${esc(sunTip(c, t.dn))}" tabindex="0"><b>${c.v}%</b> ${sunChip(c)}</span>`; }
   const c = which==='h' ? t.hc : t.lc; if (!c) return '–';
   const tip = c.avg!=null ? `${which==='h'?t.dn+' high':'Night into '+t.dn+': low'} ${c.v}° against ${c.base} (their average ${c.avg}°)` : '';
   return `<span class="ttip" data-tip="${esc(tip)}" tabindex="0"><b>${c.v}°</b> ${tChip(c)}</span>`; }
@@ -1273,7 +1323,8 @@ function summary(){
       const mean=ys.reduce((x,y)=>x+y,0)/ys.length;
       return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
     if (k==='t') h += `<tr><td>Day high <small>vs 2 days before</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'h')}</td>`).join('') + '</tr>' +
-      `<tr><td>Night low <small>vs 2 nights before</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'l')}</td>`).join('') + '</tr>';
+      `<tr><td>Night low <small>vs 2 nights before</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'l')}</td>`).join('') + '</tr>' +
+      `<tr><td>${sunLabel()} <small>% of full sun, vs 2 days before</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'s')}</td>`).join('') + '</tr>';
     if (k==='t' && AIR) h += `<tr><td>Last 30 days <small>vs usual</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),'a')}</td>`).join('') + '</tr>';
   }
   $('sum').innerHTML = h + '</tbody>';
