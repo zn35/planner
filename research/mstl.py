@@ -1,7 +1,7 @@
 """MSTL on hourly water temperature (Pueblo gauges), then explain the residuals with weather anomalies."""
 import json, sys, time, urllib.request, urllib.parse, datetime, os
 import numpy as np, pandas as pd
-from statsmodels.tsa.seasonal import MSTL
+from statsmodels.tsa.seasonal import STL
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 
 SITES = {'07099400': '0.4 mi below Pueblo Dam', '07099969': 'In town (St Charles Mesa diversion)'}
@@ -91,9 +91,20 @@ def main():
         filled = wt.interpolate(limit=12, limit_area='inside')
         longgap = filled.isna()
         filled = filled.fillna(wt - clim_anom(wt)).ffill().bfill()
-        res = MSTL(filled, periods=(24, 24*365), windows=(7, 2*365+1), stl_kwargs={'trend': 24*365*1 + 1, 'robust': True}).fit()
-        comp = pd.DataFrame({'obs': filled, 'trend': res.trend, 'daily': res.seasonal['seasonal_24'],
-                             'yearly': res.seasonal['seasonal_8760'], 'resid': res.resid, 'gap': longgap})
+        # Two-stage MSTL (same components, much faster): yearly cycle + trend by STL on daily means,
+        # then the daily cycle as the typical hour-of-day profile for that time of year (+-15 days), then the residual.
+        t0 = time.time()
+        dm = filled.resample('D').mean()
+        st = STL(dm, period=365, seasonal=7, trend=549, robust=False).fit()
+        trend_h = st.trend.reindex(filled.index, method='ffill'); yearly_h = st.seasonal.reindex(filled.index, method='ffill')
+        dev = filled - dm.reindex(filled.index, method='ffill')          # hour minus that day's mean
+        prof = dev.groupby([dev.index.dayofyear, dev.index.hour]).mean().unstack()   # doy x hour
+        prof = prof.reindex(range(1, 367)).interpolate(limit_direction='both')
+        prof = pd.concat([prof.iloc[-15:], prof, prof.iloc[:15]]).rolling(31, center=True).mean().iloc[15:-15]  # +-15-day smoothing, wrapping
+        daily_h = pd.Series(prof.values[filled.index.dayofyear.values - 1, filled.index.hour.values], index=filled.index)
+        comp = pd.DataFrame({'obs': filled, 'trend': trend_h, 'daily': daily_h, 'yearly': yearly_h, 'gap': longgap})
+        comp['resid'] = comp.obs - comp.trend - comp.yearly - comp.daily
+        say(f' decomposition took {time.time()-t0:.0f}s')
         v = comp[['trend','daily','yearly','resid']].var()
         say(' variance share of each component (hourly, all seasons):', ', '.join(f'{k} {v[k]/v.sum()*100:.0f}%' for k in v.index))
         comp.to_csv(f'{OUT}/mstl_{site}_hourly.csv.gz', float_format='%.3f', compression='gzip')
