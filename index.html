@@ -151,7 +151,7 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .fnote{font-size:12px;color:var(--ink2);margin:2px 0 6px;line-height:1.4}
 .dpick .note{color:var(--ink2);font-size:12.5px;margin-left:4px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:10px 16px;margin:10px 0 6px}
-.dpick.master{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:30px 0 4px;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:8px;background:var(--panel)}
+.dpick.master{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:8px 0 10px;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:8px;background:var(--panel)}
 .dpick.master .mhead{display:flex;flex-direction:column;gap:2px;flex:1 1 220px;min-width:0}
 .dpick.master .mlab{font:700 16px Archivo,sans-serif;letter-spacing:.01em}
 .dpick.master .msub{font-size:12.5px;color:var(--ink2);line-height:1.35}
@@ -275,7 +275,7 @@ tr.toprow td:first-child{padding-left:10px}
 </header>
 
 <nav class="jump" aria-label="Jump to section">
- <a href="#sec-plan">Options</a><a href="#sec-charts">Flow &amp; weather charts</a><a href="#sec-summary">Compare rivers</a><a href="#sec-flies">Fly reports</a><a href="#sec-about">About the data</a>
+ <a href="#sec-plan">Options</a><a href="#sec-summary">Compare rivers</a><a href="#sec-charts">Flow &amp; weather charts</a><a href="#sec-flies">Fly reports</a><a href="#sec-about">About the data</a>
  <a href="#top" class="jtop" aria-label="Back to top">↑ Top</a>
 </nav>
 <section class="controls" id="sec-plan" aria-label="Chart controls">
@@ -326,13 +326,13 @@ tr.toprow td:first-child{padding-left:10px}
  </div>
 </section>
 
-<span id="sec-charts" class="anchor"></span><div class="legend" id="legend"></div>
-<div id="charts"></div>
-
 <h3 id="sec-summary">Compare rivers</h3>
 <div id="tpick"></div>
 <p class="notes" id="sumnote"></p>
 <div class="scroll"><table id="sum"></table></div>
+
+<span id="sec-charts" class="anchor"></span><div class="legend" id="legend"></div>
+<div id="charts"></div>
 
 <h3 id="sec-flies">Fly shop reports</h3>
 <p class="notes" id="flynote">The latest report from each local fly shop, one river at a time (the tabs follow the rivers selected at the top). The first column shows the flies listed by the most shops; each other column is a shop, with its report date, write-up and recommended flies. Rows follow the fly types picked under Show (nymphs, dries, streamers); on a phone, swipe sideways to see every shop. A badge like 3/4 means three of the four shops list that fly. Tap a shop's name for the full report. <span id="flychk"></span></p>
@@ -391,7 +391,7 @@ tr.toprow td:first-child{padding-left:10px}
 
 <details><summary>Number cards, the Summarize picker and Compare rivers</summary>
 <ul class="notes">
-<li><b>Days:</b> the page opens on tomorrow; add days in the calendar. “Weather day”, the highlighted bar above the first weather chart, sets the day for every weather card and for Compare rivers. Each chart (and the table) also has its own row of day buttons to pick a different day for just that one; “↺ back to …” returns it to the central day, and picking a new central day resets them all.</li>
+<li><b>Days:</b> the page opens on tomorrow; add days in the calendar. “Weather day”, the highlighted bar at the top of Compare rivers, sets the day for that table and for every weather card. Each chart also has its own row of day buttons to pick a different day for just that one; “↺ back to …” returns it to the central day, and picking a new central day resets them all.</li>
 <li><b>Cards:</b> one per river above each chart, in the river's line color. Weather cards give the average for the chosen day inside the fishing window, with the lowest and highest hour in brackets. Flow cards always show the latest reading.</li>
 <li><b>Percentile bar:</b> where the latest flow sits among every daily flow within a week either side of today's date over the last 20 years. Shaded = 10th to 90th percentile, tick = median, dot = now. Rebuilt every Monday and Thursday from USGS and DWR daily records.</li>
 <li><b>Steady / changed:</b> how long the flow has stayed within 10% of the latest reading. A change of 10% or more in the last 24 hours shows as an arrow with the percent. The line below gives the change over 24, 48 and 72 hours.</li>
@@ -879,7 +879,7 @@ const dayLab = k => { const d = new Date(k); return DOW[d.getDay()]+' '+d.getDat
 // One-day picker (buttons for the shown days); with a single day shown it is just a label.
 function dayPick(k){ const win = hasHL() ? fmtM(S.w0)+'–'+(S.w1>=1440?'midnight':fmtM(S.w1)) : 'all hours', dk = dayFor(k);
   if (S.days.length<2) return k==='all' ? '' : `<div class="dpick" data-p="${esc(k)}"><span class="note">${esc(dayLab(dk))} · ${esc(win)}</span></div>`;
-  const lead = k==='all' ? `<div class="mhead"><span class="mlab">Weather day</span><span class="msub">Sets the numbers on every weather chart and in Compare rivers (${esc(win)}). Each chart can still pick its own day.</span></div><div class="mdays">` : '';
+  const lead = k==='all' ? `<div class="mhead"><span class="mlab">Weather day</span><span class="msub">Sets the numbers in this table and on every weather chart below (${esc(win)}). Each chart can still pick its own day.</span></div><div class="mdays">` : '';
   const tail = k==='all' ? `</div>`
     : `<span class="note">${esc(win)}</span><button class="own" data-r="${esc(k)}" ${ownDay(k)?'':'hidden'}>↺ back to ${esc(dayLab(dayFor('all')))}</button>`;
   return `<div class="dpick${k==='all'?' master':''}" data-p="${esc(k)}" role="group" aria-label="${k==='all'?'Day for all weather numbers':'Day for these numbers'}">` + lead + S.days.map(d => `<button class="chip" data-d="${esc(d)}" aria-pressed="${d===dk}">${esc(dayLab(d))}</button>`).join('') + tail + `</div>`; }
@@ -1071,7 +1071,6 @@ function buildCharts(){
   if (!sel.length && order.some(k=>k!=='flow')) wrap.insertAdjacentHTML('beforeend','<p class="empty">No forecast hours match these days and times. Widen the hour range or pick another day.</p>');
   for (const k of order){ const v = VARS.find(x=>x.k===k);
     if (k!=='flow' && !sel.length) continue;
-    if (k!=='flow' && !wrap.querySelector('.dpick.master')) wrap.insertAdjacentHTML('beforeend', dayPick('all'));
     const p = document.createElement('section'); p.className='panel';
     const sub = k==='flow' ? `cfs · measured · last 7 days and today, all hours` : `${v.unit} · ${srcNote(v)}`;
     p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2>${k==='flow'?flowPick():dayPick(k)}<div class="cards${k==='flow'||k==='t'?' wide':''}" data-k="${esc(k)}"></div>${k==='flow'?'<p class="fnote">Hover or tap the chips, percentiles and 24h/48h/72h for what they mean. Bad gauge readings are left out; dashed line = no gauge readings.</p>':''}${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
@@ -1358,8 +1357,8 @@ document.addEventListener('click', e => { const r = e.target.closest('.dpick but
 // Compact table at the bottom: every river side by side for the same days and hours.
 function summary(){
   const locs = D.locs.filter(L=>S.locs.includes(L.id));
+  delete S.pday.table; $('tpick').innerHTML = dayPick('all');
   const use = useHours('table');
-  $('tpick').innerHTML = dayPick('table');
   if (!use.length){ $('sum').innerHTML=''; $('sumnote').textContent=''; return; }
   const dset = [dayLab(dayFor('table'))];
   $('sumnote').textContent = `Every river side by side: average, with the lowest and highest hour in brackets, across ${use.length} hour${use.length>1?'s':''}` +
