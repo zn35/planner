@@ -175,6 +175,9 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .trow[data-tip],.ttip[data-tip],.fchip[data-tip],.pbar[data-tip]{cursor:pointer}.trow:hover,.trow:focus{background:light-dark(#f5f6f8,#171717);outline:0}
 
 .trow:last-of-type{border-bottom:0}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:3px 2px;border-radius:3px;cursor:pointer}
+.srow .tv{font-weight:700;color:var(--ink);font-size:14px}.srow .tl{font-size:12px;color:var(--ink2)}.srow .fchip{margin:0;white-space:nowrap}
+.srow:hover,.srow:focus{background:light-dark(#f5f6f8,#171717);outline:0}
 .trow .tl{font-size:12px;color:var(--ink2)}.trow .tv{font-weight:700;color:var(--ink);font-size:14px;text-align:right}
 .trow .fchip{margin:0;justify-self:start;white-space:nowrap}
 .tdet{all:unset;cursor:pointer;font-size:12px;color:var(--ink2);text-decoration:underline dotted;margin-top:4px;display:inline-block}
@@ -1293,9 +1296,8 @@ function tempBlock(L, dk){
 // Sun strength card: sun to the end of the fishing window, as a share of full (clear-sky) sun, against the 2 days before.
 function sunBlock(L, dk){
   const keys = tDayKeys(L), j = keys.indexOf(dk), c = j<0 ? null : sunCmp(keys, j, L); if (!c) return '';
-  const tip = sunTip(c, DOW[new Date(dk).getDay()]);
-  return `<div class="tblk"><div class="trow" data-tip="${esc(tip)}" tabindex="0"><span class="tl">${esc(sunLabel())}</span><span class="tv">${c.v}%</span>${sunChip(c)}</div>` +
-    `<div class="tr" style="font-size:11px;opacity:.75;margin-top:2px">% of full sun · chip vs the 2 days before</div></div>`; }
+  const tip = sunTip(c, DOW[new Date(dk).getDay()]) + '. % of full sun = forecast sunlight from sunrise to the end of your fishing window, as a share of what a clear sky would give over the same hours. The chip compares it with the 2 days before (↑ or ↓ at 15 points or more).';
+  return `<div class="tblk"><div class="srow" data-tip="${esc(tip)}" tabindex="0"><span><b class="tv">${c.v}%</b> <span class="tl">of full sun ${esc(sunLabel().replace(/^Sun /,''))}</span></span>${sunChip(c)}</div></div>`; }
 document.addEventListener('click', e => { if (!e.target.closest('.tdet')) return; TDET.open = !TDET.open; fillCards(); });
 // Compare table: number and chip, the wording in the tooltip.
 function tempCell(L, dk, which){
