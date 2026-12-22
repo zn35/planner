@@ -4,11 +4,12 @@ import numpy as np, pandas as pd
 from statsmodels.tsa.seasonal import STL
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 
-SITES = {'07099400': '0.4 mi below Pueblo Dam', '07099969': 'In town (St Charles Mesa diversion)'}
-LAT, LON = 38.265, -104.70
-Y0 = 2015
+RUN = os.environ.get('RUN', 'pueblo')
+CFG = {'pueblo': ({'07099400': '0.4 mi below Pueblo Dam', '07099969': 'In town (St Charles Mesa diversion)'}, 38.265, -104.70, 2015),
+       'blue': ({'09050700': 'Blue at Silverthorne, below Dillon Dam'}, 39.632, -106.071, 2022)}
+SITES, LAT, LON, Y0 = CFG[RUN]
 OUT = 'research/out'; os.makedirs(OUT, exist_ok=True)
-LOG = open(f'{OUT}/mstl_results.txt', 'w')
+LOG = open(f'{OUT}/mstl_results_{RUN}.txt', 'w')
 def say(*a):
     s = ' '.join(str(x) for x in a); print(s); LOG.write(s + '\n'); LOG.flush()
 
@@ -133,11 +134,11 @@ def main():
             cv_fit(S, feats, 'resid_aft', '1-4 pm residual ~ weather anomalies')
             cv_fit(S, feats + ['resid_lag1'], 'resid_aft', '1-4 pm residual ~ weather + yesterday residual')
         # figure: one winter
-        w0 = comp.loc['2024-11-01':'2025-03-31']
+        w0 = comp.loc['2025-11-01':'2026-03-31'] if RUN=='blue' else comp.loc['2024-11-01':'2025-03-31']
         fig, ax = plt.subplots(5, 1, figsize=(11, 10), sharex=True)
         for a, k, t in zip(ax, ['obs','trend','yearly','daily','resid'], ['Observed (°F)','Trend','Yearly cycle','Daily cycle','Residual (weather etc.)']):
             a.plot(w0.index, w0[k], lw=.6); a.set_ylabel(t, fontsize=8)
-        ax[0].set_title(f'MSTL of hourly water temperature, {name} ({site}), winter 2024–25')
+        ax[0].set_title(f'MSTL of hourly water temperature, {name} ({site}), winter ' + ('2025–26' if RUN=='blue' else '2024–25'))
         fig.tight_layout(); fig.savefig(f'{OUT}/mstl_{site}_winter.png', dpi=110); plt.close(fig)
 
 main()
