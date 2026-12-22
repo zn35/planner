@@ -172,7 +172,7 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .tkey i.kl{border-top-style:dashed}.tkey i.kg{height:9px;border:0;background:var(--grid);width:10px}
 .trow{display:grid;grid-template-columns:76px 40px 1fr;align-items:center;gap:6px;padding:3px 2px;border-bottom:1px solid var(--grid);border-radius:3px}
 #tipbox{position:absolute;z-index:1000;display:none;background:light-dark(#1f2328,#f2f2f2);color:light-dark(#fff,#111);font-size:12.5px;line-height:1.45;padding:7px 9px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
-.trow[data-tip],.ttip[data-tip]{cursor:pointer}.trow:hover,.trow:focus{background:light-dark(#f5f6f8,#171717);outline:0}
+.trow[data-tip],.ttip[data-tip],.fchip[data-tip],.pbar[data-tip]{cursor:pointer}.trow:hover,.trow:focus{background:light-dark(#f5f6f8,#171717);outline:0}
 
 .trow:last-of-type{border-bottom:0}
 .trow .tl{font-size:12px;color:var(--ink2)}.trow .tv{font-weight:700;color:var(--ink);font-size:14px;text-align:right}
@@ -1070,7 +1070,7 @@ function buildCharts(){
     if (k!=='flow' && !wrap.querySelector('.dpick.master')) wrap.insertAdjacentHTML('beforeend', dayPick('all'));
     const p = document.createElement('section'); p.className='panel';
     const sub = k==='flow' ? `cfs · measured · last 7 days and today, all hours` : `${v.unit} · ${srcNote(v)}`;
-    p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2>${k==='flow'?flowPick():dayPick(k)}<div class="cards${k==='flow'||k==='t'?' wide':''}" data-k="${esc(k)}"></div>${k==='flow'?'<p class="fnote"><b>Steady N days</b> = no shift bigger than 5% (or 3 cfs) for N days (7+ = all week). <b>↑/↓</b> = a shift in the last day: how much, when it started, and from → to cfs. <b>24h/48h/72h</b> = now vs that many hours ago (hover for the cfs). Bad gauge readings are left out; dashed line = no gauge readings.</p>':''}${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
+    p.innerHTML = `<h2>${esc(v.name)} <small>${esc(sub)}</small></h2>${k==='flow'?flowPick():dayPick(k)}<div class="cards${k==='flow'||k==='t'?' wide':''}" data-k="${esc(k)}"></div>${k==='flow'?'<p class="fnote">Hover or tap the chips, percentiles and 24h/48h/72h for what they mean. Bad gauge readings are left out; dashed line = no gauge readings.</p>':''}${k==='pp'?KEY_PP:''}${k==='flow'?'<p class="key">'+D.locs.filter(L=>S.locs.includes(L.id)).map(L=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;${SW(L.id)};margin-right:5px"></i>${esc(L.name+': '+gaugeName(L.flow.gauge))}</span>`).join('')+'</p>':''}<div class="fig"><svg role="img" aria-label="${esc(v.name)} chart"></svg><div class="tip"></div></div>`;
     wrap.appendChild(p);
     const f = {v, dom: k==='flow'?DM.flow:DM.wx, svg:p.querySelector('.fig svg'), tip:p.querySelector('.tip')}; figs.push(f);
     const move = e => { if (!f.geo) return; const r=f.svg.getBoundingClientRect(), x=e.clientX-r.left;
@@ -1100,8 +1100,8 @@ function flowInfo(L){
   const H = histPct(L.id, now, tNow);
   if (H && H.pct!=null){
     const md = tNow.toLocaleDateString('en-US',{month:'short',day:'numeric'});
-    out += `<div class="pbar" title="Shaded: 10th–90th percentile (${Math.round(H.p10)}–${Math.round(H.p90)} cfs). Tick: median (${Math.round(H.p50)} cfs). Dot: now."><div class="pband"></div><div class="pmed"></div><div class="pdot" style="left:${Math.max(2,Math.min(98,H.pct)).toFixed(1)}%"></div></div>`
-         + `<small title="${esc(H.years)}, daily flows within a week of ${esc(md)}">${esc(ordinal(H.pct))} percentile · median ${esc(Math.round(H.p50))}</small>`;
+    out += `<div class="pbar" tabindex="0" data-tip="Where today's flow sits among past years for this time of year. Shaded: 10th–90th percentile (${Math.round(H.p10)}–${Math.round(H.p90)} cfs). Tick: median (${Math.round(H.p50)} cfs). Dot: now."><div class="pband"></div><div class="pmed"></div><div class="pdot" style="left:${Math.max(2,Math.min(98,H.pct)).toFixed(1)}%"></div></div>`
+         + `<small class="ttip" tabindex="0" data-tip="Percentile of today's flow among ${esc(H.years)}, using daily flows within a week of ${esc(md)}. 50th = a typical flow for the date; 10th = lower than 9 years in 10.">${esc(ordinal(H.pct))} percentile · median ${esc(Math.round(H.p50))}</small>`;
   }
   // change over the last 24, 48 and 72 hours: latest level vs the level then (median of the readings within 2 h,
   // so one noisy reading at either end does not swing the number)
@@ -1115,7 +1115,7 @@ function flowInfo(L){
   const when = t => { const d0 = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()), dd = Math.round((d0 - new Date(t.getFullYear(), t.getMonth(), t.getDate()))/864e5);
     return fmtH(t.getHours()) + ' ' + (dd===0 ? 'today' : dd===1 ? 'yesterday' : DOW[t.getDay()]); };
   const chg = h => { const b = back(h), c = pc(h), t = i-h>=0 ? ftimes[i-h] : null;
-    return `<span title="${b!=null ? `${h} h ago (${esc(when(t))}): about ${Math.round(b)} cfs → now about ${Math.round(lvl)} cfs` : 'No reading then'}">${h}h ${fp(c)}</span>`; };
+    return `<span class="ttip" tabindex="0" data-tip="${b!=null ? `Now vs ${h} hours ago (${esc(when(t))}): about ${Math.round(b)} cfs then, about ${Math.round(lvl)} cfs now` : `No gauge reading ${h} hours ago`}">${h}h ${fp(c)}</span>`; };
   // Steady: how long the flow has stayed within 5% (or 3 cfs) of its current level. A single stray hour is
   // ignored; two hours in a row outside the band mark the last real shift.
   const band = Math.max(0.05*lvl, 3);
@@ -1133,9 +1133,9 @@ function flowInfo(L){
   const sh = pre ? (lvl-pre)/pre*100 : null;
   const hrs = (tNow - ftimes[brk ? st : j0])/3600e3, dys = Math.floor((tNow - ftimes[j0])/3600e3/24);
   let chip;
-  if (!brk) chip = `<span class="fchip ok" title="No shift bigger than 5% for the whole ${dys}-day record shown here">Steady ${dys}+ days</span>`;
-  else if (hrs < 24) chip = `<span class="fchip chg" title="${sh>0?'Rose':'Dropped'} from about ${Math.round(pre)} to ${Math.round(lvl)} cfs, starting ${esc(when(ftimes[st]))}">${sh>0?'↑':'↓'} ${Math.abs(Math.round(sh))}% since ${esc(when(ftimes[st]))} (${Math.round(pre)} → ${Math.round(lvl)})</span>`;
-  else chip = `<span class="fchip ${dys>=3?'ok':'mute'}" title="No shift bigger than 5% for ${dys} day${dys>1?'s':''}; before that it was about ${Math.round(pre)} cfs">Steady ${dys} day${dys>1?'s':''}</span>`;
+  if (!brk) chip = `<span class="fchip ok" tabindex="0" data-tip="Steady: no shift bigger than 5% (or 3 cfs) for the whole ${dys}-day record shown here, so all week.">Steady ${dys}+ days</span>`;
+  else if (hrs < 24) chip = `<span class="fchip chg" tabindex="0" data-tip="A shift in the last day: ${sh>0?'rose':'dropped'} ${Math.abs(Math.round(sh))}% from about ${Math.round(pre)} to ${Math.round(lvl)} cfs, starting ${esc(when(ftimes[st]))}.">${sh>0?'↑':'↓'} ${Math.abs(Math.round(sh))}% since ${esc(when(ftimes[st]))} (${Math.round(pre)} → ${Math.round(lvl)})</span>`;
+  else chip = `<span class="fchip ${dys>=3?'ok':'mute'}" tabindex="0" data-tip="Steady: no shift bigger than 5% (or 3 cfs) for ${dys} day${dys>1?'s':''}; before that it was about ${Math.round(pre)} cfs.">Steady ${dys} day${dys>1?'s':''}</span>`;
   out += `<div>${chip}</div><small>${chg(24)} · ${chg(48)} · ${chg(72)}</small>`;
   if (L.flow.bad) out += `<small>${L.flow.bad} bad reading${L.flow.bad>1?'s':''} hidden</small>`;
   return {html: out, compact: `<b>${esc(Math.round(now))} cfs</b> <small>${H && H.pct!=null ? esc(ordinal(H.pct))+' pct · ' : ''}</small>${chip}`};
