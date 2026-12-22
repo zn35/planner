@@ -177,6 +177,7 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .trow:last-of-type{border-bottom:0}
 .srow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:3px 2px;border-radius:3px;cursor:pointer}
 .srow .tv{font-weight:700;color:var(--ink);font-size:14px}.srow .tl{font-size:12px;color:var(--ink2)}.srow .fchip{margin:0;white-space:nowrap}
+.thin{font-style:italic;color:var(--ink2)}
 .srow:hover,.srow:focus{background:light-dark(#f5f6f8,#171717);outline:0}
 .trow .tl{font-size:12px;color:var(--ink2)}.trow .tv{font-weight:700;color:var(--ink);font-size:14px;text-align:right}
 .trow .fchip{margin:0;justify-self:start;white-space:nowrap}
@@ -1253,6 +1254,25 @@ function swHours(L, key){ const out = [];
       : (src in MODELS || src==='nbm') ? (P[src] ? P[src][j] : null) : (P.bm ? P.bm[j] : null);
     for (let j=0;j<n;j++){ const t = new Date(T.getTime() + j*3600e3); if (t.toDateString()===key) out.push({h: t.getHours(), v: at(j)}); } }
   return out; }
+// Full sun is calibrated per river and source: the clearest midday (10 am–2 pm) in the data sets the level,
+// so a clear day reads about 100% instead of overshooting the textbook clear sky. Kept between ×1.0 and ×1.35.
+const CSF = {};
+function csFactor(L){
+  const R = RIVERS.find(r=>r.id===L.id) || {}; if (R.lat==null) return {f:1};
+  const ck = L.id+'|'+S.src+'|'+times.length+'|'+(times[0]?+times[0]:0); if (CSF[ck]) return CSF[ck];
+  let best = 0, day = null;
+  for (const key of tDayKeys(L)){
+    const d = new Date(key), hs = swHours(L, key).filter(x => x.h>=11 && x.h<=14);
+    if (hs.length<4 || hs.some(x=>x.v==null)) continue;
+    let fc = 0, cs = 0;
+    for (const x of hs){ fc += x.v; for (let k=0;k<6;k++) cs += clearSky(R.lat, R.lon, ELEV_KM[L.id]||2, d.getFullYear(), d.getMonth(), d.getDate(), x.h-1+(k+0.5)/6)/6; }
+    if (cs>0 && fc/cs > best){ best = fc/cs; day = key; } }
+  return CSF[ck] = {f: Math.max(1, Math.min(1.35, best||1)), day}; }
+function cloudAvg(L, key){   // average cloud cover, 9 am to the window end, forecast days only
+  const endH = Math.floor(sunEnd()/60), v = [];
+  for (let i=0;i<times.length;i++) if (times[i].toDateString()===key && times[i].getHours()>=9 && times[i].getHours()<=endH){ const x = raw(L,S.src,'cc',i); if (x!=null) v.push(x); }
+  return v.length>=3 ? v.reduce((a,b)=>a+b,0)/v.length : null; }
+const THIN_CC = 50, THIN_SUN = 85;
 function sunShare(L, key){   // {pct, fc, cs} in kWh/m2 from midnight (sunrise in practice) to the window end
   const R = RIVERS.find(r=>r.id===L.id) || {}, lat = R.lat, lon = R.lon; if (lat==null) return null;
   const endH = Math.floor(sunEnd()/60), d = new Date(key);
@@ -1260,7 +1280,9 @@ function sunShare(L, key){   // {pct, fc, cs} in kWh/m2 from midnight (sunrise i
   let fc = 0, cs = 0;
   for (const x of hs){ fc += x.v; let c = 0; for (let k=0;k<6;k++) c += clearSky(lat, lon, ELEV_KM[L.id]||2, d.getFullYear(), d.getMonth(), d.getDate(), x.h - 1 + (k+0.5)/6); cs += c/6; }
   if (cs < 50) return null;
-  return {pct: Math.min(100, Math.round(100*fc/cs)), fc: fc/1000, cs: cs/1000}; }
+  cs *= csFactor(L).f;
+  const pct = Math.min(100, Math.round(100*fc/cs)), cc = cloudAvg(L, key);
+  return {pct, fc: fc/1000, cs: cs/1000, cc, thin: cc!=null && cc>=THIN_CC && pct>=THIN_SUN}; }
 function sunCmp(keys, j, L){
   const V = keys.map(k => sunShare(L, k)), c = V[j]; if (!c) return null;
   const prev = j>=TREND_N ? V.slice(j-TREND_N, j) : [];
@@ -1272,7 +1294,8 @@ const sunChip = c => !c || c.avg==null ? '<span class="fchip mute">no comparison
   : c.dir>0 ? `<span class="fchip up">↑ +${c.r} pts</span>` : c.dir<0 ? `<span class="fchip dn">↓ −${c.r} pts</span>`
   : `<span class="fchip mute">≈ same (${c.dl===0?'±0':(c.dl>0?'+':'−')+c.r} pts)</span>`;
 const sunTip = (c, dn) => !c ? '' : `${sunLabel()} on ${dn}: ${c.cur.fc.toFixed(1)} kWh/m² forecast of ${c.cur.cs.toFixed(1)} possible under a clear sky (${c.v}% of full sun)` +
-  (c.avg!=null ? `, against ${c.base} (their average ${c.avg}%)` : '') + '. Open-sky value: canyon walls can block low winter sun';
+  (c.avg!=null ? `, against ${c.base} (their average ${c.avg}%)` : '') + '. Open-sky value: canyon walls can block low winter sun' +
+  (c.cur.thin ? `. Thin high cloud likely: cloud cover averages ${Math.round(c.cur.cc)}%, but the sunlight forecast is near full sun, so the cloud is thin (high ice cloud) and lets most sun through` : '');
 // Everything the temperature card and the Compare table need for one river and day.
 function tempInfo(L, dk){
   const keys = tDayKeys(L), j = keys.indexOf(dk); if (j<0) return null;
@@ -1296,14 +1319,15 @@ function tempBlock(L, dk){
 // Sun strength card: sun to the end of the fishing window, as a share of full (clear-sky) sun, against the 2 days before.
 function sunBlock(L, dk){
   const keys = tDayKeys(L), j = keys.indexOf(dk), c = j<0 ? null : sunCmp(keys, j, L); if (!c) return '';
-  const tip = sunTip(c, DOW[new Date(dk).getDay()]) + '. % of full sun = forecast sunlight from sunrise to the end of your fishing window, as a share of what a clear sky would give over the same hours. The chip compares it with the 2 days before (↑ or ↓ at 15 points or more).';
-  return `<div class="tblk"><div class="srow" data-tip="${esc(tip)}" tabindex="0"><span><b class="tv">${c.v}%</b> <span class="tl">of full sun ${esc(sunLabel().replace(/^Sun /,''))}</span></span>${sunChip(c)}</div></div>`; }
+  const cf = csFactor(L);
+  const tip = sunTip(c, DOW[new Date(dk).getDay()]) + '. % of full sun = forecast sunlight from sunrise to the end of your fishing window, as a share of what a clear sky would give over the same hours. Full sun is set from the clearest midday in this forecast' + (cf.day ? ` (${DOW[new Date(cf.day).getDay()]})` : '') + ', so a clear day reads about 100%. The chip compares it with the 2 days before (↑ or ↓ at 15 points or more).';
+  return `<div class="tblk"><div class="srow" data-tip="${esc(tip)}" tabindex="0"><span><b class="tv">${c.v}%</b> <span class="tl">of full sun ${esc(sunLabel().replace(/^Sun /,''))}</span></span>${sunChip(c)}${c.cur.thin?'<span class="tl thin">thin high cloud likely</span>':''}</div></div>`; }
 document.addEventListener('click', e => { if (!e.target.closest('.tdet')) return; TDET.open = !TDET.open; fillCards(); });
 // Compare table: number and chip, the wording in the tooltip.
 function tempCell(L, dk, which){
   const t = tempInfo(L, dk); if (!t) return '–';
   if (which==='a'){ if (!t.a) return '–'; return `<span class="ttip" data-tip="${esc(t.a.tip)}" tabindex="0"><b>${t.a.diff>0?'+':t.a.diff<0?'−':'±'}${Math.abs(t.a.diff).toFixed(1)}°</b> <span class="fchip ${t.a.label==='w'?'up':t.a.label==='c'?'dn':'mute'}">${t.a.label==='w'?'warmer than usual':t.a.label==='c'?'colder than usual':'normal'}</span></span>`; }
-  if (which==='s'){ const c = t.sc; if (!c) return '–'; return `<span class="ttip" data-tip="${esc(sunTip(c, t.dn))}" tabindex="0"><b>${c.v}%</b> ${sunChip(c)}</span>`; }
+  if (which==='s'){ const c = t.sc; if (!c) return '–'; return `<span class="ttip" data-tip="${esc(sunTip(c, t.dn))}" tabindex="0"><b>${c.v}%</b> ${sunChip(c)}${c.cur.thin?' <small class="thin">thin high cloud</small>':''}</span>`; }
   const c = which==='h' ? t.hc : t.lc; if (!c) return '–';
   const tip = c.avg!=null ? `${which==='h'?t.dn+' high':'Night into '+t.dn+': low'} ${c.v}° against ${c.base} (their average ${c.avg}°)` : '';
   return `<span class="ttip" data-tip="${esc(tip)}" tabindex="0"><b>${c.v}°</b> ${tChip(c)}</span>`; }
@@ -1349,7 +1373,7 @@ function summary(){
       return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
     const sub = (lab, note, which) => `<tr class="sub"><td>${lab} <small>${note}</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),which)}</td>`).join('') + '</tr>';
     if (k==='t') h += sub('Day high', 'vs 2 days before', 'h') + sub('Night low', 'vs 2 nights before', 'l') + (AIR ? sub('Last 30 days', 'vs usual', 'a') : '');
-    if (k==='sw') h += sub(esc(sunLabel()), '% of full sun, vs 2 days before', 's');
+    if (k==='sw') h += sub('% of full sun '+esc(sunLabel().replace(/^Sun /,'')), '', 's');
   }
   $('sum').innerHTML = h + '</tbody>';
 }
