@@ -752,11 +752,13 @@ const todayKey = NOW.toDateString();
 const tomorrowKey = (() => { const d = new Date(NOW); d.setDate(d.getDate()+1); return d.toDateString(); })();
 const startKey = dayKeys.includes(tomorrowKey) ? tomorrowKey : dayKeys[0];
 // Days start on tomorrow (add more in the calendar). sum = days the cards and table summarize (null = all shown days).
-let S = {locs:['deckers','blue','pueblo','sbc'].filter(id=>D.locs.some(L=>L.id===id)), vars:['flow','t','ws','wg','cc','pp'], days:[startKey], pday:{}, h0:0, h1:23, w0:630, w1:900, src:'ens', focus:null, nws:true};
+let S = {locs:['deckers','blue','pueblo','sbc'].filter(id=>D.locs.some(L=>L.id===id)), vars:['flow','t','ws','wg','cc','sw','pp'], days:[startKey], pday:{}, h0:0, h1:23, w0:630, w1:900, src:'ens', focus:null, nws:true};
 try { const s = JSON.parse(localStorage.getItem('rwp-state3')||'null');
   if (s) { const keep = (({vars,h0,h1,w0,w1,src,focus,nws})=>({vars,h0,h1,w0,w1,src,focus,nws}))(s); if (keep.nws===undefined) keep.nws=true; if (!['ens','ecmwf','gfs','hrrr','icon','gem','nbm','bm','nws'].includes(keep.src)) keep.src='ens';
     if (s.locs) keep.locs = s.locs.filter(id=>D.locs.some(L=>L.id===id));
     Object.assign(S, keep); if (!S.locs.length) S.locs = D.locs.map(L=>L.id); } } catch(e){}
+// One-time: Sun strength joins the default measures, so add it for people with saved settings too.
+try { if (!localStorage.getItem('rwp-sw1')){ if (!S.vars.includes('sw')) S.vars.push('sw'); localStorage.setItem('rwp-sw1','1'); } } catch(e){}
 // One-time move of the old 10–3 default fishing window to 10:30–3.
 try { if (!localStorage.getItem('rwp-win1030')){ if (S.w0===600 && S.w1===900) S.w0 = 630; localStorage.setItem('rwp-win1030','1'); } } catch(e){}
 const save = () => { try { localStorage.setItem('rwp-state3', JSON.stringify(S)); } catch(e){} };
@@ -786,7 +788,7 @@ function gchips(el, items, groups, sel, cb){
 const RIVER_GROUPS = [['South Platte',['deckers','cheesman','elevenmile','dreamstream']],['Colorado headwaters',['blue','williamsfork']],['Front Range',['sbc','bigt']],['Arkansas',['pueblo']]];
 const WX_VARS = ['t','ws','wg','cc','sw','pp','rh','td','p'], WA_VARS = ['flow'];
 const SHORT = {cheesman:'Cheesman', elevenmile:'Eleven Mile', blue:'Blue below Dillon', sbc:'South Boulder Creek', pueblo:'Pueblo tailwater'};
-const DEF_LOCS = ['deckers','blue','pueblo','sbc'], DEF_VARS = ['flow','t','ws','wg','cc','pp'];
+const DEF_LOCS = ['deckers','blue','pueblo','sbc'], DEF_VARS = ['flow','t','ws','wg','cc','sw','pp'];
 function chips(el, items, sel, cb){
   el.innerHTML = items.map(it => `<button class="chip" data-k="${esc(it.k)}" aria-pressed="${sel.includes(it.k)}">${it.sw?`<span class="sw" style="${it.sw}"></span>`:''}${esc(it.label)}</button>`).join('');
   el.onclick = e => { const b = e.target.closest('button'); if(!b) return; cb(b.dataset.k); };
