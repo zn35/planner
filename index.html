@@ -1266,7 +1266,7 @@ function csFactor(L){
     const d = new Date(key), hs = swHours(L, key).filter(x => x.h>=11 && x.h<=14);
     if (hs.length<4 || hs.some(x=>x.v==null)) continue;
     let fc = 0, cs = 0;
-    for (const x of hs){ fc += x.v; for (let k=0;k<6;k++) cs += clearSky(R.lat, R.lon, ELEV_KM[L.id]||2, d.getFullYear(), d.getMonth(), d.getDate(), x.h-1+(k+0.5)/6)/6; }
+    for (const x of hs){ fc += x.v; cs += csHour(L, d, x.h); }
     if (cs>0 && fc/cs > best){ best = fc/cs; day = key; } }
   return CSF[ck] = {f: Math.max(1, Math.min(1.35, best||1)), day}; }
 function cloudAvg(L, key){   // average cloud cover over the fishing window (same hours as the cloud card), forecast days only
@@ -1282,8 +1282,7 @@ function cloudKind(L, key){
   const d = new Date(key), f = csFactor(L).f; let fc = 0, cs = 0, n = 0, ok = true;
   for (let i=0;i<times.length;i++){ if (times[i].toDateString()!==key || !(hasHL() ? inHL(i) : times[i].getHours()>=9 && times[i].getHours()<=Math.floor(sunEnd()/60))) continue;
     const v = raw(L,S.src,'sw',i); if (v==null){ ok = false; break; }
-    const h = times[i].getHours(); let c = 0; for (let k=0;k<6;k++) c += clearSky(R.lat, R.lon, ELEV_KM[L.id]||2, d.getFullYear(), d.getMonth(), d.getDate(), h-1+(k+0.5)/6);
-    fc += v; cs += f*c/6; n++; }
+    fc += v; cs += f*csHour(L, d, times[i].getHours()); n++; }
   const cc = cloudAvg(L, key); if (!ok || n<2 || cs<50 || cc==null) return null;
   const sp = Math.min(100, Math.round(100*fc/cs));
   const kind = cc>=THIN_CC && sp>=THIN_SUN ? 'thin' : cc>=THICK_CC && sp<=THICK_SUN ? 'thick' : null;
@@ -1295,12 +1294,22 @@ const cloudTip = (c, dn) => `${dn}, your window: cloud cover ${c.cc}%, sunlight 
 const cloudLab = c => c.kind==='thin' ? 'Thin high cloud likely' : c.kind==='thick' ? 'Thick cloud likely: dim light' : 'No strong thin/thick signal';
 function cloudBlock(L, dk){ const c = cloudKind(L, dk); if (!c || !c.kind) return '';
   return `<div class="tblk"><div class="srow" data-tip="${esc(cloudTip(c, DOW[new Date(dk).getDay()]))}" tabindex="0"><span class="tl${c.kind?'':' thin'}">${c.kind?'<b class="tv" style="font-size:13px">'+cloudLab(c)+'</b>':cloudLab(c)}</span><span class="tl">· ${c.sp}% of full sun</span></div></div>`; }
-function sunShare(L, key){   // {pct, fc, cs} in kWh/m2 from midnight (sunrise in practice) to the window end
+// Clear-sky sunlight averaged over the hour ending at h (W/m2), cached: it never changes for a place and date.
+const CSH = new Map();
+function csHour(L, d, h){
+  const k = L.id+'|'+d.toDateString()+'|'+h; let v = CSH.get(k); if (v!==undefined) return v;
+  const R = RIVERS.find(r=>r.id===L.id) || {}; v = 0;
+  for (let i=0;i<6;i++) v += clearSky(R.lat, R.lon, ELEV_KM[L.id]||2, d.getFullYear(), d.getMonth(), d.getDate(), h-1+(i+0.5)/6)/6;
+  CSH.set(k, v); return v; }
+const SSH = new Map();
+function sunShare(L, key){ const ck = L.id+'|'+S.src+'|'+key+'|'+sunEnd()+'|'+times.length+'|'+(times[0]?+times[0]:0);
+  if (SSH.has(ck)) return SSH.get(ck); const r = sunShare0(L, key); SSH.set(ck, r); return r; }
+function sunShare0(L, key){   // {pct, fc, cs} in kWh/m2 from midnight (sunrise in practice) to the window end
   const R = RIVERS.find(r=>r.id===L.id) || {}, lat = R.lat, lon = R.lon; if (lat==null) return null;
   const endH = Math.floor(sunEnd()/60), d = new Date(key);
   const hs = swHours(L, key).filter(x => x.h>=1 && x.h<=endH); if (hs.length < endH || hs.some(x=>x.v==null)) return null;
   let fc = 0, cs = 0;
-  for (const x of hs){ fc += x.v; let c = 0; for (let k=0;k<6;k++) c += clearSky(lat, lon, ELEV_KM[L.id]||2, d.getFullYear(), d.getMonth(), d.getDate(), x.h - 1 + (k+0.5)/6); cs += c/6; }
+  for (const x of hs){ fc += x.v; cs += csHour(L, d, x.h); }
   if (cs < 50) return null;
   cs *= csFactor(L).f;
   const pct = Math.min(100, Math.round(100*fc/cs));
@@ -1393,10 +1402,10 @@ function summary(){
     h += `<tr><td>${esc(v.name)}</td>` + locs.map(L=>{ const ys=use.map(i=>raw(L,S.src,k,i)).filter(y=>y!=null);
       if (!ys.length) return '<td>–</td>';
       const mean=ys.reduce((x,y)=>x+y,0)/ys.length;
-      return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small></td>`; }).join('') + '</tr>';
+      let note = ''; if (k==='cc'){ const c = cloudKind(L, dayFor('table')); if (c && c.kind) note = ` <span class="ttip thin" tabindex="0" data-tip="${esc(cloudTip(c, DOW[new Date(dayFor('table')).getDay()]))}">· ${c.kind==='thin'?'thin high cloud':'thick cloud'}</span>`; }
+      return `<td><b>${esc(fmtV(v,mean))}</b> <small>(${esc(Math.min(...ys).toFixed(v.dec))}–${esc(Math.max(...ys).toFixed(v.dec))})</small>${note}</td>`; }).join('') + '</tr>';
     const sub = (lab, note, which) => `<tr class="sub"><td>${lab} <small>${note}</small></td>` + locs.map(L=>`<td class="cmp">${tempCell(L,dayFor('table'),which)}</td>`).join('') + '</tr>';
     if (k==='t') h += sub('Day high', 'vs 2 days before', 'h') + sub('Night low', 'vs 2 nights before', 'l') + (AIR ? sub('Last 30 days', 'vs usual', 'a') : '');
-    if (k==='cc') h += sub('Cloud type', 'thin or thick', 'c');
     if (k==='sw') h += sub('% of full sun '+esc(sunLabel().replace(/^Sun /,'')), '', 's');
   }
   $('sum').innerHTML = h + '</tbody>';
