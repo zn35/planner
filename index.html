@@ -355,12 +355,14 @@ tr.toprow td:first-child{padding-left:10px}
 
 <details><summary>How each weather line is built</summary>
 <table class="at"><thead><tr><th>Measure</th><th>What the line shows</th></tr></thead><tbody>
-<tr><td>Air temperature</td><td>Median of 5 models: ECMWF, GFS, HRRR (first ~2.5 days), ICON, GEM</td></tr>
-<tr><td>Wind, gusts</td><td>Median of HRRR and the NWS blend (NBM); NBM alone once HRRR ends. Global models run low in canyons, so they're left out.</td></tr>
+<tr><td colspan="2"><b>A single source</b> (ECMWF, GFS, HRRR, ICON, GEM, NWS blend, best match or NWS office): every measure comes from that source. A measure it doesn't forecast comes from the ensemble, and the chart says so: the NWS blend has no pressure; the NWS office forecast has no sunlight or pressure. HRRR runs about 2.5 days. Humidity is worked out from the source's temperature and dew point (the NWS office gives its own).</td></tr>
+<tr><td colspan="2"><b>Ensemble median</b>, measure by measure:</td></tr>
+<tr><td>Air temperature, dew point, sun strength</td><td>Median of ECMWF, GFS, HRRR (first ~2.5 days), ICON, GEM and the NWS blend (NBM)</td></tr>
+<tr><td>Wind, gusts</td><td>Median of HRRR and the NWS blend; NBM alone once HRRR ends. Global models run low in canyons, so they're left out.</td></tr>
 <tr><td>Cloud cover</td><td>Average of the 5 models plus NBM, lightly smoothed. Reads roughly as the share of models calling it cloudy.</td></tr>
-<tr><td>Dew point, humidity</td><td>Dew point averages Open-Meteo and NBM; humidity is calculated from temperature and dew point.</td></tr>
-<tr><td>Sun strength</td><td>The forecast source picked above: each model's own sunlight, or the median of the 5 models and the NWS blend for “Ensemble median”. The NWS office forecast has no sunlight, so it shows Open-Meteo best match.</td></tr>
-<tr><td>Pressure, precipitation</td><td>Open-Meteo best-match forecast. Pressure is sea level, in inHg.</td></tr>
+<tr><td>Humidity</td><td>From the ensemble temperature and dew point.</td></tr>
+<tr><td>Pressure</td><td>Median of the 5 models (the NWS blend has none). Sea level, in inHg.</td></tr>
+<tr><td>Chance of precipitation</td><td>Average of ECMWF, GFS, ICON and GEM (each from its own ensemble run) and the NWS blend. HRRR is left out: its rain chance is the NWS blend's.</td></tr>
 <tr><td>Rain or snow</td><td>From the forecast temperature: ≤34°F snow, 34–38°F mix, &gt;38°F rain.</td></tr>
 </tbody></table>
 <p>Left of the “now” line are the models' own recent values: close to reality, but not station readings.</p>
@@ -392,7 +394,7 @@ tr.toprow td:first-child{padding-left:10px}
 <li><b>Bad readings:</b> zero or negative values, and one or two readings that jump to 3× (or below a third of) the level on both sides and then snap back, are hidden and counted. A real release change lasts, so it is never hidden.</li>
 <li><b>Daily high trend:</b> the chosen day's high against the average high of the 2 days just before it, which are named on the card and shaded grey on the small line. Every high is worked out the same way as the numbers on the card above it: the warmest hour inside the fishing window (or inside the hours shown, with no window), from the forecast source shown on the chart. So the chosen day's high is always the top of the card's range, and the earlier days' highs are what their own cards show when you pick them. Past days use the same models' hourly values from Open-Meteo (best match stands in for the NWS office forecast, which has no past hours). ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
 <li><b>Overnight low trend:</b> the coldest hour of the night leading into the chosen day (6 pm the evening before through 9 am), against the average of the 2 nights before it, from the same forecast source as the chart. Cold, clear nights pull the water down and push the morning bite later; cloudy, mild nights do the opposite. ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
-<li><b>Sun to the end of your fishing window:</b> forecast sunlight (from the forecast source picked above) from sunrise to the end of the fishing window (2 pm when no window is set), as a share of what a perfectly clear sky would give at that river, date and hours. Hours are weighted by how much sun was possible then, so clouds at midday count more than clouds at 8 am. The chip compares it with the 2 days before: ↑ or ↓ when it is 15 points or more above or below their average, otherwise “about the same”. Water warms from the sun it has already had, so more sun than recent days usually means warmer afternoon water than recently. It is an open-sky value: canyon walls block some low winter sun.</li>
+<li><b>Sun to the end of your fishing window:</b> forecast sunlight (from the forecast source picked above; the ensemble for the NWS office forecast) from sunrise to the end of the fishing window (2 pm when no window is set), as a share of what a perfectly clear sky would give at that river, date and hours. Hours are weighted by how much sun was possible then, so clouds at midday count more than clouds at 8 am. The chip compares it with the 2 days before: ↑ or ↓ when it is 15 points or more above or below their average, otherwise “about the same”. Water warms from the sun it has already had, so more sun than recent days usually means warmer afternoon water than recently. It is an open-sky value: canyon walls block some low winter sun.</li>
 <li><b>Last 30 days:</b> the average daily air temperature (day and night) over the 30 days ending the chosen day, against the usual average for the same 30 days in 2000 to last year. “Warmer” or “colder than usual” when it is 4°F or more away, otherwise “normal”. Past days come from the ERA5-Land historical record; the days it has not caught up on yet, and the days ahead, are the average of 5 forecast models, shifted by each river’s usual gap between the models and that record. Updated twice a day; hover for the numbers.</li>
 </ul>
 </details>
@@ -541,7 +543,7 @@ async function loadLive(){
   const usgsURL = id => `https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-${id}&parameter_code=00060&properties=time,value&skipGeometry=true&limit=10000&time=${f0.toISOString().replace('.000','')}/..`;
   const [bmR, mdR, dxR, dwR, ...usRs] = await Promise.allSettled([
     getJSON(omURL('temperature_2m,dew_point_2m,cloud_cover,shortwave_radiation,wind_speed_10m,wind_gusts_10m,pressure_msl,precipitation_probability')),
-    getJSON(omURL('temperature_2m,dew_point_2m,cloud_cover,wind_speed_10m,wind_gusts_10m,shortwave_radiation', Object.values(OM_MODELS).join(','))),
+    getJSON(omURL('temperature_2m,dew_point_2m,cloud_cover,wind_speed_10m,wind_gusts_10m,shortwave_radiation,pressure_msl,precipitation_probability', Object.values(OM_MODELS).join(','))),
     getJSON(omPastURL()),
     getJSON(`https://dwr.state.co.us/Rest/GET/api/v2/telemetrystations/telemetrytimeserieshour/?format=json&parameter=DISCHRG&fields=abbrev,measDate,measValue&abbrev=${dwrIds.join(',')}&startDate=${pad2(f0.getMonth()+1)}/${pad2(f0.getDate())}/${f0.getFullYear()}`),
     ...usgsRivers.map(r => getJSON(usgsURL(r.gauge.id)))
@@ -583,7 +585,8 @@ async function loadLive(){
     const g = (h,k) => h && h[k] ? num(h[k]) : nulls();
     const ens = {};
     for (const [m, om] of Object.entries(OM_MODELS)){
-      ens[m] = {t:g(mh,'temperature_2m_'+om), td:g(mh,'dew_point_2m_'+om), cc:g(mh,'cloud_cover_'+om), ws:g(mh,'wind_speed_10m_'+om), wg:g(mh,'wind_gusts_10m_'+om), sw:g(mh,'shortwave_radiation_'+om)};
+      ens[m] = {t:g(mh,'temperature_2m_'+om), td:g(mh,'dew_point_2m_'+om), cc:g(mh,'cloud_cover_'+om), ws:g(mh,'wind_speed_10m_'+om), wg:g(mh,'wind_gusts_10m_'+om), sw:g(mh,'shortwave_radiation_'+om),
+        p:g(mh,'pressure_msl_'+om).map(v=>v==null?null:v*0.02953), pp:g(mh,'precipitation_probability_'+om)};
     }
     const nbm = ens.nbm; delete ens.nbm;
     const bm = {t:g(bh,'temperature_2m'), td:g(bh,'dew_point_2m'), cc:g(bh,'cloud_cover'), sw:g(bh,'shortwave_radiation'),
@@ -687,22 +690,25 @@ const VARS = [
  {k:'ws', name:'Wind', unit:'mph', dec:0, ref:10},
  {k:'wg', name:'Gusts', unit:'mph', dec:0},
  {k:'cc', name:'Cloud cover', unit:'%', dec:0, min:0, max:100},
- {k:'sw', name:'Sun strength', unit:'W/m²', dec:0, note:'NWS office: best match', min:0},
+ {k:'sw', name:'Sun strength', unit:'W/m²', dec:0, min:0},
  {k:'rh', name:'Humidity', unit:'%', dec:0, min:0, max:100},
  {k:'td', name:'Dew point', unit:'°F', dec:0},
- {k:'p',  name:'Pressure', unit:'inHg', dec:2, note:'sea-level · Open-Meteo only'},
- {k:'pp', name:'Chance of precipitation', unit:'%', dec:0, note:'Open-Meteo only', min:0, max:100},
+ {k:'p',  name:'Pressure', unit:'inHg', dec:2},
+ {k:'pp', name:'Chance of precipitation', unit:'%', dec:0, min:0, max:100},
 ];
 function pick(L,s,k,i){ const a=L[s]&&L[s][k]; return a?a[i]:null; }
 function avg(a){ const v=a.filter(x=>x!=null&&!Number.isNaN(x)); return v.length? v.reduce((x,y)=>x+y,0)/v.length : null; }
 const MODELS = {ecmwf:'ECMWF', gfs:'GFS', hrrr:'HRRR', icon:'ICON', gem:'GEM'};
 function median(a){ const v=a.filter(x=>x!=null&&!Number.isNaN(x)).sort((x,y)=>x-y); if(!v.length) return null; const m=v.length>>1; return v.length%2?v[m]:(v[m-1]+v[m])/2; }
+// Ensemble members for each measure: every source that forecasts it. Wind and gusts use only HRRR and the NWS blend
+// (global models run low in canyons). Rain chance leaves HRRR out: Open-Meteo fills HRRR's from the NWS blend.
+// The global models' rain chance comes from their own ensembles; pressure isn't in the NWS blend.
+const ENS_SRC = {t:['m','nbm'], td:['m','nbm'], cc:['m','nbm'], sw:['m','nbm'], p:['m'], pp:['ecmwf','gfs','icon','gem','nbm']};
 function members(L,k,i){
-  if (k==='t') return Object.keys(MODELS).map(m=>({n:MODELS[m], v:L.ens[m][k][i]})).filter(x=>x.v!=null);
-  if (k==='cc') return Object.keys(MODELS).map(m=>({n:MODELS[m], v:L.ens[m].cc[i]})).concat([{n:'NWS blend', v:pick(L,'nbm','cc',i)}]).filter(x=>x.v!=null);
-  if (k==='sw') return Object.keys(MODELS).map(m=>({n:MODELS[m], v:L.ens[m].sw ? L.ens[m].sw[i] : null})).concat([{n:'NWS blend', v:pick(L,'nbm','sw',i)}]).filter(x=>x.v!=null);
   if (k==='ws'||k==='wg') return [{n:'HRRR', v:L.hrrrw[k][i]},{n:'NWS blend', v:pick(L,'nbm',k,i)}].filter(x=>x.v!=null);
-  return [];
+  const want = ENS_SRC[k]; if (!want) return [];
+  const ids = want.flatMap(w => w==='m' ? Object.keys(MODELS) : [w]);
+  return ids.map(m => ({n: m==='nbm' ? 'NWS blend' : MODELS[m], v: m==='nbm' ? pick(L,'nbm',k,i) : (L.ens[m][k] ? L.ens[m][k][i] : null)})).filter(x=>x.v!=null);
 }
 // Cloud: mean of 6 sources per hour (≈ share of models calling it cloudy), then 1-2-1 weighted smoothing over neighbouring hours.
 function ccEns(L,i){
@@ -713,23 +719,21 @@ function ccEns(L,i){
   }
   return L._ccs[i];
 }
-function tdBlend(L,i){ return avg([pick(L,'bm','td',i), pick(L,'nbm','td',i)]); }
+// Which measures each source forecasts itself; anything else comes from the ensemble median.
+const SRC_HAS = {nbm:['t','td','cc','ws','wg','sw','pp'], nws:['t','td','rh','cc','ws','wg','pp']};
+const srcHas = (src,k) => !(src in SRC_HAS) || SRC_HAS[src].includes(k) || k==='rh' && SRC_HAS[src].includes('td');
+function ensV(L,k,i){
+  if (k==='cc') return ccEns(L,i);
+  if (k==='pp') return avg(members(L,'pp',i).map(x=>x.v));   // probabilities average
+  if (k==='rh') return rhOf(ensV(L,'t',i), ensV(L,'td',i));
+  return median(members(L,k,i).map(x=>x.v)); }
 function raw(L, src, k, i){
   if (k==='flow'){ const v=L.flow.v; return i<v.length? v[i] : null; }
-  if (src==='nws') return NWSK.includes(k) ? nwsV(L,k,i) : (k==='sw'||k==='p') ? pick(L,'bm',k,i) : null;
-  if (k==='pp'||k==='p'||(k==='sw' && src==='bm')) return pick(L,'bm',k,i);
-  if (k==='rh'){ const t=raw(L,src,'t',i), td=raw(L,src,'td',i); return rhOf(t,td); }
-  if (src==='ens'){
-    if (k==='td') return tdBlend(L,i);
-    if (k==='cc') return ccEns(L,i);
-    return median(members(L,k,i).map(x=>x.v));
-  }
-  if (src in MODELS){
-    if (k==='t'||k==='cc') return L.ens[src][k][i];
-    if (k==='td') return tdBlend(L,i);
-    return L.ens[src][k] ? L.ens[src][k][i] : null;
-  }
-  return pick(L,src,k,i);
+  if (!srcHas(src,k) || src==='ens') return ensV(L,k,i);
+  if (src==='nws') return nwsV(L,k,i);
+  if (k==='rh') return rhOf(raw(L,src,'t',i), raw(L,src,'td',i));
+  if (src in MODELS) return L.ens[src][k] ? L.ens[src][k][i] : null;
+  return pick(L,src,k,i);   // bm, nbm
 }
 const NWSK = ['t','ws','wg','cc','rh','td','pp'];
 const nwsV = (L,k,i) => (L.nws && L.nws[k]) ? L.nws[k][i] : null;
@@ -980,7 +984,7 @@ function drawFig(f){
     g += `<line x1="${xn}" x2="${xn}" y1="${m.t-6}" y2="${base}" stroke="var(--ink)" stroke-width="1.5"/><text x="${xn-4}" y="${m.t-3}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">now</text>`; }
   else if (dom.name==='flow' && !fDay()){ const xn = X(n-1); g += `<text x="${xn}" y="${m.t-3}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">latest</text>`; }
   // uncertainty band: only for the focused river, ensemble mode, member variables
-  const ENSK = ['t','cc','ws','wg'];
+  const ENSK = ['t','cc','ws','wg','td','sw','p','pp'];
   if (S.focus && S.src==='ens' && ENSK.includes(v.k) && dom.name==='wx'){
     const Lf = locs.find(L=>L.id===S.focus);
     if (Lf){ let run=[];
@@ -1040,15 +1044,19 @@ function showTip(f, j){
 
 const SRCNAME = {ens:'ensemble', ecmwf:'ECMWF', gfs:'GFS', hrrr:'HRRR', icon:'ICON', gem:'GEM', nbm:'NWS blend (NBM)', bm:'Open-Meteo best match', nws:'NWS office forecast'};
 function srcNote(v){ if (v.note) return v.note;
-  if (S.src==='ens'){
-    if (v.k==='t') return 'median of ECMWF, GFS, HRRR, ICON, GEM';
-    if (v.k==='cc') return 'average of ECMWF, GFS, HRRR, ICON, GEM and NWS blend, smoothed over 3 hours';
-    if (v.k==='ws'||v.k==='wg') return 'median of HRRR and NWS blend (NWS blend alone after ~2.5 days)';
-    if (v.k==='td') return 'average of Open-Meteo and NWS blend';
-    if (v.k==='rh') return 'from ensemble temperature and dew point';
-  }
-  if (S.src in MODELS && (v.k==='td')) return 'average of Open-Meteo and NWS blend';
-  if (S.src==='nws') return NWSK.includes(v.k) ? 'NWS office forecast, edited by hand (Boulder and Pueblo offices)' : 'Open-Meteo (not in the NWS office forecast)';
+  const nm = {t:'temperature', td:'dew point', rh:'humidity', cc:'cloud cover', ws:'wind', wg:'gusts', sw:'sunlight', p:'pressure', pp:'rain chance'}[v.k] || v.name;
+  const ensTxt = k => {
+    if (k==='cc') return 'average of ECMWF, GFS, HRRR, ICON, GEM and NWS blend, smoothed over 3 hours';
+    if (k==='ws'||k==='wg') return 'median of HRRR and NWS blend (NWS blend alone after ~2.5 days)';
+    if (k==='rh') return 'from ensemble temperature and dew point';
+    if (k==='p') return 'median of ECMWF, GFS, HRRR, ICON, GEM';
+    if (k==='pp') return 'average of ECMWF, GFS, ICON, GEM (each from its own ensemble) and NWS blend';
+    return 'median of ECMWF, GFS, HRRR, ICON, GEM and NWS blend'; };
+  if (S.src==='ens') return ensTxt(v.k);
+  if (!srcHas(S.src, v.k)) return `${SRCNAME[S.src]} has no ${nm}: ensemble, ${ensTxt(v.k)}`;
+  if (S.src==='nws') return 'NWS office forecast, edited by hand (Boulder and Pueblo offices)';
+  if (S.src==='hrrr' && v.k==='pp') return 'HRRR (Open-Meteo fills its rain chance from the NWS blend)';
+  if (v.k==='rh') return `from ${SRCNAME[S.src]} temperature and dew point`;
   return SRCNAME[S.src]; }
 const KEY_PP = `<p class="key"><span><svg width="12" height="12"><circle cx="6" cy="6" r="3.6" fill="var(--ink2)"/></svg> rain</span><span><svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" fill="var(--bg)" stroke="var(--ink2)" stroke-width="1.8"/></svg> rain/snow mix</span><span><svg width="12" height="12"><path d="M1.5 6H10.5M3.75 2.1L8.25 9.9M3.75 9.9L8.25 2.1" stroke="var(--ink2)" stroke-width="1.8" stroke-linecap="round"/></svg> snow</span><span>marked where the chance is 10% or more</span></p>`;
 
@@ -1152,7 +1160,7 @@ const TREND_F = 6;
 // Hourly temperature for any day: the chart's own hours when the day is on the chart, otherwise the past-days
 // pull (same models, same way of combining them). The NWS office forecast has no past hours: best match stands in.
 function pastT(L, j){ const P = L.tp.m, src = S.src;
-  if (src==='ens') return median(Object.keys(MODELS).map(m => P[m] ? P[m][j] : null));
+  if (src==='ens') return median(Object.keys(MODELS).concat(['nbm']).map(m => P[m] ? P[m][j] : null));
   if (src in MODELS || src==='nbm') return P[src] ? P[src][j] : null;
   return P.bm ? P.bm[j] : null; }
 function dayHours(L, key){ const out = [];
@@ -1213,7 +1221,7 @@ function tSpark(L, keys, Hi, Lo, j){
   if (Lo[j]!=null) svg += `<circle cx="${X(j).toFixed(1)}" cy="${Y(Lo[j]).toFixed(1)}" r="3.4" fill="var(--bg,#fff)" stroke="${COL[L.id]}" stroke-width="2"/>`;
   return svg + '</svg>'; }
 // Sun to the end of the fishing window, as a share of what a clear sky would give over the same hours.
-// Forecast sunlight follows the forecast source picked for the charts (best match for the NWS office forecast, which has none;
+// Forecast sunlight follows the forecast source picked for the charts (the ensemble for the NWS office forecast, which has none;
 // each hour is the average of the hour before it). The clear-sky value comes
 // from the sun's position (NOAA formulas) and a standard clear-air model (Meinel with the Laue height correction, plus
 // ~10% diffuse light), at the river's height. Both are open-sky values: canyon walls can block low winter sun.
@@ -1238,7 +1246,7 @@ function clearSky(lat, lon, elevKm, y, mo, d, hr){   // W/m2 at a local Denver c
 function swHours(L, key){ const out = [];
   for (let i=0;i<times.length;i++) if (times[i].toDateString()===key) out.push({h: times[i].getHours(), v: raw(L,S.src,'sw',i)});
   if (!out.length && L.tp && L.tp.sw){ const T = new Date(L.tp.start + ':00'), P = L.tp.sw, src = S.src, n = (P.bm||[]).length;
-    const at = j => src==='ens' ? median(Object.keys(MODELS).concat(['nbm']).map(m => P[m] ? P[m][j] : null))
+    const at = j => (src==='ens' || src==='nws') ? median(Object.keys(MODELS).concat(['nbm']).map(m => P[m] ? P[m][j] : null))
       : (src in MODELS || src==='nbm') ? (P[src] ? P[src][j] : null) : (P.bm ? P.bm[j] : null);
     for (let j=0;j<n;j++){ const t = new Date(T.getTime() + j*3600e3); if (t.toDateString()===key) out.push({h: t.getHours(), v: at(j)}); } }
   return out; }
