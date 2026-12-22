@@ -1268,11 +1268,11 @@ function csFactor(L){
     for (const x of hs){ fc += x.v; for (let k=0;k<6;k++) cs += clearSky(R.lat, R.lon, ELEV_KM[L.id]||2, d.getFullYear(), d.getMonth(), d.getDate(), x.h-1+(k+0.5)/6)/6; }
     if (cs>0 && fc/cs > best){ best = fc/cs; day = key; } }
   return CSF[ck] = {f: Math.max(1, Math.min(1.35, best||1)), day}; }
-function cloudAvg(L, key){   // average cloud cover, 9 am to the window end, forecast days only
-  const endH = Math.floor(sunEnd()/60), v = [];
-  for (let i=0;i<times.length;i++) if (times[i].toDateString()===key && times[i].getHours()>=9 && times[i].getHours()<=endH){ const x = raw(L,S.src,'cc',i); if (x!=null) v.push(x); }
+function cloudAvg(L, key){   // average cloud cover over the fishing window (same hours as the cloud card), forecast days only
+  const v = [], endH = Math.floor(sunEnd()/60);
+  for (let i=0;i<times.length;i++) if (times[i].toDateString()===key && (hasHL() ? inHL(i) : times[i].getHours()>=9 && times[i].getHours()<=endH)){ const x = raw(L,S.src,'cc',i); if (x!=null) v.push(x); }
   return v.length>=3 ? v.reduce((a,b)=>a+b,0)/v.length : null; }
-const THIN_CC = 50, THIN_SUN = 85;
+const THIN_CC = 40, THIN_SUN = 80;
 function sunShare(L, key){   // {pct, fc, cs} in kWh/m2 from midnight (sunrise in practice) to the window end
   const R = RIVERS.find(r=>r.id===L.id) || {}, lat = R.lat, lon = R.lon; if (lat==null) return null;
   const endH = Math.floor(sunEnd()/60), d = new Date(key);
@@ -1295,7 +1295,8 @@ const sunChip = c => !c || c.avg==null ? '<span class="fchip mute">no comparison
   : `<span class="fchip mute">≈ same (${c.dl===0?'±0':(c.dl>0?'+':'−')+c.r} pts)</span>`;
 const sunTip = (c, dn) => !c ? '' : `${sunLabel()} on ${dn}: ${c.cur.fc.toFixed(1)} kWh/m² forecast of ${c.cur.cs.toFixed(1)} possible under a clear sky (${c.v}% of full sun)` +
   (c.avg!=null ? `, against ${c.base} (their average ${c.avg}%)` : '') + '. Open-sky value: canyon walls can block low winter sun' +
-  (c.cur.thin ? `. Thin high cloud likely: cloud cover averages ${Math.round(c.cur.cc)}%, but the sunlight forecast is near full sun, so the cloud is thin (high ice cloud) and lets most sun through` : '');
+  (c.cur.cc==null ? '' : c.cur.thin ? `. Thin high cloud likely: cloud cover averages ${Math.round(c.cur.cc)}% over your window, but sunlight is near full sun, so the cloud is thin (high ice cloud) and lets most sun through`
+    : `. Cloud cover averages ${Math.round(c.cur.cc)}% over your window (the note "thin high cloud likely" shows at ${THIN_CC}%+ cloud with ${THIN_SUN}%+ sun)`);
 // Everything the temperature card and the Compare table need for one river and day.
 function tempInfo(L, dk){
   const keys = tDayKeys(L), j = keys.indexOf(dk); if (j<0) return null;
