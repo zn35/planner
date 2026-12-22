@@ -1,0 +1,18 @@
+name: research-wt
+on:
+  push:
+    branches: [research]
+    paths: ['research/wt_fetch.py', '.github/workflows/research-wt.yml']
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python research/wt_fetch.py
+      - run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add research/data && git commit -m "research data" && git push origin HEAD:research || echo nothing
