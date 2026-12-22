@@ -1,0 +1,65 @@
+
+=========== 09050700 Blue at Silverthorne, below Dillon Dam ===========
+ hourly span 2022-05-31 15:00:00 .. 2026-12-21 23:00:00, missing 24.3%
+ decomposition took 0s
+ variance share of each component (hourly, all seasons): trend 7%, daily 1%, yearly 61%, resid 31%
+
+ WINTER Nov-Mar
+   daily-mean residual ~ weather anomalies: n=344  residual sd 0.55F  -> out-of-year R2 -0.52, RMSE 0.68F
+      dew_anom_day                 coef +0.016   per 1 SD +0.13F
+      air_anom_day                 coef -0.008   per 1 SD -0.06F
+      air_anom_prev2               coef -0.006   per 1 SD -0.04F
+      night_low_anom               coef -0.004   per 1 SD -0.04F
+      sw_anom_8_14                 coef +0.031   per 1 SD +0.02F
+      wind_anom_day                coef +0.007   per 1 SD +0.02F
+      cloud_anom_night             coef -0.000   per 1 SD -0.01F
+      sw_anom_prev2                coef -0.015   per 1 SD -0.01F
+   1-4 pm residual ~ weather anomalies: n=344  residual sd 0.59F  -> out-of-year R2 -0.29, RMSE 0.67F
+      sw_anom_8_14                 coef +0.214   per 1 SD +0.15F
+      dew_anom_day                 coef +0.017   per 1 SD +0.14F
+      night_low_anom               coef -0.014   per 1 SD -0.14F
+      air_anom_prev2               coef -0.009   per 1 SD -0.07F
+      air_anom_day                 coef +0.007   per 1 SD +0.06F
+      wind_anom_day                coef +0.015   per 1 SD +0.04F
+      cloud_anom_night             coef -0.001   per 1 SD -0.02F
+      sw_anom_prev2                coef -0.007   per 1 SD -0.00F
+   1-4 pm residual ~ weather + yesterday residual: n=344  residual sd 0.59F  -> out-of-year R2 0.75, RMSE 0.30F
+      resid_lag1                   coef +0.921   per 1 SD +0.51F
+      sw_anom_8_14                 coef +0.204   per 1 SD +0.14F
+      air_anom_day                 coef +0.018   per 1 SD +0.14F
+      night_low_anom               coef -0.013   per 1 SD -0.13F
+      air_anom_prev2               coef -0.009   per 1 SD -0.07F
+      dew_anom_day                 coef +0.008   per 1 SD +0.06F
+      wind_anom_day                coef +0.007   per 1 SD +0.02F
+      sw_anom_prev2                coef -0.005   per 1 SD -0.00F
+      cloud_anom_night             coef -0.000   per 1 SD -0.00F
+
+ SUMMER Jun-Sep
+   daily-mean residual ~ weather anomalies: n=608  residual sd 3.09F  -> out-of-year R2 -0.07, RMSE 3.20F
+      wind_anom_day                coef +0.260   per 1 SD +0.57F
+      sw_anom_prev2                coef +0.431   per 1 SD +0.36F
+      sw_anom_8_14                 coef +0.472   per 1 SD +0.32F
+      dew_anom_day                 coef +0.058   per 1 SD +0.26F
+      air_anom_day                 coef -0.051   per 1 SD -0.19F
+      air_anom_prev2               coef +0.044   per 1 SD +0.16F
+      night_low_anom               coef +0.052   per 1 SD +0.14F
+      cloud_anom_night             coef +0.001   per 1 SD +0.02F
+   1-4 pm residual ~ weather anomalies: n=608  residual sd 3.22F  -> out-of-year R2 -0.05, RMSE 3.30F
+      wind_anom_day                coef +0.259   per 1 SD +0.56F
+      sw_anom_8_14                 coef +0.517   per 1 SD +0.35F
+      sw_anom_prev2                coef +0.334   per 1 SD +0.28F
+      air_anom_prev2               coef +0.071   per 1 SD +0.25F
+      dew_anom_day                 coef +0.034   per 1 SD +0.15F
+      night_low_anom               coef +0.028   per 1 SD +0.07F
+      cloud_anom_night             coef +0.001   per 1 SD +0.04F
+      air_anom_day                 coef -0.010   per 1 SD -0.04F
+   1-4 pm residual ~ weather + yesterday residual: n=608  residual sd 3.22F  -> out-of-year R2 0.95, RMSE 0.74F
+      resid_lag1                   coef +1.007   per 1 SD +3.11F
+      air_anom_day                 coef +0.045   per 1 SD +0.17F
+      sw_anom_prev2                coef -0.118   per 1 SD -0.10F
+      air_anom_prev2               coef +0.024   per 1 SD +0.09F
+      dew_anom_day                 coef -0.019   per 1 SD -0.08F
+      sw_anom_8_14                 coef +0.075   per 1 SD +0.05F
+      night_low_anom               coef -0.013   per 1 SD -0.03F
+      cloud_anom_night             coef -0.000   per 1 SD -0.01F
+      wind_anom_day                coef -0.003   per 1 SD -0.01F
