@@ -235,6 +235,10 @@ table.flyt.fcols ul.fl li small{white-space:normal}
 ul.fl{list-style:none;margin:0;padding:0}ul.fl li{padding:3px 0;line-height:1.3}
 ul.fl li small{color:var(--ink2);white-space:nowrap}
 .none{color:var(--ink2)}
+.role{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 5px;margin-left:4px;vertical-align:1px;color:var(--ink2);border:1px solid var(--line)}
+.role.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.role.secondary{color:var(--ink);border-color:var(--ink)}
+ul.hl li{padding:4px 0}ul.hl li small{display:block;white-space:normal}
 .flab{display:none}
 tr.toprow td{background:var(--panel);padding-left:10px;border-bottom:2px solid var(--rule)}
 tr.toprow td:first-child{padding-left:10px}
@@ -335,7 +339,7 @@ tr.toprow td:first-child{padding-left:10px}
 <div id="charts"></div>
 
 <h3 id="sec-flies">Fly shop reports</h3>
-<p class="notes" id="flynote">The latest report from each local fly shop, one river at a time (the tabs follow the rivers selected at the top). The first column shows the flies listed by the most shops; each other column is a shop, with its report date, write-up and recommended flies. Rows follow the fly types picked under Show (nymphs, dries, streamers); on a phone, swipe sideways to see every shop. A badge like 3/4 means three of the four shops list that fly. Tap a shop's name for the full report. <span id="flychk"></span></p>
+<p class="notes" id="flynote">The latest report from each local fly shop, one river at a time (the tabs follow the rivers selected at the top). The first column shows the flies listed by the most shops; each other column is a shop, with its report date, write-up, the hatches it reports (what's in the water now, marked main, secondary or also) and recommended flies. Rows follow the fly types picked under Show (nymphs, dries, streamers); on a phone, swipe sideways to see every shop. A badge like 3/4 means three of the four shops list that fly. Tap a shop's name for the full report. <span id="flychk"></span></p>
 <div class="flyctl" id="flyctl"></div>
 <div id="flies"></div>
 
@@ -408,6 +412,7 @@ tr.toprow td:first-child{padding-left:10px}
 <li>From each shop's own published report: Flies &amp; Lies, Angler's Covey, Blue Quill Angler, Golden Fly Shop, Royal Gorge Anglers, Cutthroat Anglers, Front Range Anglers, Breckenridge Outfitters, Sunrise Anglers, and Rocky Mountain Anglers (Big Thompson only).</li>
 <li>Checked three times a day, around 10 am, 2 pm and 5 pm. About 20 minutes before each check, an automatic job opens every shop's page in a browser and saves what it shows; the check then reads those saved pages and updates fly-reports.json next to this page. If a shop's page couldn't be opened, its row says so, so an old date tells you whether the shop hasn't posted or the page couldn't be read. The copy built into the page is only a fallback.</li>
 <li>Dates are the shop's report date; anything over two weeks old is red. Patterns, sizes and colors are as each shop lists them.</li>
+<li>Hatches are what each shop says trout are eating in the water now: insects (midges, BWOs, PMDs, Tricos, caddis, stoneflies) and other food such as Mysis, scuds, eggs and worms. Each is marked Main (the shop's main or dominant food), Secondary (the shop calls it secondary or regular, like afternoon BWOs) or Also (sporadic, sparse or just mentioned). The Most listed column counts how many shops name each one, with the average of the roles they give it (a tie goes to the stronger role).</li>
 </ul>
 </details>
 
@@ -1490,6 +1495,20 @@ const FLY = (() => {
   const food = f => { for (const [re, n] of FOOD) if (re.test(f.pattern)) return n; return f.type==='Streamer' ? 'Streamers' : null; };
   // A general entry like "Caddis larva (no pattern named)" counts toward its food group, not as a fly pattern.
   const generic = f => /no pattern named/i.test(f.pattern);
+  // Hatches: what each shop says is in the water now (insects and other food), each marked main, secondary or also.
+  const ROLE_RANK = {main:0, secondary:1, also:2}, ROLE_NAME = {main:'Main', secondary:'Secondary', also:'Also'};
+  function hatchSum(list){
+    const m = new Map();
+    for (const r of list) for (const h of (r.hatches||[])){ let o = m.get(h.bug);
+      if (!o){ o = {bug:h.bug, shops:new Set(), roles:{}}; m.set(h.bug, o); }
+      if (!o.shops.has(r.shop)){ o.shops.add(r.shop); o.roles[h.role] = (o.roles[h.role]||0) + 1; } }
+    // A food's role across shops is the average of the roles the shops give it (main 0, secondary 1, also 2),
+    // rounded, with halves going to the stronger role.
+    const RK = ['main','secondary','also'];
+    for (const o of m.values()){ let t = 0, c = 0; for (const [k, v] of Object.entries(o.roles)){ t += ROLE_RANK[k]*v; c += v; }
+      o.role = RK[Math.max(0, Math.ceil(t/c - 0.5))]; }
+    return [...m.values()].sort((a,b) => ROLE_RANK[a.role]-ROLE_RANK[b.role] || b.shops.size - a.shops.size || a.bug.localeCompare(b.bug));
+  }
   // The food a shop's write-up mentions first ("Midges now the main food; BWOs on overcast afternoons" → Midges).
   function lead(text){ let best = null, at = Infinity;
     for (const [re, n] of FOOD){ const m = re.exec(text||''); if (m && m.index < at){ at = m.index; best = n; } }
@@ -1581,6 +1600,16 @@ const FLY = (() => {
       list.map(r => { const ck = tab+'|'+r.shop+'|cond';
         return `<td>` + (r.conditions ? `<div class="cond${expanded.has(ck)?' full':''}">${e(r.conditions)}</div>` +
           (r.conditions.length > 120 ? `<button class="lnk" data-x="${e(ck)}">${expanded.has(ck)?'less':'more'}</button>` : '') : '<span class="none">–</span>') + '</td>'; }).join('') + '</tr>';
+    // Hatches row: what is in the water now, per shop; the summary column tallies it across shops.
+    if (list.some(r => r.hatches && r.hatches.length)){
+      const hs = hatchSum(list);
+      h += `<tr><th class="rh">Hatches</th>` +
+        (multi ? `<td class="topc">` + (hs.length ? `<ul class="fl hl">` + hs.map(o =>
+          `<li><b>${e(o.bug)}</b><span class="role ${o.role}">${ROLE_NAME[o.role]}</span> <span class="bdg${o.shops.size===n?' all':''}" title="${e('Listed by: '+[...o.shops].join(', '))}">${o.shops.size}/${n}</span></li>`).join('') + '</ul>' : '<span class="none">–</span>') + '</td>' : '') +
+        list.map(r => !(r.hatches && r.hatches.length) ? `<td><span class="none">Not stated</span></td>` :
+          `<td><ul class="fl hl">` + r.hatches.slice().sort((a,b) => ROLE_RANK[a.role]-ROLE_RANK[b.role]).map(x =>
+            `<li><b>${e(x.bug)}</b><span class="role ${e(x.role)}">${e(ROLE_NAME[x.role]||x.role)}</span>${x.note?`<small>${e(x.note)}</small>`:''}</li>`).join('') + '</ul></td>').join('') + '</tr>';
+    }
     for (const [t, label] of shown){
       h += `<tr><th class="rh">${label}</th>`;
       if (multi){ const arr = top[t] || [], tk = tab+'|top|'+t, all = expanded.has(tk), vis = all ? arr : arr.slice(0, SHOW);

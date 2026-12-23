@@ -8,6 +8,13 @@
     "url": "https://www.flies-n-lies.com/fishing-report",
     "water": null,
     "conditions": "90 cfs below Cheesman Dam and at Trumbull, water clear. A midge game: fish deeper runs, slow seams and pockets, best from about 10 am and in sunny spots. Red, tan and black midges best; lead with a small Perdigon, leech or scud and trail a small midge or emerger, with occasional dry fly chances when midges hatch.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "red, tan and black; best from about 10 am"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -95,6 +102,18 @@
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-deckers/",
     "water": null,
     "conditions": "About 90 cfs after late-November release changes; clear from Trumbull up past Wigwam. Midges (black, grey, cream, red) late morning to early afternoon; sparse BWOs when clouds build. Long fine leaders, soft small indicators; fish deeper slots, seams and pool heads with enough weight.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "black, grey, cream, red; late morning to early afternoon"
+     },
+     {
+      "bug": "BWOs",
+      "role": "also",
+      "note": "sparse, when clouds build"
+     }
+    ],
     "flies": [
      {
       "type": "Dry",
@@ -188,6 +207,18 @@
     "url": "https://bluequillangler.com/pages/river-page-deckers",
     "water": null,
     "conditions": "About 119 cfs below Brush Creek near Trumbull late Dec 20, up from about 90 cfs before last week's increase. Strong wind and colder weather this week, so check access and forecasts. Fish deeper runs and protected seams with small Mercury Midges and Black Beauties, sparse emergers when fish feed higher; avoid spawning gravel and shelf ice. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "sporadic hatches through the day"
+     },
+     {
+      "bug": "BWOs",
+      "role": "also",
+      "note": "sparse emergers"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -293,6 +324,18 @@
     "url": "https://www.goldenflyshop.com/pages/deckers-south-platte",
     "water": null,
     "conditions": "Very low releases from Cheesman, but still fishable. Midges are the last hatch of the year, with a sporadic BWO. Nymph tiny flies behind a jig, midge larva or egg on small tippet with excellent drifts; mid-day midge hatches are the best dry-fly chance.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "last hatch of the year; mid-day"
+     },
+     {
+      "bug": "BWOs",
+      "role": "also",
+      "note": "sporadic"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -424,6 +467,18 @@
     "url": "https://anglerscovey.com/fishing-locations/arkansas-river-pueblo",
     "water": "Around 51°F",
     "conditions": "About 68 cfs winter storage release below Pueblo Dam; clearing as turnover settles (a Nov 17 guide note says near 100 cfs until April). Small midges drift all day; scattered BWOs on cloudy or calm afternoons. Clean dead drifts, long fine leaders, light weight; work soft inside seams and deep troughs.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "small midges drift all day"
+     },
+     {
+      "bug": "BWOs",
+      "role": "secondary",
+      "note": "scattered, cloudy or calm afternoons"
+     }
+    ],
     "flies": [
      {
       "type": "Dry",
@@ -517,6 +572,28 @@
     "url": "https://www.royalgorgeanglers.com/fishing-reports/arkansas-river-tailwater-report/",
     "water": null,
     "conditions": "Stained, about 2 ft visibility. Winter mode: midges are the main food, BWOs secondary. Best 9 am–3 pm. Indicator or tight-line nymphing in deeper runs, soft seams, tailouts and slower water with long leaders and 5X–6X; midday midge rises allow double dry or light dry-dropper. No specific patterns named.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "full life cycle; midday rises"
+     },
+     {
+      "bug": "BWOs",
+      "role": "secondary",
+      "note": null
+     },
+     {
+      "bug": "Caddis",
+      "role": "also",
+      "note": "larvae"
+     },
+     {
+      "bug": "Worms",
+      "role": "also",
+      "note": null
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -576,6 +653,28 @@
     "url": "https://www.fishcolorado.com/pages/blue-river-silverthorne",
     "water": "40°F out of the dam",
     "conditions": "Low and clear at 59 cfs, settled in the low 60s; can stain after snow. Technical. Mysis near the dam; #18–24 Baetis, egg and midge patterns downstream through town. Skip bigger nymphs, use one small split shot, and sight fish: picky fish may take 20–30 drifts.",
+    "hatches": [
+     {
+      "bug": "Mysis",
+      "role": "main",
+      "note": "near the dam"
+     },
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": null
+     },
+     {
+      "bug": "BWOs",
+      "role": "secondary",
+      "note": "#18–24, downstream through town"
+     },
+     {
+      "bug": "Eggs",
+      "role": "also",
+      "note": null
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -705,6 +804,18 @@
     "url": "https://frontrangeanglers.com/pages/blue-river",
     "water": "45.1°F",
     "conditions": "Rated 4/5. Fish in deeper holes and runs; sight fishing back in play. Midges and BWOs.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": null
+     },
+     {
+      "bug": "BWOs",
+      "role": "main",
+      "note": null
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -876,6 +987,18 @@
     "url": "https://fishingreports.orvis.com/west/colorado/blue-river",
     "water": "50°F",
     "conditions": "Water getting low in Breckenridge, low below Dillon Dam in Silverthorne and high below Green Mountain Reservoir. Fishing well below the dam and north of Silverthorne: nymph there, best 8 am–1 pm. Via the Orvis report page.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": null
+     },
+     {
+      "bug": "Mysis",
+      "role": "also",
+      "note": "below the dam"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -939,6 +1062,23 @@
     "url": "https://bluequillangler.com/pages/river-page-blue-river",
     "water": null,
     "conditions": "Below Dillon about 59 cfs early Dec 21; below Green Mountain about 107 cfs, still well below median, so rest that restricted water. In Silverthorne fish deeper slots and soft seams with small mysis, midge larvae and sparse emergers on a delicate rig. A winter storm and sharp cold are due this week; check travel and releases. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "sporadic hatches through the day"
+     },
+     {
+      "bug": "Mysis",
+      "role": "secondary",
+      "note": "Silverthorne"
+     },
+     {
+      "bug": "BWOs",
+      "role": "also",
+      "note": "sparse emergers"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -1040,6 +1180,18 @@
     "url": "https://www.goldenflyshop.com/pages/south-boulder-creek-fishing-report",
     "water": null,
     "conditions": "Flows at a great level below Gross Reservoir. Midges are the last hatch of the year, with a sporadic BWO. Nymph small flies behind a jig, midge larva or egg; mid-day midge hatches are the best dry-fly chance.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "last hatch of the year; mid-day"
+     },
+     {
+      "bug": "BWOs",
+      "role": "also",
+      "note": "sporadic"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -1169,6 +1321,23 @@
     "url": "https://fishingreports.orvis.com/west/colorado/boulder-creek",
     "water": "38°F",
     "conditions": "Entering winter; the canyon will start to freeze, so pick sunny days. Middle stem at minimum flow with midges the norm until February; small browns rise, so slow down and hit your target. South Boulder below Gross Dam has ideal flows but an icy trail; midges, Baetis and Mysis at Walker. Nymph rig, dries with droppers in pockets, high-stick tight holes. Via the Orvis report page.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "the norm until February"
+     },
+     {
+      "bug": "BWOs",
+      "role": "secondary",
+      "note": "Baetis at Walker"
+     },
+     {
+      "bug": "Mysis",
+      "role": "also",
+      "note": "at Walker"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -1232,6 +1401,18 @@
     "url": "https://frontrangeanglers.com/pages/south-boulder-creek",
     "water": "Low 40s°F",
     "conditions": "116 cfs, back up, and near crystal clear; fish are happy. Fish are spread out, so cover the usual spots, especially water sheltered from the strongest current. Trails are snowpacked and icy and rocks are slick: wade carefully. Midges and BWOs.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": null
+     },
+     {
+      "bug": "BWOs",
+      "role": "main",
+      "note": null
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -1417,6 +1598,18 @@
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-cheesman-canyon/",
     "water": null,
     "conditions": "About 103 cfs below Cheesman, gin-clear. Midges are the steady drift; light afternoon BWOs on calm or overcast days. Light fluoro tippet, long leaders, quiet indicators; spot fish in deeper troughs and adjust weight in small steps.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "steady drift"
+     },
+     {
+      "bug": "BWOs",
+      "role": "secondary",
+      "note": "light, calm or overcast afternoons"
+     }
+    ],
     "flies": [
      {
       "type": "Dry",
@@ -1510,6 +1703,13 @@
     "url": "https://www.flies-n-lies.com/fishing-report",
     "water": null,
     "conditions": "Combined Deckers / Cheesman report. 90 cfs below Cheesman Dam and at Trumbull, water clear. A midge game: fish deeper runs, slow seams and pockets, best from about 10 am and in sunny spots. Red, tan and black midges best; lead with a small Perdigon, leech or scud and trail a small midge or emerger, with occasional dry fly chances when midges hatch.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "red, tan and black; best from about 10 am"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -1597,6 +1797,18 @@
     "url": "https://bluequillangler.com/pages/river-page-cheesman-canyon-1",
     "water": null,
     "conditions": "Releases improved: about 114 cfs below the dam (secondary reading) and near 119 cfs at Trumbull; verify the dam release before hiking in. Cold this week may make the Gill Trail slippery. Fish deeper troughs, protected pockets and soft seams in warmer hours with small Mercury Midges, Top Secret Midges and sparse RS2s; avoid spawning gravel. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "sporadic hatches"
+     },
+     {
+      "bug": "BWOs",
+      "role": "also",
+      "note": "sparse"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -1704,6 +1916,18 @@
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-elevenmile-canyon/",
     "water": null,
     "conditions": "About 79 cfs through the canyon, clear. Midge larvae and pupae in deep pools and seams; sporadic afternoon BWOs on cloudy or calm stretches. Long fine leaders, small yarn indicators; ride flies near the bottom without dragging.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "larvae and pupae"
+     },
+     {
+      "bug": "BWOs",
+      "role": "secondary",
+      "note": "sporadic, cloudy or calm afternoons"
+     }
+    ],
     "flies": [
      {
       "type": "Dry",
@@ -1791,6 +2015,18 @@
     "url": "https://bluequillangler.com/pages/river-page-11-mile-canyon",
     "water": null,
     "conditions": "Releases near 80 cfs (not freshly confirmed). The coming storm may make roads through Teller and Park counties and the canyon icy; postpone if access is unsafe. Fish deeper channels, protected pockets and soft seams in the warmest hours with small midge larvae and pupae, sparse Baetis emergers when fish feed higher; avoid shelf ice and spawning gravel. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "sporadic hatches through the day"
+     },
+     {
+      "bug": "BWOs",
+      "role": "also",
+      "note": "sparse emergers"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -1890,6 +2126,13 @@
     "url": "https://fishingreports.orvis.com/west/colorado/south-platte-river-11-mile-canyon",
     "water": "38°F",
     "conditions": "Winter nymphing: fish the midge life cycle with a focus subsurface. Best 10 am to 1 pm, from Springer Gulch up. Pick the warm days. Via the Orvis report page.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "full life cycle, subsurface"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -1943,6 +2186,33 @@
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-dream-stream/",
     "water": null,
     "conditions": "About 76 cfs through the meadow, clear. Cold keeps trout in deep bends, undercuts and slow seams. Subsurface midges are the main food; BWOs possible on calm or overcast afternoons; scuds, worms and eggs still work. Approach quietly with long fine leaders and light rigs.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "subsurface"
+     },
+     {
+      "bug": "BWOs",
+      "role": "secondary",
+      "note": "calm or overcast afternoons"
+     },
+     {
+      "bug": "Scuds & sow bugs",
+      "role": "also",
+      "note": null
+     },
+     {
+      "bug": "Worms",
+      "role": "also",
+      "note": null
+     },
+     {
+      "bug": "Eggs",
+      "role": "also",
+      "note": null
+     }
+    ],
     "flies": [
      {
       "type": "Dry",
@@ -2030,6 +2300,18 @@
     "url": "https://www.goldenflyshop.com/pages/south-platte-dream-stream",
     "water": null,
     "conditions": "Flows decent for the season but not high; they usually drop to about half, around 80 cfs. Lake-run fish are nearly gone, so numbers are low. Midges are the last hatch, with a sporadic BWO: nymph small bugs behind a jig, midge larva or egg, and watch for mid-day midge hatches.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "last hatch; mid-day"
+     },
+     {
+      "bug": "BWOs",
+      "role": "also",
+      "note": "sporadic"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -2159,6 +2441,18 @@
     "url": "https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream",
     "water": null,
     "conditions": "About 74 cfs recently reported (dam release not confirmed). Exposed and tough in strong wind and bitter cold; check forecast and roads. Target resident trout in deeper bends, undercut banks and slow seams in the warmest hours with small Mercury Midges and sparse RS2s; avoid migratory or spawning fish and redds, and obey posted CPW restrictions. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "sporadic hatches through the day"
+     },
+     {
+      "bug": "BWOs",
+      "role": "also",
+      "note": "sparse"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -2254,6 +2548,18 @@
     "url": "https://fishcolorado.com/pages/williams-fork-river",
     "water": "In the 30s°F",
     "conditions": "Flows up a bit to about 40 cfs, clear; the shop now calls it a good option. Focus on deeper slow water, drop-offs and seams with a light nymph rig of Baetis nymphs and midges; small dries can work, and stripped leeches and buggers are worth a try.",
+    "hatches": [
+     {
+      "bug": "BWOs",
+      "role": "main",
+      "note": "Baetis nymphs"
+     },
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": null
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -2359,6 +2665,13 @@
     "url": "https://bluequillangler.com/pages/river-page-williams-fork",
     "water": null,
     "conditions": "About 40 cfs below the reservoir, roughly half the median; better than last week's 32 cfs but habitat recovery isn't confirmed, and the cold spell may add ice. Give it a rest and choose another tailwater; watch USGS 09038500 below the reservoir. No current fly recommendation; flies are from Pat Dorsey's Dec 8 report.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "sporadic hatches through the day"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -2436,6 +2749,23 @@
     "url": "https://frontrangeanglers.com/pages/big-thompson-river",
     "water": "Mid 30s°F",
     "conditions": "About 19 cfs, up a little; light stain. Most of the canyon is iced over, so fish near Loveland or closer to Estes. Mostly a small midge and nymphing game; midges, BWOs and terrestrials.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": null
+     },
+     {
+      "bug": "BWOs",
+      "role": "secondary",
+      "note": null
+     },
+     {
+      "bug": "Terrestrials",
+      "role": "also",
+      "note": null
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -2583,6 +2913,23 @@
     "url": "https://fishingreports.orvis.com/west/colorado/big-thompson",
     "water": "38°F",
     "conditions": "Adams Tunnel back up to about 550 cfs. Below Lake Estes: midges, Baetis and dead eggs; odd Baetis hatch, more midges. Browns done spawning. Best sunrise to 2 pm: double dries on long leaders in big slicks, or indicator nymph. Tailrace below Estes Dam holds the most fish but is crowded. Via the Orvis report page.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "below Lake Estes"
+     },
+     {
+      "bug": "BWOs",
+      "role": "secondary",
+      "note": "odd Baetis hatch"
+     },
+     {
+      "bug": "Eggs",
+      "role": "also",
+      "note": "dead eggs"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",
@@ -2640,6 +2987,18 @@
     "url": "https://rockymtanglers.com/river-reports/big-thompson-river/",
     "water": null,
     "conditions": "Below Lake Estes bumping back up to about 15–20 cfs at times and likely to keep bouncing. Midges the main food at the tailwater: Poison Tungs, red larvae and foamback emergers; Griffith's Gnat and Mole Fly on top. In the canyon only sunnier water in the top mile or so; fish sunny mid-depth runs with a caddis larva on point. The inlet is past its prime and icing up.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "main food at the tailwater"
+     },
+     {
+      "bug": "Caddis",
+      "role": "also",
+      "note": "larvae, in the canyon"
+     }
+    ],
     "flies": [
      {
       "type": "Nymph",

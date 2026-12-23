@@ -9,6 +9,7 @@ Goal: refresh `fly-reports.json` in this repo so the planner shows each shop's l
    - `water` (water temperature as the shop states it, or null);
    - `conditions` (1–3 short sentences in plain words);
    - `flies`: a list of `{type, pattern, size, color}`, where `type` is `Nymph`, `Dry` or `Streamer`.
+   - `hatches`: a list of `{bug, role, note}` — what the shop says is in the water now. `bug` is one of: `Midges`, `BWOs`, `PMDs`, `Tricos`, `Caddis`, `Stoneflies`, `Green Drakes`, `Mysis`, `Scuds & sow bugs`, `Eggs`, `Worms`, `Leeches`, `Terrestrials`. `role` is `main` (the shop calls it the main, primary or dominant food or hatch), `secondary` (called secondary, or a regular hatch such as afternoon BWOs) or `also` (sporadic, sparse, or just mentioned as in the water). `note` is a few words on timing, color or stage (e.g. `late morning to early afternoon`), or null.
 2. Pull the latest `main` first (`git pull`). A GitHub Action (`.github/workflows/shop-pages.yml`) opens every shop page in a headless browser about 20 minutes before each run and saves what it shows:
    - `shop-pages/status.json` maps each `url` to `{ok, fetched, file, dates, error, last_ok}`.
    - `shop-pages/<file>` is the page's full visible text.
@@ -16,12 +17,13 @@ Goal: refresh `fly-reports.json` in this repo so the planner shows each shop's l
    - **`ok` is true:** read `shop-pages/<file>` and find the report date the shop shows (the `dates` list is only a hint; read the text). Do not fetch the page yourself.
    - **`ok` is false, or the url is missing:** try the page yourself (WebFetch, then the browser). If that also fails, keep the entry unchanged and list the shop as "couldn't check" in your summary.
    Then, for each entry:
-   - **Same date as stored:** leave the entry exactly as it is.
+   - **Same date as stored:** leave the entry exactly as it is (except: if it has no `hatches` field, add it from the same report).
    - **Newer date:** rebuild the entry from the new report:
      - `date`: the shop's date.
      - `water`: the water temperature, if stated.
      - `conditions`: flows and clarity, hatches, timing and tactics, in your own short words. Never paste long passages.
      - `flies`: every recommended fly, with type, pattern, size (`#18–22` style, en dash) and color exactly as the shop lists them. Use null when not given.
+     - `hatches`: the insects and other food the report says are in the water now, with their role. Take them from the current report only, not from the page's general or seasonal hatch chart. If two foods are named together with no ranking ("midges and BWOs"), mark both `main`. If the report names none, use an empty list.
    - **Page can't be reached or shows no date:** keep the old entry unchanged. Never guess a date and never invent flies.
    - Some pages carry two rivers. Flies & Lies covers Deckers and Cheesman, so update both entries from the same report.
    - Orvis report pages (`fishingreports.orvis.com`) show the reporting shop's date. Use that date.
