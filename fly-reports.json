@@ -644,6 +644,57 @@
       "color": null
      }
     ]
+   },
+   {
+    "shop": "The Drift Fly Shop",
+    "date": "2026-12-08",
+    "url": "https://thedriftflyshop.com/category/pueblo-tailwater/",
+    "water": "48°F at the dam, 44–50°F downstream",
+    "conditions": "About 70 cfs from the dam plus 28 cfs from the hatchery outflow; clarity improving, about 2 ft. Water trending cooler but still high 40s at the dam. Strong midge and BWO hatches, best surface feeding about noon to 3 pm; fish spread across many water types. Leech, egg and worm patterns before and after the hatch; streamers in low light and weather changes.",
+    "hatches": [
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "best surface feeding about noon to 3 pm"
+     },
+     {
+      "bug": "BWOs",
+      "role": "main",
+      "note": "best surface feeding about noon to 3 pm"
+     }
+    ],
+    "flies": [
+     {
+      "type": "Dry",
+      "pattern": "Midge and mayfly imitations",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Egg",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Annelid (worm)",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Leech",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Streamers",
+      "size": null,
+      "color": null
+     }
+    ]
    }
   ],
   "blue": [
