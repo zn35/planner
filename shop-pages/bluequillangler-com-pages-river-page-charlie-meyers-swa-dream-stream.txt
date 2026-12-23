@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream
-FETCHED: 2026-12-22T23:54:34+00:00
+FETCHED: 2026-12-23T17:09:43+00:00
 TITLE: River Page - Charlie Meyers SWA (Dream Stream) | The Blue Quill Angler
 
 Skip to content
@@ -42,11 +42,11 @@ ON THE WATER
 Current fishing report
 
 Report updated
-December 21, 2026
+December 23, 2026
 
-The Dream Stream enters Christmas week with recent reported discharge near 74 cfs, though a fresh dam-release reading has not been independently confirmed. This exposed South Park tailwater can become particularly challenging during strong winds and bitter cold. Check the forecast and road conditions before departing, and postpone outings when access or fishing conditions are unsafe. Where adequate connected open water exists, focus on resident trout in deeper bends, undercut banks and slower current seams during the warmest hours. Small Mercury Midges and sparse RS2s are useful winter selections. Avoid migratory or spawning fish and stay clear of redds. Check current CPW regulations and obey posted seasonal restrictions at Charlie Meyers State Wildlife Area. Minimize handling and keep fish submerged.
+The Dream Stream remains on the lower side of its winter range, with public reports placing discharge near 74 cfs on December 22. The exposed South Park setting can feel especially cold and windy after this week's storm, so check road conditions, the release and wind forecast before making the drive. Where adequate connected habitat and safe access exist, look for resident trout in deeper bends, undercut banks and gentle current seams. A small midge larva with a sparse emerger is a useful starting point in clear winter water. Avoid fishing over vulnerable migratory or spawning fish, and follow posted seasonal restrictions at Charlie Meyers State Wildlife Area. Keep handling brief and fish submerged.
 Fishing tips
-Verify releases, wind and posted restrictions. Target resident trout with Mercury Black Beauty #20–22 or RS2 #20–24.
+Verify current releases, winds and posted restrictions. Try Mercury Black Beauty #20–22 or Mercury RS2 #20–24.
 
 FROM OUR HEAD GUIDE
 
@@ -76,9 +76,9 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — Dream Stream
-Colorado DWR • Updated Dec 22, 3:00 PM
+Colorado DWR • Updated Dec 23, 8:00 AM
 CURRENT FLOW
-74
+79
 CFS
 HISTORICAL REF.
 Not Available
@@ -90,32 +90,32 @@ Fahrenheit
 Recent readings
 Historical average
 CFS
-139
-106
+113
+93
 73
-Dec 17
+Dec 18
 Dec 20
-Dec 22
+Dec 23
 5-Day Weather Outlook
-Tue, Dec 22
-🌧️
-23° / -5°
-Forecast outlook
 Wed, Dec 23
 ☁️
-9° / -12°
+10° / -11°
 Forecast outlook
 Thu, Dec 24
-☀️
-30° / -12°
+☁️
+30° / -11°
 Forecast outlook
 Fri, Dec 25
 ☁️
-33° / 0°
+34° / 0°
 Forecast outlook
 Sat, Dec 26
+🌧️
+28° / 0°
+Forecast outlook
+Sun, Dec 27
 ☁️
-28° / -2°
+30° / -1°
 Forecast outlook
 
 BUILD YOUR FLY BOX
@@ -146,7 +146,7 @@ Mercury Sh Pheasant Tail
 SHOP FLY
 Tungsten Bead San Juan Worm
 SHOP FLY
-Mayer's Mini Leech
+Tungsten Flashback Black Beauty - Dorsey
 SHOP FLY
 View All Recommended Flies →
 

@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-11-mile-canyon
-FETCHED: 2026-12-22T23:53:57+00:00
+FETCHED: 2026-12-23T17:09:04+00:00
 TITLE: River Page - 11 Mile Canyon | The Blue Quill Angler
 
 Skip to content
@@ -42,11 +42,11 @@ ON THE WATER
 Current fishing report
 
 Report updated
-December 21, 2026
+December 23, 2026
 
-Recent secondary readings indicate releases near 80 cfs in Eleven Mile Canyon, although a fresh direct measurement has not been confirmed. The approaching winter storm may create hazardous travel through Teller and Park counties and icy canyon access. Verify road conditions before making the trip, and postpone if access is unsafe. During suitable weather windows, this tailwater may offer winter opportunities where adequate connected open water exists. Concentrate on deeper channels, protected pockets and softer current seams during the warmest hours. Small midge larvae and pupae are practical starting patterns, with sparse Baetis emergers useful when fish are observed feeding higher in the water column. Avoid shelf ice, spawning gravel and concentrated fish. Adjust weight carefully and keep trout submerged during release.
+Eleven Mile Canyon continues to show comparatively steady winter water, with December 22 secondary readings near 80 cfs. That level is encouraging, but access and current releases still need checking after the recent storm. Fresh snow and freezing temperatures may leave the canyon road, shaded banks and rock surfaces slick. When travel and access are safe, focus on deeper channels with connected holding water and protected current seams. Small midge larvae and pupae are practical choices, with sparse Baetis patterns useful if fish are observed feeding above the bottom. Fish with sufficient tippet strength to land trout promptly, avoid repeated pressure in isolated pools and leave spawning gravel undisturbed.
 Fishing tips
-Check canyon road and releases. Try Mercury Black Beauty #20–22, Mercury RS2 #20–24 or Juju Baetis #20–22.
+Check canyon road and dam release. Try Mercury Black Beauty #20–22, Mercury RS2 #20–24 or Juju Baetis #20–22.
 
 FROM OUR HEAD GUIDE
 
@@ -76,9 +76,9 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — 11 Mile Canyon
-Colorado DWR • Updated Dec 22, 3:00 PM
+Colorado DWR • Updated Dec 23, 8:00 AM
 CURRENT FLOW
-80
+81
 CFS
 HISTORICAL REF.
 Not Available
@@ -93,29 +93,29 @@ CFS
 81
 80
 80
-Dec 17
+Dec 18
 Dec 20
-Dec 22
+Dec 23
 5-Day Weather Outlook
-Tue, Dec 22
-🌧️
-27° / -5°
-Forecast outlook
 Wed, Dec 23
 ☁️
 10° / -8°
 Forecast outlook
 Thu, Dec 24
-☀️
-31° / -9°
+☁️
+30° / -6°
 Forecast outlook
 Fri, Dec 25
 ☁️
-33° / 3°
+34° / 2°
 Forecast outlook
 Sat, Dec 26
+🌧️
+28° / 3°
+Forecast outlook
+Sun, Dec 27
 ☁️
-28° / 2°
+30° / 2°
 Forecast outlook
 
 BUILD YOUR FLY BOX

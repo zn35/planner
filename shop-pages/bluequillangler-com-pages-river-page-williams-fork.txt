@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-williams-fork
-FETCHED: 2026-12-22T23:55:29+00:00
+FETCHED: 2026-12-23T17:10:39+00:00
 TITLE: River Page - Williams Fork | The Blue Quill Angler
 
 Skip to content
@@ -42,11 +42,11 @@ ON THE WATER
 Current fishing report
 
 Report updated
-December 21, 2026
+December 23, 2026
 
-The Williams Fork below Williams Fork Reservoir remains restricted, with recent reported discharge near 40 cfs, roughly half the historical daily median. Although this is an improvement from last week's 32 cfs readings, sustained habitat recovery has not been confirmed. We continue to recommend giving this fishery a rest until releases provide adequate connected winter habitat. The coming cold spell may further restrict usable water through ice formation. Choose another tailwater where safe access and sufficient holding water can be confirmed after the storm. Monitor the below-reservoir gauge rather than upstream readings. Once habitat improves, small Mercury Midges, Black Beauties and sparse RS2s will be sensible winter patterns. Leave isolated refuge pools, concentrated trout and spawning gravel undisturbed.
+The Williams Fork below the reservoir has gained a little water, but not enough to remove our conservation concerns. USGS recorded 45 cfs early December 22, compared with approximately 40 cfs earlier this week and a historical daily median of 81 cfs. The current reading remains below the usual winter range, and late spawning activity and cold-weather habitat restrictions deserve particular care. We continue to recommend giving this fishery a voluntary rest until a sustained release and sufficiently connected holding water can be confirmed. Do not treat modest gains as an invitation to fish concentrated refuge pools. Choose another suitable waterbody after checking travel conditions, and continue monitoring the below-reservoir gauge rather than upstream stations.
 Fishing tips
-Rest this fishery pending sustained habitat recovery; monitor USGS 09038500.
+Rest the Williams Fork pending sustained habitat recovery. Monitor USGS 09038500; no current fly recommendation.
 
 FROM OUR HEAD GUIDE
 
@@ -76,7 +76,7 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 Williams Fork — Below Williams Fork Reservoir
-USGS • Updated Dec 22, 3:45 PM
+USGS • Updated Dec 23, 9:45 AM
 CURRENT FLOW
 50
 CFS
@@ -91,31 +91,31 @@ Recent readings
 Historical average
 CFS
 98
-65
-32
-Dec 17
+68
+39
+Dec 18
 Dec 20
-Dec 22
+Dec 23
 5-Day Weather Outlook
-Tue, Dec 22
-☁️
-19° / 8°
-Forecast outlook
 Wed, Dec 23
 ☁️
-11° / 1°
+10° / -2°
 Forecast outlook
 Thu, Dec 24
 ☁️
-22° / -2°
+24° / -3°
 Forecast outlook
 Fri, Dec 25
-☁️
-24° / 0°
+🌧️
+25° / 0°
 Forecast outlook
 Sat, Dec 26
 ❄️
-27° / -1°
+27° / 1°
+Forecast outlook
+Sun, Dec 27
+❄️
+26° / -1°
 Forecast outlook
 
 BUILD YOUR FLY BOX
@@ -128,9 +128,9 @@ Top Secret Midge
 SHOP FLY
 Pat's Midge
 SHOP FLY
-Wd 40
-SHOP FLY
 Top Secret Baetis
+SHOP FLY
+Wd 40
 SHOP FLY
 Parachute Adams
 SHOP FLY
@@ -144,9 +144,9 @@ Mercury Sh Pheasant Tail
 SHOP FLY
 Sparkle Wing Rsii
 SHOP FLY
-Flashback Pheasant Tail
-SHOP FLY
 Improved Sparkle Dun Pmd
+SHOP FLY
+Flashback Pheasant Tail
 SHOP FLY
 View All Recommended Flies →
 
