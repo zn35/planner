@@ -1485,10 +1485,10 @@
    },
    {
     "shop": "Front Range Anglers",
-    "date": "2026-12-16",
+    "date": "2026-12-24",
     "url": "https://frontrangeanglers.com/pages/south-boulder-creek",
-    "water": "Low 40s°F",
-    "conditions": "116 cfs, back up, and near crystal clear; fish are happy. Fish are spread out, so cover the usual spots, especially water sheltered from the strongest current. Trails are snowpacked and icy and rocks are slick: wade carefully. Midges and BWOs.",
+    "water": "Upper 30s°F",
+    "conditions": "79 cfs, back down but still good for winter; near crystal clear. Rocks are very slick, so wade carefully. Fish are spread out: cover the usual spots, especially water sheltered from the worst current. Midges and BWOs.",
     "hatches": [
      {
       "bug": "Midges",
@@ -2833,24 +2833,14 @@
   "bigt": [
    {
     "shop": "Front Range Anglers",
-    "date": "2026-12-16",
+    "date": "2026-12-24",
     "url": "https://frontrangeanglers.com/pages/big-thompson-river",
     "water": "Mid 30s°F",
-    "conditions": "About 19 cfs, up a little; light stain. Most of the canyon is iced over, so fish near Loveland or closer to Estes. Mostly a small midge and nymphing game; midges, BWOs and terrestrials.",
+    "conditions": "About 15 cfs, back down to typical winter flows; light stain. Most of the canyon is frozen, so fish closer to Estes or in Loveland. Mostly a small midge and nymphing game; midges observed.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": null
-     },
-     {
-      "bug": "BWOs",
-      "role": "secondary",
-      "note": null
-     },
-     {
-      "bug": "Terrestrials",
-      "role": "also",
       "note": null
      }
     ],
@@ -3362,5 +3352,5 @@
    }
   ]
  },
- "checked": "2026-12-24T13:47:23-07:00"
+ "checked": "2026-12-24T16:47:35-07:00"
 }
