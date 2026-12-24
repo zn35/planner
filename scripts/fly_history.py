@@ -4,6 +4,9 @@ One JSON object per line, one line per report version, oldest first:
   {"river", "shop", "date" (the shop's report date), "first_seen" (when the planner first had it, ISO time),
    "url", "report_url" (the exact post, when the shop posts each report as a new page), "water", "conditions",
    "hatches", "flies", "revision" (1 for the first version of a report; 2+ if the shop edited it later)}
+From Dec 23, 2026 on, each new line also carries "text": the full text of the shop's page as the fetcher saved it
+for that refresh (shop-pages/<file>, including the site's menus and footer), and "text_fetched" (when it was saved).
+"text" is null if the fetcher couldn't open the page that time.
 Rows added by hand from a shop's own archive (reports from before the planner tracked that shop) carry
 "archived": true, "first_seen": null and, when the shop shows it, "edited" (the shop's last-updated date).
 
@@ -29,6 +32,12 @@ def content(e):
 def same(old, new):
     # Fields added to the format later (hatches) don't count as an edit when the old version lacked them.
     return all(old.get(k) == new.get(k) for k in FIELDS if old.get(k) is not None or k != 'hatches')
+
+def page_text(status, url):
+    rec = (status or {}).get(url) or {}
+    f = ROOT / 'shop-pages' / rec.get('file', '')
+    if not rec.get('ok') or not rec.get('file') or not f.exists(): return None, None
+    return f.read_text(), rec.get('fetched')
 
 def report_urls(status):
     return {u: r.get('resolved') for u, r in (status or {}).items() if r.get('resolved')}
@@ -84,6 +93,8 @@ def update():
     except Exception: status = {}
     when = git('log', '-1', '--format=%cI', '--', 'fly-reports.json').strip()
     n = add(rows, snap, when, report_urls(status))
+    for r in rows[len(rows)-n:]:
+        r['text'], r['text_fetched'] = page_text(status, r['url'])
     if n:
         # Append only: write the existing lines back unchanged and add the new ones at the end.
         with HIST.open('a') as f:
