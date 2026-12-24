@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "rivers": {
   "deckers": [
    {
@@ -647,51 +647,93 @@
    },
    {
     "shop": "The Drift Fly Shop",
-    "date": "2026-12-08",
+    "date": "2026-12-23",
     "url": "https://thedriftflyshop.com/category/pueblo-tailwater/",
-    "water": "48°F at the dam, 44–50°F downstream",
-    "conditions": "About 70 cfs from the dam plus 28 cfs from the hatchery outflow; clarity improving, about 2 ft. Water trending cooler but still high 40s at the dam. Strong midge and BWO hatches, best surface feeding about noon to 3 pm; fish spread across many water types. Leech, egg and worm patterns before and after the hatch; streamers in low light and weather changes.",
+    "water": "44°F at the dam, 40–46°F downstream",
+    "conditions": "93 cfs (65 from the dam plus 28 from the hatchery outflow); good clarity, about 3 ft. Reliable BWO hatches and steady midges, with dry-fly chances most days from noon to 3 pm; fish spread out, including shallow lies under 2 ft. BWO hatches expected to fade over the next two weeks as the water cools. Match with small midge and mayfly patterns, e.g. an emerger or midge dropped behind an Adams or BWO dry.",
     "hatches": [
-     {
-      "bug": "Midges",
-      "role": "main",
-      "note": "best surface feeding about noon to 3 pm"
-     },
      {
       "bug": "BWOs",
       "role": "main",
-      "note": "best surface feeding about noon to 3 pm"
+      "note": "reliable; dries noon to 3 pm, expected to fade over the next two weeks"
+     },
+     {
+      "bug": "Midges",
+      "role": "main",
+      "note": "steady; dries noon to 3 pm"
      }
     ],
     "flies": [
      {
       "type": "Dry",
-      "pattern": "Midge and mayfly imitations",
+      "pattern": "Foam Parachute Emerger",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Hanging Midge",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "Adams",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Dry",
+      "pattern": "BWO dry",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Bling Midge",
       "size": "#20–24",
       "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Egg",
-      "size": null,
+      "pattern": "Ninja Midge",
+      "size": "#20–24",
       "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Annelid (worm)",
-      "size": null,
+      "pattern": "True Blood Midge",
+      "size": "#20–24",
       "color": null
      },
      {
-      "type": "Streamer",
-      "pattern": "Leech",
-      "size": null,
+      "type": "Nymph",
+      "pattern": "Medallion Midge",
+      "size": "#20–24",
       "color": null
      },
      {
-      "type": "Streamer",
-      "pattern": "Streamers",
-      "size": null,
+      "type": "Nymph",
+      "pattern": "Barr's Emerger",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Slim Shady",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Slim Pheasant Tail",
+      "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Wonder Baetis",
+      "size": "#20–24",
       "color": null
      }
     ]
@@ -2168,10 +2210,10 @@
    },
    {
     "shop": "Royal Gorge Anglers",
-    "date": "2026-12-09",
+    "date": "2026-12-23",
     "url": "https://fishingreports.orvis.com/west/colorado/south-platte-river-11-mile-canyon",
     "water": "38°F",
-    "conditions": "Winter nymphing: fish the midge life cycle with a focus subsurface. Best 10 am to 1 pm, from Springer Gulch up. Pick the warm days. Via the Orvis report page.",
+    "conditions": "Winter nymphing for the next several months: fish the midge life cycle with a focus subsurface. Best 10 am to 1 pm, from Springer Gulch up. Pick the warm days. Via the Orvis report page.",
     "hatches": [
      {
       "bug": "Midges",
@@ -2196,7 +2238,7 @@
       "type": "Dry",
       "pattern": "Sparkle Dun",
       "size": "#20",
-      "color": "black"
+      "color": "Black"
      },
      {
       "type": "Nymph",
@@ -2208,13 +2250,13 @@
       "type": "Nymph",
       "pattern": "Ice Queen",
       "size": "#22",
-      "color": "black"
+      "color": "Black"
      },
      {
       "type": "Nymph",
       "pattern": "Copper John",
       "size": "#20",
-      "color": "black"
+      "color": "Black"
      },
      {
       "type": "Nymph",
@@ -3320,5 +3362,5 @@
    }
   ]
  },
- "checked": "2026-12-23T16:47:00-07:00"
+ "checked": "2026-12-24T09:47:00-07:00"
 }
