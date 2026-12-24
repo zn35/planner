@@ -1,5 +1,5 @@
 URL: https://fishingreports.orvis.com/west/colorado/big-thompson
-FETCHED: 2026-12-24T00:00:49+00:00
+FETCHED: 2026-12-24T17:08:20+00:00
 TITLE: Big Thompson | CO Fly Fishing Reports & Conditions
 
 Skip to main content
@@ -148,6 +148,7 @@ Idaho
 Indiana
 Iowa
 Kentucky
+Maine
 Maryland
 Massachusetts
 Michigan
@@ -159,7 +160,6 @@ New Jersey
 New Mexico
 New York
 Ohio
-Oregon
 Pennsylvania
 Rhode Island
 Tennessee
