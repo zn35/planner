@@ -1,0 +1,30 @@
+name: Fly report history
+# Whenever fly-reports.json changes on main, add any new report (or edited report) to fly-history.jsonl.
+on:
+  push:
+    branches: [main]
+    paths: ['fly-reports.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: fly-history, cancel-in-progress: false }
+jobs:
+  append:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Append new reports and push
+        run: |
+          git config user.name "fly-history bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python scripts/fly_history.py
+            git add fly-history.jsonl
+            git diff --cached --quiet && exit 0
+            git commit -qm "Fly history: new reports" && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
