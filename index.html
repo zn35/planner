@@ -1681,7 +1681,12 @@ const FLY = (() => {
     if (!used.length){ box.innerHTML = ''; return; }
     const byAge = (a,b) => { for (let k = 0; k < Math.max(a.length,b.length); k++){ const x = a[k] ?? 1e9, y = b[k] ?? 1e9; if (x !== y) return x-y; } return 0; };
     const FOODS = used.sort((a,b) => { const A = L.cell(a), B = L.cell(b); return B.k-A.k || B.sc-A.sc || B.nm.length-A.nm.length || byAge(A.ages,B.ages) || a.localeCompare(b); });
-    const BIN = p => p >= 1 ? ['#E8392C','#FFFFFF'] : p >= 2/3 ? ['#E88A3A','#2A1200'] : p >= .5 ? ['#F2CE4A','#2E2200'] : ['#E9E1C4','#3A3320'];
+    // Hue = how many shops mention it; shade = how strong the hatch lines call it (lighter = weaker).
+    // Foods only on fly lists use the middle shade, hatched.
+    const PAL = [['#E8392C','#F0796D','#F6B3AA'], ['#E88A3A','#F0AC70','#F6CFA8'], ['#F2CE4A','#F5DC82','#F9EAB7'], ['#E9E1C4','#EEE8D2','#F3EFE0']];
+    const TONE = {main:0, secondary:1, also:2};
+    const BIN = (p, role) => { const b = p >= 1 ? 0 : p >= 2/3 ? 1 : p >= .5 ? 2 : 3, t = role ? TONE[role] : 1, fc = PAL[b][t];
+      return [fc, b===0 && t===0 ? '#FFFFFF' : b<=1 && t===0 ? '#2A1200' : '#3A2A14']; };
     const fmt = d => new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
     const maxShops = Math.max(...states.map(st => st.shops.length));
     const x0 = narrow ? 118 : 172, x1 = VBW - 12, cw = (x1-x0)/WK.length, top = 8, RH = 32, bot = top + FOODS.length*RH, H = bot + 40 + maxShops*14;
@@ -1697,20 +1702,22 @@ const FLY = (() => {
       st.shops.slice().sort((a,b) => b.d.localeCompare(a.d)).forEach((r,k) =>
         svg += `<text x="${cx}" y="${bot+36+k*14}" text-anchor="middle" font-size="11" fill="var(--ink2)">${AB[r.s]} ${days(r.d, st.ev)}d${r.has?'':'*'}</text>`);
       FOODS.forEach((f,j) => { const c = st.cell(f); if (!c.k) return;
-        const x = x0+i*cw+5, y = top+j*RH+5, wd = cw-10, h = RH-10, [fc, tc] = BIN(c.k/n), named = c.nm.length > 0;
+        const x = x0+i*cw+5, y = top+j*RH+5, wd = cw-10, h = RH-10, named = c.nm.length > 0, [fc, tc] = BIN(c.k/n, c.role);
+        const lab = `${c.k}/${n}${named?' '+RN[c.role]:''}`;
         const tip = `${f}, week of ${fmt(st.w)}: mentioned by ${c.k} of ${n} shops.` +
           (named ? ` Strength from hatch lines: ${RN[c.role]} (score ${c.sc.toFixed(2)}). Named by ` + c.nm.map(r => `${r.s} (${RN[r.h[f]]||r.h[f]}, ${days(r.d, st.ev)} days old)`).join(', ') + '.' : ' Not named in any hatch line.') +
           (c.ls.length ? ' On fly lists only: ' + c.ls.map(r => `${r.s} (${days(r.d, st.ev)} days old)`).join(', ') + '.' : '');
         svg += `<g class="fsc" data-tip="${e(tip)}" tabindex="0"><rect x="${x}" y="${y}" width="${wd}" height="${h}" rx="4" style="fill:${fc}"/>` +
           (named ? '' : `<rect x="${x}" y="${y}" width="${wd}" height="${h}" rx="4" style="fill:url(#fshat)" pointer-events="none"/>`) +
-          `<text x="${x+wd/2}" y="${y+h/2}" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" pointer-events="none" style="fill:${tc};paint-order:stroke;stroke:${fc};stroke-width:3px">${c.k}/${n}${named?' '+RN[c.role]:''}</text></g>`; }); });
+          `<text x="${x+wd/2}" y="${y+h/2}" text-anchor="middle" dominant-baseline="central" font-size="${lab.length > 11 ? 9.5 : 11}" font-weight="600" pointer-events="none" style="fill:${tc};paint-order:stroke;stroke:${fc};stroke-width:3px">${lab}</text></g>`; }); });
     svg += '</svg>';
     const sw = c => `<svg width="16" height="12"><rect width="16" height="12" rx="2" fill="${c}"/></svg>`;
+    const strength = `<span>${sw(PAL[0][0])}${sw(PAL[0][1])}${sw(PAL[0][2])}main · secondary · sparse</span>`;
     box.innerHTML = `<h4 class="fsh">Food on the shop reports, week by week</h4>
       <p class="notes" style="margin:2px 0 6px">Each week uses every shop's latest report up to ${STRIP_CARRY} days old, one vote per shop. Rows are sorted by the latest week.${narrow?' Last 3 weeks shown on small screens.':''}</p>` + svg +
-      `<div class="fslg"><span>${sw('#E8392C')}all shops</span><span>${sw('#E88A3A')}most</span><span>${sw('#F2CE4A')}half</span><span>${sw('#E9E1C4')}fewer</span>` +
-      `<span><svg width="16" height="12"><rect width="16" height="12" rx="2" fill="#E88A3A"/><rect width="16" height="12" rx="2" fill="url(#fshat)"/></svg>fly list only (solid = named in a hatch line)</span>` +
-      `<span>label: shops · strength from hatch lines</span></div>` +
+      `<div class="fslg"><span>${sw('#E8392C')}all shops</span><span>${sw('#E88A3A')}most</span><span>${sw('#F2CE4A')}half</span><span>${sw('#E9E1C4')}fewer</span>` + strength +
+      `<span><svg width="16" height="12"><rect width="16" height="12" rx="2" fill="${PAL[1][1]}"/><rect width="16" height="12" rx="2" fill="url(#fshat)"/></svg>fly list only (solid = named in a hatch line)</span>` +
+      `<span>color: how many shops · shade: how strong (lighter = weaker)</span></div>` +
       `<div class="fslg">` + Object.entries(AB).sort((a,b) => a[1].localeCompare(b[1])).map(([n,a]) => `<span><b>${e(a)}</b> ${e(n)}</span>`).join('') +
       `<span>* report has no hatch line · hover or tap a cell for details</span></div>`;
   }
