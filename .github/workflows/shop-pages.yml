@@ -21,5 +21,14 @@ jobs:
         run: |
           git config user.name "shop-pages bot"
           git config user.email "actions@users.noreply.github.com"
-          git add shop-pages
-          git diff --cached --quiet || (git commit -m "Shop pages fetched" && git pull --rebase -q && git push)
+          # This run's fetch is the newest, so it wins: lay it on top of the latest main and push (retry if main moves).
+          cp -r shop-pages /tmp/fresh
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            rm -rf shop-pages && cp -r /tmp/fresh shop-pages
+            git add -A shop-pages
+            git diff --cached --quiet && exit 0
+            git commit -qm "Shop pages fetched" && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
