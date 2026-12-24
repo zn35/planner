@@ -241,6 +241,7 @@ ul.fl li small{color:var(--ink2);white-space:nowrap}
 .role{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 5px;margin-left:4px;vertical-align:1px;color:var(--ink2);border:1px solid var(--line)}
 .role.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .role.secondary{color:var(--ink);border-color:var(--ink)}
+.role.list{border-style:dashed;font-weight:600;text-transform:none;letter-spacing:0}
 ul.hl li{padding:4px 0}ul.hl li small{display:block;white-space:normal}
 .flab{display:none}
 tr.toprow td{background:var(--panel);padding-left:10px;border-bottom:2px solid var(--rule)}
@@ -415,7 +416,7 @@ tr.toprow td:first-child{padding-left:10px}
 <li>From each shop's own published report: Flies &amp; Lies, Angler's Covey, Blue Quill Angler, Golden Fly Shop, Royal Gorge Anglers, The Drift Fly Shop (Pueblo), Cutthroat Anglers, Front Range Anglers, Breckenridge Outfitters, Sunrise Anglers, and Rocky Mountain Anglers (Big Thompson only).</li>
 <li>Checked three times a day, around 10 am, 2 pm and 5 pm. About 20 minutes before each check, an automatic job opens every shop's page in a browser and saves what it shows; the check then reads those saved pages and updates fly-reports.json next to this page. If a shop's page couldn't be opened, its row says so, so an old date tells you whether the shop hasn't posted or the page couldn't be read. The copy built into the page is only a fallback.</li>
 <li>Dates are the shop's report date; anything over two weeks old is red. Patterns, sizes and colors are as each shop lists them.</li>
-<li>Hatches are what each shop says trout are eating in the water now: insects (midges, BWOs, PMDs, Tricos, caddis, stoneflies) and other food such as Mysis, scuds, eggs and worms. Each is marked Main (the shop's main or dominant food), Secondary (the shop calls it secondary or regular, like afternoon BWOs) or Also (sporadic, sparse or just mentioned). The Most listed column uses only reports from the last 21 days (older ones still show in their own column). For hatches, every recent shop votes on every food, fresher reports counting more (a report's weight halves about every 10 days): Main 1, Secondary 0.6, Also 0.3, not listed 0. A weighted average of 0.7 or more is Main, 0.4 to 0.7 Secondary, below that Also; the badge shows how many recent shops list it.</li>
+<li>Hatches are what each shop says trout are eating in the water now: insects (midges, BWOs, PMDs, Tricos, caddis, stoneflies) and other food such as Mysis, scuds, eggs and worms. Each is marked Main (the shop's main or dominant food), Secondary (the shop calls it secondary or regular, like afternoon BWOs) or Also (sporadic, sparse or just mentioned). The Most listed column uses only reports from the last 21 days (older ones still show in their own column). For hatches, the badge shows how many recent shops mention the food, in their hatch line or with a fly for it on their list, the same counting as the weekly food strip. The role comes from hatch lines only, fresher reports counting more (a report's weight halves about every 10 days): Main 1, Secondary 0.6, Sparse 0.3, not named 0; a weighted average of 0.7 or more is Main, 0.4 to 0.7 Secondary, below that Sparse. Foods that appear only on fly lists show as Fly list.</li>
 </ul>
 </details>
 
@@ -1502,7 +1503,7 @@ const FLY = (() => {
   // A general entry like "Caddis larva (no pattern named)" counts toward its food group, not as a fly pattern.
   const generic = f => /no pattern named/i.test(f.pattern);
   // Hatches: what each shop says is in the water now (insects and other food), each marked main, secondary or also.
-  const ROLE_RANK = {main:0, secondary:1, also:2}, ROLE_NAME = {main:'Main', secondary:'Secondary', also:'Also'};
+  const ROLE_RANK = {main:0, secondary:1, also:2}, ROLE_NAME = {main:'Main', secondary:'Secondary', also:'Sparse'};
   // The summary column uses only reports from the last SUM_DAYS days; older ones still show in their own column.
   const SUM_DAYS = 21, recentOf = list => list.filter(r => age(r.date) <= SUM_DAYS);
   // Each report's weight halves about every 10 days (the same weighting the fly ranking uses for ties).
@@ -1510,14 +1511,22 @@ const FLY = (() => {
   // A food's summary role: every shop with a hatch list votes, weighted by recency: main 1, secondary 0.6, also 0.3,
   // not listed 0. Weighted average 0.7+ = Main, 0.4–0.7 = Secondary, below = Also.
   const ROLE_V = {main:1, secondary:0.6, also:0.3};
+  // Same counting as the weekly food strip: the count is every recent shop that mentions a food, in its hatch line or
+  // with a fly for it on its list; the role comes from the hatch lines only (none if no shop names it there).
+  // Sorted like the strip: most shops, then strength, then shops naming it, then the newest report behind it.
+  const SKIP_FOOD = new Set(['Attractors & terrestrials']);
   function hatchSum(list){
-    const voters = list.filter(r => r.hatches && r.hatches.length), W = voters.reduce((t,r) => t + wOf(r), 0), m = new Map();
-    for (const r of voters){ const seen = new Set();
-      for (const h of r.hatches){ if (seen.has(h.bug)) continue; seen.add(h.bug); let o = m.get(h.bug);
-        if (!o){ o = {bug:h.bug, shops:new Set(), sc:0}; m.set(h.bug, o); }
-        o.shops.add(r.shop); o.sc += wOf(r) * (ROLE_V[h.role] ?? 0.3); } }
-    for (const o of m.values()){ o.score = W ? o.sc / W : 0; o.role = o.score >= 0.7 ? 'main' : o.score >= 0.4 ? 'secondary' : 'also'; }
-    return {voters: voters.length, list: [...m.values()].sort((a,b) => b.score - a.score || b.shops.size - a.shops.size || a.bug.localeCompare(b.bug))};
+    const voters = list.filter(r => Array.isArray(r.hatches)), W = voters.reduce((t,r) => t + wOf(r), 0), m = new Map();
+    const get = b => { let o = m.get(b); if (!o){ o = {bug:b, named:new Set(), listed:new Set(), sc:0, ages:[]}; m.set(b, o); } return o; };
+    for (const r of list){ const named = new Set();
+      for (const h of (r.hatches||[])){ if (named.has(h.bug)) continue; named.add(h.bug); const o = get(h.bug);
+        o.named.add(r.shop); o.sc += wOf(r) * (ROLE_V[h.role] ?? 0.3); o.ages.push(age(r.date)); }
+      const fl = new Set(); for (const f of (r.flies||[])){ const g = food(f); if (g && !SKIP_FOOD.has(g) && !named.has(g)) fl.add(g); }
+      for (const g of fl){ const o = get(g); o.listed.add(r.shop); o.ages.push(age(r.date)); } }
+    const byAge = (a,b) => { for (let k = 0; k < Math.max(a.length,b.length); k++){ const x = a[k] ?? 1e9, y = b[k] ?? 1e9; if (x !== y) return x-y; } return 0; };
+    for (const o of m.values()){ o.k = o.named.size + o.listed.size; o.score = W ? o.sc / W : 0; o.ages.sort((a,b) => a-b);
+      o.role = !o.named.size ? null : o.score >= 0.7 ? 'main' : o.score >= 0.4 ? 'secondary' : 'also'; }
+    return {n: list.length, list: [...m.values()].sort((a,b) => b.k-a.k || b.score-a.score || b.named.size-a.named.size || byAge(a.ages,b.ages) || a.bug.localeCompare(b.bug))};
   }
   // The food a shop's write-up mentions first ("Midges now the main food; BWOs on overcast afternoons" → Midges).
   function lead(text){ let best = null, at = Infinity;
@@ -1606,16 +1615,16 @@ const FLY = (() => {
           (r.water ? `<span class="fd">water ${e(r.water)}</span>` : '') + '</th>'; }).join('') + '</tr></thead><tbody>';
     // Report row: each shop's write-up; the summary column explains how it counts.
     h += `<tr><th class="rh">Report</th>` +
-      (multi ? `<td class="topc"><span class="fd">Badges: how many of the ${nr} recent shops list the fly. <span class="ttip hw" tabindex="0" data-tip="Only reports from the last ${SUM_DAYS} days count here; older ones still show in their own column. Flies: similar patterns count together (Mercury RS2 and CDC RS2 count as RS2), and a shop that names only a food, such as &quot;midges&quot;, counts as backing the patterns other shops name for that food (dashed badges); ties go to the fresher reports. Hatches: every recent shop with a hatch list votes on every food, fresher reports counting more (weight halves about every 10 days): main 1, secondary 0.6, also 0.3, not listed 0. A weighted average of 0.7 or more is Main, 0.4 to 0.7 Secondary, below that Also.">How it counts</span></span></td>` : '') +
+      (multi ? `<td class="topc"><span class="fd">Badges: how many of the ${nr} recent shops list the fly. <span class="ttip hw" tabindex="0" data-tip="Only reports from the last ${SUM_DAYS} days count here; older ones still show in their own column. Flies: similar patterns count together (Mercury RS2 and CDC RS2 count as RS2), and a shop that names only a food, such as &quot;midges&quot;, counts as backing the patterns other shops name for that food (dashed badges); ties go to the fresher reports. Hatches: the badge counts every recent shop that mentions the food, in its hatch line or with a fly for it on its list (the same counting as the weekly food strip below). The role comes from hatch lines only, fresher reports counting more (weight halves about every 10 days): main 1, secondary 0.6, also 0.3, not named 0; a weighted average of 0.7 or more is Main, 0.4 to 0.7 Secondary, below that Sparse. Foods no shop names in a hatch line show as Fly list.">How it counts</span></span></td>` : '') +
       list.map(r => { const ck = tab+'|'+r.shop+'|cond';
         return `<td>` + (r.conditions ? `<div class="cond${expanded.has(ck)?' full':''}">${e(r.conditions)}</div>` +
           (r.conditions.length > 120 ? `<button class="lnk" data-x="${e(ck)}">${expanded.has(ck)?'less':'more'}</button>` : '') : '<span class="none">–</span>') + '</td>'; }).join('') + '</tr>';
     // Hatches row: what is in the water now, per shop; the summary column tallies it across shops.
     if (list.some(r => r.hatches && r.hatches.length)){
-      const {voters: hv, list: hs} = hatchSum(recent);
+      const {n: hv, list: hs} = hatchSum(recent);
       h += `<tr><th class="rh">Hatches</th>` +
         (multi ? `<td class="topc">` + (hs.length ? `<ul class="fl hl">` + hs.map(o =>
-          `<li><b>${e(o.bug)}</b><span class="role ${o.role}">${ROLE_NAME[o.role]}</span> <span class="bdg${o.shops.size===hv?' all':''}" title="${e('Listed by: '+[...o.shops].join(', ')+' · score '+o.score.toFixed(2))}">${o.shops.size}/${hv}</span></li>`).join('') + '</ul>' : '<span class="none">No recent hatch lists</span>') + '</td>' : '') +
+          `<li><b>${e(o.bug)}</b>${o.role ? `<span class="role ${o.role}">${ROLE_NAME[o.role]}</span>` : '<span class="role list">Fly list</span>'} <span class="bdg${o.k===hv?' all':''}" title="${e((o.named.size ? 'Named in hatch lines by: '+[...o.named].join(', ')+' (score '+o.score.toFixed(2)+')' : 'Not named in any hatch line') + (o.listed.size ? '. On fly lists of: '+[...o.listed].join(', ') : ''))}">${o.k}/${hv}</span></li>`).join('') + '</ul>' : '<span class="none">No recent hatch lists</span>') + '</td>' : '') +
         list.map(r => !(r.hatches && r.hatches.length) ? `<td><span class="none">Not stated</span></td>` :
           `<td><ul class="fl hl">` + r.hatches.slice().sort((a,b) => ROLE_RANK[a.role]-ROLE_RANK[b.role]).map(x =>
             `<li><b>${e(x.bug)}</b><span class="role ${e(x.role)}">${e(ROLE_NAME[x.role]||x.role)}</span>${x.note?`<small>${e(x.note)}</small>`:''}</li>`).join('') + '</ul></td>').join('') + '</tr>';
@@ -1646,7 +1655,6 @@ const FLY = (() => {
   fetch('fly-strip.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null)
     .then(j => { STRIP = j; if (tab) drawStrip(tab); }).catch(() => {});
   const STRIP_WEEKS = 6, STRIP_CARRY = 21;
-  const SKIP_FOOD = new Set(['Attractors & terrestrials']);
   const shopAbbr = names => { const out = {}, used = new Set();
     for (const n of names){ const w = n.replace(/&/g,' ').split(/\s+/).filter(Boolean);
       let a = ((w[0]||'?')[0] + (w[1]||w[0]||'?')[0]).toUpperCase();
