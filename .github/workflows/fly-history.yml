@@ -1,5 +1,6 @@
 name: Fly report history
-# Whenever fly-reports.json changes on main, add any new report (or edited report) to fly-history.jsonl.
+# Whenever fly-reports.json changes on main, add any new report (or edited report) to fly-history.jsonl,
+# then rebuild fly-strip.json (the recent slice the planner's weekly food strip reads).
 on:
   push:
     branches: [main]
@@ -22,9 +23,10 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             python scripts/fly_history.py
-            git add fly-history.jsonl
+            python scripts/fly_strip.py
+            git add fly-history.jsonl fly-strip.json
             git diff --cached --quiet && exit 0
-            git commit -qm "Fly history: new reports" && git push -q origin HEAD:main && exit 0
+            git commit -qm "Fly history: new reports; strip rebuilt" && git push -q origin HEAD:main && exit 0
             sleep 5
           done
           exit 1

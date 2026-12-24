@@ -37,4 +37,4 @@ Goal: refresh `fly-reports.json` in this repo so the planner shows each shop's l
 
 - Use only what the shop's page says. If a report is ambiguous, keep the old value.
 - Do not add or remove shops or rivers. The list is managed by the owner.
-- Do not edit any other file (the Action owns `shop-pages/`). In particular, never edit `fly-history.jsonl`: after each push that changes `fly-reports.json`, the `fly-history` Action adds every new or edited report to it automatically.
+- Do not edit any other file (the Action owns `shop-pages/`). In particular, never edit `fly-history.jsonl` or `fly-strip.json`: after each push that changes `fly-reports.json`, the `fly-history` Action adds every new or edited report to the history and rebuilds the strip file automatically.

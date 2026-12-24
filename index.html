@@ -208,6 +208,9 @@ table.at td:first-child{color:var(--ink);white-space:nowrap}
 .notes li{margin:5px 0}
 .flyctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .flytabs{display:flex;flex-wrap:wrap;gap:0;margin-top:16px}
+.fstrip{margin-top:22px;max-width:900px}.fstrip svg text{font-family:inherit}.fsh{margin:0;font-size:15px}
+.fslg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2);margin-top:6px;align-items:center}.fslg svg{vertical-align:middle;margin-right:4px}.fslg b{color:var(--ink)}
+.fsc{cursor:pointer;outline:none}.fsc:focus rect:first-child{stroke:var(--ink);stroke-width:1.5}
 .flytabs button{font:600 15px Archivo,sans-serif;min-height:40px;padding:6px 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .flytabs button+button{border-left:0}.flytabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .flytabs i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1.5px solid var(--bg)}
@@ -1634,7 +1637,82 @@ const FLY = (() => {
       }
       h += '</tr>';
     }
-    box.innerHTML = h + '</tbody></table></div>';
+    box.innerHTML = h + '</tbody></table></div><div id="flystrip" class="fstrip"></div>';
+    drawStrip(tab);
+  }
+  // Weekly food strip under the table. Its data (fly-strip.json, the recent slice of the report history) loads on
+  // its own after the table, so the table never waits for it.
+  let STRIP = null;
+  fetch('fly-strip.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null)
+    .then(j => { STRIP = j; if (tab) drawStrip(tab); }).catch(() => {});
+  const STRIP_WEEKS = 6, STRIP_CARRY = 21;
+  const SKIP_FOOD = new Set(['Attractors & terrestrials']);
+  const shopAbbr = names => { const out = {}, used = new Set();
+    for (const n of names){ const w = n.replace(/&/g,' ').split(/\s+/).filter(Boolean);
+      let a = ((w[0]||'?')[0] + (w[1]||w[0]||'?')[0]).toUpperCase();
+      if (used.has(a)) a = ((w[0]||'?')[0] + (w[1]||w[0]||'??').slice(0,2)).toUpperCase();
+      used.add(a); out[n] = a; }
+    return out; };
+  function drawStrip(river){
+    const box = document.getElementById('flystrip'); if (!box) return;
+    const rows = STRIP && STRIP.rivers && STRIP.rivers[river];
+    if (!rows || !rows.length){ box.innerHTML = ''; return; }
+    const ns = 'http://www.w3.org/2000/svg', key = d => d.toISOString().slice(0,10);
+    const today = new Date(); today.setHours(12,0,0,0); const TODAY = key(new Date(today.getTime() - today.getTimezoneOffset()*6e4));
+    const days = (a,b) => Math.round((new Date(b+'T12:00') - new Date(a+'T12:00'))/864e5);
+    const mon = new Date(TODAY+'T12:00'); mon.setDate(mon.getDate() - ((mon.getDay()+6)%7));
+    const narrow = box.clientWidth < 560, NWK = narrow ? 3 : STRIP_WEEKS, VBW = narrow ? 420 : 680;
+    const WK = []; for (let i = NWK-1; i >= 0; i--){ const d = new Date(mon); d.setDate(d.getDate() - 7*i); WK.push(key(d)); }
+    const R = rows.map(r => { const fl = new Set();
+      for (const [t, p] of r.f){ const g = food({type:t, pattern:p}); if (g && !SKIP_FOOD.has(g)) fl.add(g); }
+      return {d: r.d, s: r.s, h: r.h || {}, has: r.h != null, f: fl}; });
+    const AB = shopAbbr([...new Set(R.map(r => r.s))].sort());
+    const V = {main:1, secondary:.6, also:.3}, RN = {main:'main', secondary:'secondary', also:'sparse'};
+    function weekState(i){ const w = WK[i], e = new Date(w+'T12:00'); e.setDate(e.getDate()+6); let ev = key(e); if (ev > TODAY) ev = TODAY;
+      const cur = {}; R.filter(r => r.d <= ev && days(r.d, ev) <= STRIP_CARRY).forEach(r => { if (!cur[r.s] || r.d > cur[r.s].d) cur[r.s] = r; });
+      const shops = Object.values(cur), wOf = r => Math.exp(-days(r.d, ev)/14), voters = shops.filter(r => r.has), W = voters.reduce((t,r) => t + wOf(r), 0);
+      const cell = f => { const nm = shops.filter(r => r.h[f]), ls = shops.filter(r => !r.h[f] && r.f.has(f)), any = nm.concat(ls);
+        const sc = W ? nm.reduce((t,r) => t + wOf(r)*(V[r.h[f]] ?? .3), 0)/W : 0;
+        return {nm, ls, k: any.length, sc, role: !nm.length ? null : sc >= .7 ? 'main' : sc >= .4 ? 'secondary' : 'also', ages: any.map(r => days(r.d, ev)).sort((a,b) => a-b)}; };
+      return {w, e, ev, shops, cell}; }
+    const states = WK.map((_, i) => weekState(i)), L = states[states.length-1];
+    const foods = new Set(); R.forEach(r => { Object.keys(r.h).forEach(f => foods.add(f)); r.f.forEach(f => foods.add(f)); });
+    const used = [...foods].filter(f => states.some(st => st.cell(f).k));
+    if (!used.length){ box.innerHTML = ''; return; }
+    const byAge = (a,b) => { for (let k = 0; k < Math.max(a.length,b.length); k++){ const x = a[k] ?? 1e9, y = b[k] ?? 1e9; if (x !== y) return x-y; } return 0; };
+    const FOODS = used.sort((a,b) => { const A = L.cell(a), B = L.cell(b); return B.k-A.k || B.sc-A.sc || B.nm.length-A.nm.length || byAge(A.ages,B.ages) || a.localeCompare(b); });
+    const BIN = p => p >= 1 ? ['#E8392C','#FFFFFF'] : p >= 2/3 ? ['#E88A3A','#2A1200'] : p >= .5 ? ['#F2CE4A','#2E2200'] : ['#E9E1C4','#3A3320'];
+    const fmt = d => new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const maxShops = Math.max(...states.map(st => st.shops.length));
+    const x0 = narrow ? 118 : 172, x1 = VBW - 12, cw = (x1-x0)/WK.length, top = 8, RH = 32, bot = top + FOODS.length*RH, H = bot + 40 + maxShops*14;
+    let svg = `<svg viewBox="0 0 ${VBW} ${H}" width="100%" role="img" aria-label="Weekly food strip for ${e(NAMES[river]||river)}">` +
+      `<defs><pattern id="fshat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:#fff;stroke-opacity:.6;stroke-width:2.4"/></pattern></defs>`;
+    for (let j = 0; j <= FOODS.length; j++) svg += `<line x1="${x0}" x2="${x1}" y1="${top+j*RH}" y2="${top+j*RH}" stroke="var(--grid)" stroke-width=".7"/>`;
+    for (let i = 0; i <= WK.length; i++) svg += `<line x1="${x0+i*cw}" x2="${x0+i*cw}" y1="${top}" y2="${H-4}" stroke="var(--grid)" stroke-width=".7"/>`;
+    FOODS.forEach((f,j) => svg += `<text x="${x0-12}" y="${top+j*RH+RH/2}" text-anchor="end" dominant-baseline="central" font-size="12" fill="var(--ink)">${e(f)}</text>`);
+    svg += `<text x="${x0-12}" y="${bot+18}" text-anchor="end" font-size="11" fill="var(--ink2)">Week</text><text x="${x0-12}" y="${bot+36}" text-anchor="end" font-size="11" fill="var(--ink2)">${narrow?"Reports":"Reports used (age)"}</text>`;
+    const tips = [];
+    states.forEach((st, i) => { const n = st.shops.length, cx = x0 + (i+.5)*cw;
+      svg += `<text x="${cx}" y="${bot+18}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${fmt(st.w)}–${st.e.getDate()}</text>`;
+      st.shops.slice().sort((a,b) => b.d.localeCompare(a.d)).forEach((r,k) =>
+        svg += `<text x="${cx}" y="${bot+36+k*14}" text-anchor="middle" font-size="11" fill="var(--ink2)">${AB[r.s]} ${days(r.d, st.ev)}d${r.has?'':'*'}</text>`);
+      FOODS.forEach((f,j) => { const c = st.cell(f); if (!c.k) return;
+        const x = x0+i*cw+5, y = top+j*RH+5, wd = cw-10, h = RH-10, [fc, tc] = BIN(c.k/n), named = c.nm.length > 0;
+        const tip = `${f}, week of ${fmt(st.w)}: mentioned by ${c.k} of ${n} shops.` +
+          (named ? ` Strength from hatch lines: ${RN[c.role]} (score ${c.sc.toFixed(2)}). Named by ` + c.nm.map(r => `${r.s} (${RN[r.h[f]]||r.h[f]}, ${days(r.d, st.ev)} days old)`).join(', ') + '.' : ' Not named in any hatch line.') +
+          (c.ls.length ? ' On fly lists only: ' + c.ls.map(r => `${r.s} (${days(r.d, st.ev)} days old)`).join(', ') + '.' : '');
+        svg += `<g class="fsc" data-tip="${e(tip)}" tabindex="0"><rect x="${x}" y="${y}" width="${wd}" height="${h}" rx="4" style="fill:${fc}"/>` +
+          (named ? '' : `<rect x="${x}" y="${y}" width="${wd}" height="${h}" rx="4" style="fill:url(#fshat)" pointer-events="none"/>`) +
+          `<text x="${x+wd/2}" y="${y+h/2}" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" pointer-events="none" style="fill:${tc};paint-order:stroke;stroke:${fc};stroke-width:3px">${c.k}/${n}${named?' '+RN[c.role]:''}</text></g>`; }); });
+    svg += '</svg>';
+    const sw = c => `<svg width="16" height="12"><rect width="16" height="12" rx="2" fill="${c}"/></svg>`;
+    box.innerHTML = `<h4 class="fsh">Food on the shop reports, week by week</h4>
+      <p class="notes" style="margin:2px 0 6px">Each week uses every shop's latest report up to ${STRIP_CARRY} days old, one vote per shop. Rows are sorted by the latest week.${narrow?' Last 3 weeks shown on small screens.':''}</p>` + svg +
+      `<div class="fslg"><span>${sw('#E8392C')}all shops</span><span>${sw('#E88A3A')}most</span><span>${sw('#F2CE4A')}half</span><span>${sw('#E9E1C4')}fewer</span>` +
+      `<span><svg width="16" height="12"><rect width="16" height="12" rx="2" fill="#E88A3A"/><rect width="16" height="12" rx="2" fill="url(#fshat)"/></svg>fly list only (solid = named in a hatch line)</span>` +
+      `<span>label: shops · strength from hatch lines</span></div>` +
+      `<div class="fslg">` + Object.entries(AB).sort((a,b) => a[1].localeCompare(b[1])).map(([n,a]) => `<span><b>${e(a)}</b> ${e(n)}</span>`).join('') +
+      `<span>* report has no hatch line · hover or tap a cell for details</span></div>`;
   }
   document.getElementById('flies').addEventListener('click', ev => {
     const t = ev.target.closest('[data-tab]'); if (t){ tab = t.dataset.tab; keep(TAB_KEY, tab); draw(); return; }
