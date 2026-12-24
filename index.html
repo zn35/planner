@@ -400,9 +400,9 @@ tr.toprow td:first-child{padding-left:10px}
 <li><b>Percentile bar:</b> where the latest flow sits among every daily flow within a week either side of today's date over the last 20 years. Shaded = 10th to 90th percentile, tick = median, dot = now. Rebuilt every Monday and Thursday from USGS and DWR daily records.</li>
 <li><b>Steady / changed:</b> how long the flow has stayed within 10% of the latest reading. A change of 10% or more in the last 24 hours shows as an arrow with the percent. The line below gives the change over 24, 48 and 72 hours.</li>
 <li><b>Bad readings:</b> zero or negative values, and one or two readings that jump to 3× (or below a third of) the level on both sides and then snap back, are hidden and counted. A real release change lasts, so it is never hidden.</li>
-<li><b>Daily high trend:</b> the chosen day's high against the average high of the 2 days just before it, which are named on the card and shaded grey on the small line. Every high is worked out the same way as the numbers on the card above it: the warmest hour inside the fishing window (or inside the hours shown, with no window), from the forecast source shown on the chart. So the chosen day's high is always the top of the card's range, and the earlier days' highs are what their own cards show when you pick them. Past days use the same models' hourly values from Open-Meteo (best match stands in for the NWS office forecast, which has no past hours). ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
-<li><b>Overnight low trend:</b> the coldest hour of the night leading into the chosen day (6 pm the evening before through 9 am), against the average of the 2 nights before it, from the same forecast source as the chart. Cold, clear nights pull the water down and push the morning bite later; cloudy, mild nights do the opposite. ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
-<li><b>Sun to the end of your fishing window:</b> forecast sunlight (from the forecast source picked above; the ensemble for the NWS office forecast) from sunrise to the end of the fishing window (2 pm when no window is set), as a share of what a perfectly clear sky would give at that river, date and hours. Hours are weighted by how much sun was possible then, so clouds at midday count more than clouds at 8 am. The chip compares it with the 2 days before: ↑ or ↓ when it is 15 points or more above or below their average, otherwise “about the same”. Water warms from the sun it has already had, so more sun than recent days usually means warmer afternoon water than recently. It is an open-sky value: canyon walls block some low winter sun.</li>
+<li><b>Daily high trend:</b> the chosen day's high against the average high of the 2 days just before it, weighted 2 to 1 toward yesterday (so an odd day two days back can't hide a big change since yesterday), which are named on the card and shaded grey on the small line. Every high is worked out the same way as the numbers on the card above it: the warmest hour inside the fishing window (or inside the hours shown, with no window), from the forecast source shown on the chart. So the chosen day's high is always the top of the card's range, and the earlier days' highs are what their own cards show when you pick them. Past days use the same models' hourly values from Open-Meteo (best match stands in for the NWS office forecast, which has no past hours). ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
+<li><b>Overnight low trend:</b> the coldest hour of the night leading into the chosen day (6 pm the evening before through 9 am), against the 2 nights before it (weighted 2 to 1 toward last night), from the same forecast source as the chart. Cold, clear nights pull the water down and push the morning bite later; cloudy, mild nights do the opposite. ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
+<li><b>Sun to the end of your fishing window:</b> forecast sunlight (from the forecast source picked above; the ensemble for the NWS office forecast) from sunrise to the end of the fishing window (2 pm when no window is set), as a share of what a perfectly clear sky would give at that river, date and hours. Hours are weighted by how much sun was possible then, so clouds at midday count more than clouds at 8 am. The chip compares it with the 2 days before: ↑ or ↓ when it is 15 points or more above or below their average (weighted 2 to 1 toward yesterday), otherwise “about the same”. Water warms from the sun it has already had, so more sun than recent days usually means warmer afternoon water than recently. It is an open-sky value: canyon walls block some low winter sun.</li>
 <li><b>Last 30 days:</b> the average daily air temperature (day and night) over the 30 days ending the chosen day, against the usual average for the same 30 days in 2000 to last year. “Warmer” or “colder than usual” when it is 4°F or more away, otherwise “normal”. Past days come from the ERA5-Land historical record; the days it has not caught up on yet, and the days ahead, are the average of 5 forecast models, shifted by each river’s usual gap between the models and that record. Updated twice a day; hover for the numbers.</li>
 </ul>
 </details>
@@ -1163,7 +1163,8 @@ function airNote(L, dk){
     `“Warmer” or “colder than usual” means ${AIR.band||4}°F or more away from usual.` + (x.fc ? ` ${x.fc} of the 30 days are forecast or not yet in the historical record (model average, adjusted to it).` : '');
   const txt = `Last 30 days: ${word}`;
   return {html: `<div class="tr air" title="${esc(tip)}">${txt}</div>`, compact: `<span title="${esc(tip)}">${word}</span>`, diff: x.diff, label: x.label, tip};
-}// Daily high trend: a day is warming or cooling when its high is 6°F or more above or below the average of the 2 days before.
+}// Daily high trend: a day is warming or cooling when its high is 6°F or more above or below the 2 days before,
+// weighted 2 to 1 toward yesterday (so one odd day two days back can't hide a big change since yesterday).
 const TREND_F = 6;
 // Daily high for a day: the highest hour of that day in the forecast source shown on the chart (so it matches the
 // temperature chart); days before the chart starts come from Open-Meteo's daily high (best match).
@@ -1186,9 +1187,11 @@ function dayHigh(L, key){
   const need = Array.from({length:24},(_,h)=>h).filter(hrOK).length;
   return need && ys.length >= need ? Math.max(...ys) : null; }
 const hiBasis = () => hasHL() ? `${fmtM(S.w0)}–${S.w1>=1440?'midnight':fmtM(S.w1)}` : (S.h0===0 && S.h1===23 ? 'all day' : `${fmtM(S.h0*60)}–${fmtM((S.h1+1)*60)}`);
-// Daily high trend for one day: its high against the average high of the 2 days just before it.
+// Daily high trend for one day: its high against the 2 days just before it, weighted 2 to 1 toward yesterday.
 // Overnight low trend works the same way on the night leading into each day.
-const TREND_N = 2;
+const TREND_N = 2, TREND_W = [1, 2];   // weights for [2 days before, yesterday]
+const wAvg = a => a.reduce((t,q,i)=>t+q*TREND_W[i],0) / TREND_W.reduce((t,w)=>t+w,0);
+const wLab = i => '×'+TREND_W[i];
 // Overnight low: the coldest hour from 6 pm the evening before through 9 am, on the chart's forecast source. Needs every hour.
 const NIGHT = {e:18, m:9};
 function nightLow(L, key){
@@ -1201,14 +1204,14 @@ function tDayKeys(L){
   const keys = []; const add = d => { const k = d.toDateString(); if (!keys.includes(k)) keys.push(k); };
   if (L.tp){ const T = new Date(L.tp.start + ':00'), n = (L.tp.m.bm||[]).length; for (let j=0;j<n;j+=1) add(new Date(T.getTime()+j*3600e3)); }
   times.forEach(add); return keys; }
-// One comparison: the chosen day's value against the average of the 2 days (or nights) before it.
+// One comparison: the chosen day's value against the 2 days (or nights) before it, weighted 2 to 1 toward the latest.
 function cmpPrev(keys, V, j){
   if (j<0 || V[j]==null) return null;
   const v = Math.round(V[j]), prev = j>=TREND_N ? V.slice(j-TREND_N, j) : [];
   if (prev.length<TREND_N || prev.some(q=>q==null)) return {v};
-  const pr = prev.map(Math.round), avg = Math.round(pr.reduce((a,b)=>a+b,0)/TREND_N), r = Math.abs(v-avg), dl = (v>=avg?1:-1)*r;
-  const base = pr.map((q,i)=>DOW[new Date(keys[j-TREND_N+i]).getDay()]+' '+q+'°').join(', ');
-  return {v, avg, r, dl, base, dir: r>0 && dl>=TREND_F ? 1 : dl<=-TREND_F ? -1 : 0}; }
+  const pr = prev.map(Math.round), avg = Math.round(wAvg(pr)), r = Math.abs(v-avg), dl = (v>=avg?1:-1)*r;
+  const base = pr.map((q,i)=>DOW[new Date(keys[j-TREND_N+i]).getDay()]+' '+q+'° '+wLab(i)).join(', ');
+  return {v, avg, r, dl, base, yd: v - pr[TREND_N-1], dir: r>0 && dl>=TREND_F ? 1 : dl<=-TREND_F ? -1 : 0}; }
 const tChip = (c, unit) => !c || c.avg==null ? '<span class="fchip mute">no comparison</span>'
   : c.dir>0 ? `<span class="fchip up">↑ ${c.r}° warmer</span>` : c.dir<0 ? `<span class="fchip dn">↓ ${c.r}° colder</span>`
   : `<span class="fchip mute">≈ same (${c.r===0?'±':c.dl>0?'+':'−'}${c.r}°)</span>`;
@@ -1323,14 +1326,14 @@ function sunCmp(keys, j, L){
   const V = keys.map(k => sunShare(L, k)), c = V[j]; if (!c) return null;
   const prev = j>=TREND_N ? V.slice(j-TREND_N, j) : [];
   if (prev.length<TREND_N || prev.some(q=>!q)) return {v: c.pct, cur: c};
-  const avg = Math.round(prev.reduce((a,q)=>a+q.pct,0)/TREND_N), dl = c.pct - avg;
-  const base = prev.map((q,i)=>DOW[new Date(keys[j-TREND_N+i]).getDay()]+' '+q.pct+'%').join(', ');
-  return {v: c.pct, cur: c, avg, dl, r: Math.abs(dl), base, dir: dl>=SUN_F ? 1 : dl<=-SUN_F ? -1 : 0}; }
+  const avg = Math.round(wAvg(prev.map(q=>q.pct))), dl = c.pct - avg;
+  const base = prev.map((q,i)=>DOW[new Date(keys[j-TREND_N+i]).getDay()]+' '+q.pct+'% '+wLab(i)).join(', ');
+  return {v: c.pct, cur: c, avg, dl, yd: c.pct - prev[TREND_N-1].pct, r: Math.abs(dl), base, dir: dl>=SUN_F ? 1 : dl<=-SUN_F ? -1 : 0}; }
 const sunChip = c => !c || c.avg==null ? '<span class="fchip mute">no comparison</span>'
   : c.dir>0 ? `<span class="fchip up">↑ +${c.r} pts</span>` : c.dir<0 ? `<span class="fchip dn">↓ −${c.r} pts</span>`
   : `<span class="fchip mute">≈ same (${c.dl===0?'±0':(c.dl>0?'+':'−')+c.r} pts)</span>`;
 const sunTip = (c, dn) => !c ? '' : `${sunLabel()} on ${dn}: ${c.cur.fc.toFixed(1)} kWh/m² forecast of ${c.cur.cs.toFixed(1)} possible under a clear sky (${c.v}% of full sun)` +
-  (c.avg!=null ? `, against ${c.base} (their average ${c.avg}%)` : '') + '. Open-sky value: canyon walls can block low winter sun' ;
+  (c.avg!=null ? `, against ${c.base} (weighted average ${c.avg}%; vs yesterday alone ${c.yd>0?'↑ +'+c.yd:c.yd<0?'↓ −'+(-c.yd):'± 0'} pts)` : '') + '. Open-sky value: canyon walls can block low winter sun' ;
 // Everything the temperature card and the Compare table need for one river and day.
 function tempInfo(L, dk){
   const keys = tDayKeys(L), j = keys.indexOf(dk); if (j<0) return null;
@@ -1341,8 +1344,8 @@ const TDET = {open:false};
 function tempBlock(L, dk){
   const t = tempInfo(L, dk); if (!t || (!t.hc && !t.lc && !t.a)) return '';
   const row = (lab, val, chip, tip) => `<div class="trow" data-tip="${esc(tip)}" tabindex="0"><span class="tl">${lab}</span><span class="tv">${val}</span>${chip}</div>`;
-  const hTip = t.hc ? `Warmest hour ${hiBasis()} on ${t.dn}` + (t.hc.avg!=null ? `, against ${t.hc.base} (their average ${t.hc.avg}°)` : '') : '';
-  const lTip = t.lc ? `Coldest hour 6 pm–9 am, night into ${t.dn}` + (t.lc.avg!=null ? `, against the nights into ${t.lc.base} (their average ${t.lc.avg}°)` : '') : '';
+  const hTip = t.hc ? `Warmest hour ${hiBasis()} on ${t.dn}` + (t.hc.avg!=null ? `, against ${t.hc.base} (weighted average ${t.hc.avg}°; vs yesterday alone ${t.hc.yd>0?'↑ +'+t.hc.yd:t.hc.yd<0?'↓ −'+(-t.hc.yd):'± 0'}°)` : '') : '';
+  const lTip = t.lc ? `Coldest hour 6 pm–9 am, night into ${t.dn}` + (t.lc.avg!=null ? `, against the nights into ${t.lc.base} (weighted average ${t.lc.avg}°; vs last night alone ${t.lc.yd>0?'↑ +'+t.lc.yd:t.lc.yd<0?'↓ −'+(-t.lc.yd):'± 0'}°)` : '') : '';
   let h = `<div class="tblk">` + tSpark(L, t.keys, t.Hi, t.Lo, t.j) +
     `<div class="tkey"><span><i class="kh"></i>day high</span><span><i class="kl"></i>night low</span><span><i class="kg"></i>2 days before</span></div>`;
   if (t.hc) h += row('Day high', `${t.hc.v}°`, tChip(t.hc), hTip);
@@ -1355,7 +1358,7 @@ function tempBlock(L, dk){
 function sunBlock(L, dk){
   const keys = tDayKeys(L), j = keys.indexOf(dk), c = j<0 ? null : sunCmp(keys, j, L); if (!c) return '';
   const cf = csFactor(L);
-  const tip = sunTip(c, DOW[new Date(dk).getDay()]) + '. % of full sun = forecast sunlight from sunrise to the end of your fishing window, as a share of what a clear sky would give over the same hours. Full sun is set from the clearest midday in this forecast' + (cf.day ? ` (${DOW[new Date(cf.day).getDay()]})` : '') + ', so a clear day reads about 100%. The chip compares it with the 2 days before (↑ or ↓ at 15 points or more).';
+  const tip = sunTip(c, DOW[new Date(dk).getDay()]) + '. % of full sun = forecast sunlight from sunrise to the end of your fishing window, as a share of what a clear sky would give over the same hours. Full sun is set from the clearest midday in this forecast' + (cf.day ? ` (${DOW[new Date(cf.day).getDay()]})` : '') + ', so a clear day reads about 100%. The chip compares it with the 2 days before, weighted 2 to 1 toward yesterday (↑ or ↓ at 15 points or more).';
   return `<div class="tblk"><div class="srow" data-tip="${esc(tip)}" tabindex="0"><span><b class="tv">${c.v}%</b> <span class="tl">of full sun ${esc(sunLabel().replace(/^Sun /,''))}</span></span>${sunChip(c)}</div></div>`; }
 document.addEventListener('click', e => { if (!e.target.closest('.tdet')) return; TDET.open = !TDET.open; fillCards(); });
 // Compare table: number and chip, the wording in the tooltip.
@@ -1365,7 +1368,7 @@ function tempCell(L, dk, which){
   if (which==='a'){ if (!t.a) return '–'; return `<span class="ttip" data-tip="${esc(t.a.tip)}" tabindex="0"><b>${t.a.diff>0?'+':t.a.diff<0?'−':'±'}${Math.abs(t.a.diff).toFixed(1)}°</b> <span class="fchip ${t.a.label==='w'?'up':t.a.label==='c'?'dn':'mute'}">${t.a.label==='w'?'warmer than usual':t.a.label==='c'?'colder than usual':'normal'}</span></span>`; }
   if (which==='s'){ const c = t.sc; if (!c) return '–'; return `<span class="ttip" data-tip="${esc(sunTip(c, t.dn))}" tabindex="0"><b>${c.v}%</b> ${sunChip(c)}</span>`; }
   const c = which==='h' ? t.hc : t.lc; if (!c) return '–';
-  const tip = c.avg!=null ? `${which==='h'?t.dn+' high':'Night into '+t.dn+': low'} ${c.v}° against ${c.base} (their average ${c.avg}°)` : '';
+  const tip = c.avg!=null ? `${which==='h'?t.dn+' high':'Night into '+t.dn+': low'} ${c.v}° against ${c.base} (weighted average ${c.avg}°; vs ${which==='h'?'yesterday':'last night'} alone ${c.yd>0?'↑ +'+c.yd:c.yd<0?'↓ −'+(-c.yd):'± 0'}°)` : '';
   return `<span class="ttip" data-tip="${esc(tip)}" tabindex="0"><b>${c.v}°</b> ${tChip(c)}</span>`; }
 // One card per river above each chart: the latest flow with its history and trend, or the weather average
 // (lowest–highest hour) for the summarized days and hours.
