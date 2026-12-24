@@ -1,5 +1,5 @@
 URL: https://frontrangeanglers.com/pages/big-thompson-river
-FETCHED: 2026-12-24T17:08:41+00:00
+FETCHED: 2026-12-24T21:05:46+00:00
 TITLE: Big Thompson Report
 
 Skip to content
@@ -63,9 +63,9 @@ CONTACT US
 Big Thompson River Report
 Big Thompson River Report
 
-12-16-2026
+12-24-2026
 
-Flows are up a few CFS, which is always good news. However, the majority of the canyon is iced over. This may improve over the weekend, but the best bets would be in Loveland and closer to Estes. Typicaly, it'll be a small midge and nymphing game here. Observed hatches are Midges, BWO'sand terrestrials.
+Flows are back down, but typical for winter flows. Most of the canyon is frozen, so closer to Estes and in Loveland will be your better bet. Typicaly, it'll be a small midge and nymphing game here. Observed hatches are Midges.
 Of note, we will be doing the River Reports once a week generally on Wednesdays until warmer weather returns in the spring.
 
 ...
@@ -88,7 +88,7 @@ Weather Experienced
 Water Observations
 - Water Temperature: Mid 30's
 
-- Flow Level: 19.20 CFS
+- Flow Level: 14.60 CFS
 
 - Water Clarity: Light stain
 

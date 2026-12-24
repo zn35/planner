@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream
-FETCHED: 2026-12-24T17:06:57+00:00
+FETCHED: 2026-12-24T21:03:51+00:00
 TITLE: River Page - Charlie Meyers SWA (Dream Stream) | The Blue Quill Angler
 
 Skip to content
@@ -76,9 +76,9 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — Dream Stream
-Colorado DWR • Updated Dec 24, 8:00 AM
+Colorado DWR • Updated Dec 24, 12:00 PM
 CURRENT FLOW
-75
+81
 CFS
 HISTORICAL REF.
 Not Available
@@ -90,32 +90,32 @@ Fahrenheit
 Recent readings
 Historical average
 CFS
-94
-82
+97
+83
 70
 Dec 19
-Dec 21
+Dec 22
 Dec 24
 5-Day Weather Outlook
 Thu, Dec 24
 ☁️
-32° / -4°
+33° / -4°
 Forecast outlook
 Fri, Dec 25
 ☁️
-42° / 12°
+41° / 12°
 Forecast outlook
 Sat, Dec 26
 ☁️
-25° / 0°
+26° / 2°
 Forecast outlook
 Sun, Dec 27
-🌧️
-27° / 2°
+❄️
+29° / 2°
 Forecast outlook
 Mon, Dec 28
-☀️
-25° / -3°
+☁️
+27° / -5°
 Forecast outlook
 
 BUILD YOUR FLY BOX
@@ -126,27 +126,27 @@ Selected by the Blue Quill Angler team for fishing Dream Stream. See the fishing
 
 Top Secret Midge
 SHOP FLY
-Dorsey's Mercury Midge
-SHOP FLY
 Dorseys Mercury Flashback Black Beauty
 SHOP FLY
-San Juan Worm
+Dorsey's Mercury Midge
 SHOP FLY
 Top Secret Baetis
 SHOP FLY
-Parachute Adams
+Tungsten Flashback Black Beauty - Dorsey
 SHOP FLY
 Hi-Vis Parachute Adams
 SHOP FLY
-Dorsey's Mercury Flashback Pheasant Tail
+San Juan Worm
+SHOP FLY
+Parachute Adams
 SHOP FLY
 Darth Baetis
 SHOP FLY
 Mercury Sh Pheasant Tail
 SHOP FLY
-Tungsten Bead San Juan Worm
+Dorsey's Mercury Flashback Pheasant Tail
 SHOP FLY
-Tungsten Flashback Black Beauty - Dorsey
+Sparkle Wing Rsii
 SHOP FLY
 View All Recommended Flies →
 
