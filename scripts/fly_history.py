@@ -4,6 +4,8 @@ One JSON object per line, one line per report version, oldest first:
   {"river", "shop", "date" (the shop's report date), "first_seen" (when the planner first had it, ISO time),
    "url", "report_url" (the exact post, when the shop posts each report as a new page), "water", "conditions",
    "hatches", "flies", "revision" (1 for the first version of a report; 2+ if the shop edited it later)}
+Rows added by hand from a shop's own archive (reports from before the planner tracked that shop) carry
+"archived": true, "first_seen": null and, when the shop shows it, "edited" (the shop's last-updated date).
 
 Lines are never changed or removed. A new line is added when a shop has a report with a new date, or when a report
 with the same date changes its flies, hatches, water or conditions (the shop edited it): then revision goes up.
