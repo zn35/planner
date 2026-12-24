@@ -1,5 +1,5 @@
 URL: https://fishingreports.orvis.com/west/colorado/south-platte-river-11-mile-canyon
-FETCHED: 2026-12-23T20:58:06+00:00
+FETCHED: 2026-12-24T00:01:02+00:00
 TITLE: South Platte River | CO Fly Fishing Reports & Conditions
 
 Skip to main content
@@ -21,7 +21,7 @@ South Platte River - CO
 Reported by:
 Royal Gorge Anglers
 
-Last Updated: 12/9/26
+Last Updated: 12/23/26
 
 Quick Links:
 5-Day Outlook
@@ -50,11 +50,11 @@ Orvis-Endorsed guides nearby
 Royal Gorge Anglers
 Angler's Covey
 Sunrise Anglers
-5-Day Outlook as of 12/9/26
+5-Day Outlook as of 12/23/26
 
 Pick your warm days and get out and enjoy!
 
-Techniques & Tips as of 12/9/26
+Techniques & Tips as of 12/23/26
 
 Midge lifecycle, with a focus subsurface.
 
@@ -138,6 +138,7 @@ Idaho
 Indiana
 Iowa
 Kentucky
+Maine
 Maryland
 Massachusetts
 Michigan
@@ -149,7 +150,6 @@ New Jersey
 New Mexico
 New York
 Ohio
-Oregon
 Pennsylvania
 Rhode Island
 Tennessee

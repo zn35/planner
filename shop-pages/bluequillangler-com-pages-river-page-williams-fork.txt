@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-williams-fork
-FETCHED: 2026-12-23T20:57:23+00:00
+FETCHED: 2026-12-24T00:00:20+00:00
 TITLE: River Page - Williams Fork | The Blue Quill Angler
 
 Skip to content
@@ -76,7 +76,7 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 Williams Fork — Below Williams Fork Reservoir
-USGS • Updated Dec 23, 12:45 PM
+USGS • Updated Dec 23, 4:45 PM
 CURRENT FLOW
 50
 CFS
@@ -103,15 +103,15 @@ Wed, Dec 23
 Forecast outlook
 Thu, Dec 24
 ☁️
-25° / -1°
+25° / -2°
 Forecast outlook
 Fri, Dec 25
-🌧️
+🌡️
 25° / 11°
 Forecast outlook
 Sat, Dec 26
 🌧️
-27° / 1°
+26° / 4°
 Forecast outlook
 Sun, Dec 27
 ❄️
