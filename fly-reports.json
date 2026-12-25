@@ -3349,6 +3349,40 @@
       "color": null
      }
     ]
+   },
+   {
+    "shop": "St. Peter's Fly Shop",
+    "date": "2026-12-24",
+    "url": "https://stpetes.com/pages/big-thompson-fishing-report",
+    "water": null,
+    "conditions": "About 15 cfs below Lake Estes. Colder weather: the lower river is expected to freeze, with open water near the dam (above Lake Estes is icing over). Fish the slower, deeper pools near the dam; small midges farther downstream.",
+    "hatches": [],
+    "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Scud",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Worm",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Small midge nymphs and emergers",
+      "size": null,
+      "color": null
+     },
+     {
+      "type": "Streamer",
+      "pattern": "Leech",
+      "size": null,
+      "color": null
+     }
+    ]
    }
   ]
  },
