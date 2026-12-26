@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-26",
  "rivers": {
   "deckers": [
    {
@@ -98,20 +98,20 @@
    },
    {
     "shop": "Angler's Covey",
-    "date": "2026-12-05",
+    "date": "2026-12-26",
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-deckers/",
     "water": null,
-    "conditions": "About 90 cfs after late-November release changes; clear from Trumbull up past Wigwam. Midges (black, grey, cream, red) late morning to early afternoon; sparse BWOs when clouds build. Long fine leaders, soft small indicators; fish deeper slots, seams and pool heads with enough weight.",
+    "conditions": "Steady around 90–91 cfs, clear from Trumbull past Wigwam; trout hold in deeper runs, soft seams and slow tailouts. Mainly a midge game (small red, tan, black); sparse BWOs on warmer or overcast afternoons. 5X–6X long leaders, soft small indicators, enough weight; fish midday and avoid redds.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "black, grey, cream, red; late morning to early afternoon"
+      "note": "small red, tan and black"
      },
      {
       "bug": "BWOs",
       "role": "also",
-      "note": "sparse, when clouds build"
+      "note": "sparse, warmer or overcast afternoons"
      }
     ],
     "flies": [
@@ -203,10 +203,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-23",
+    "date": "2026-12-26",
     "url": "https://bluequillangler.com/pages/river-page-deckers",
     "water": null,
-    "conditions": "Trumbull gauge down to about 100–102 cfs on Dec 21–22 from about 119 cfs; check depth before wading. Snow and freezing nights can make banks slick. Fish deeper runs and soft seams midday with a small nymph rig; midges first, sparse emergers if fish feed higher; avoid spawning gravel and shelf ice. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "About 100 cfs near Trumbull on the morning of Dec 26, in line with recent releases. Milder midday weather but shaded banks and roadside approaches can be icy. Delicate nymph rig in deeper runs and soft seams: midge larvae and pupae, small adults if fish rise; avoid shelf ice, spawning gravel and pools of concentrated trout. Other flies from Pat Dorsey's Dec 8 guide report.",
     "hatches": [
      {
       "bug": "Midges",
@@ -228,7 +228,7 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Mercury RS2",
+      "pattern": "RS2",
       "size": "#20–24",
       "color": null
      },
@@ -463,20 +463,20 @@
   "pueblo": [
    {
     "shop": "Angler's Covey",
-    "date": "2026-12-05",
+    "date": "2026-12-26",
     "url": "https://anglerscovey.com/fishing-locations/arkansas-river-pueblo",
-    "water": "Around 51°F",
-    "conditions": "About 68 cfs winter storage release below Pueblo Dam; clearing as turnover settles (a Nov 17 guide note says near 100 cfs until April). Small midges drift all day; scattered BWOs on cloudy or calm afternoons. Clean dead drifts, long fine leaders, light weight; work soft inside seams and deep troughs.",
+    "water": null,
+    "conditions": "About 65 cfs at the dam and 78 cfs at Moffat Street, crisp and readable through the state park. Fish bunch in deeper buckets, slow inside edges and rock seams. Tiny midge larvae and pupae drive the drift; scattered midges or late mayflies on mild calm afternoons. Long light fluoro leaders, compact indicators; fish midday and avoid redds.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "small midges drift all day"
+      "note": "larvae and emerging pupae"
      },
      {
       "bug": "BWOs",
-      "role": "secondary",
-      "note": "scattered, cloudy or calm afternoons"
+      "role": "also",
+      "note": "occasional late-season mayflies, mild calm afternoons"
      }
     ],
     "flies": [
@@ -1151,10 +1151,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-23",
+    "date": "2026-12-26",
     "url": "https://bluequillangler.com/pages/river-page-blue-river",
     "water": null,
-    "conditions": "Below Dillon 59.3 cfs on Dec 22; Green Mountain release roughly 100–105 cfs, lower Blue lean and stained with late spawning, so rest that water. In Silverthorne work a small mysis or midge through deeper seams; snow can make banks slick. Avoid redds. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "Below Dillon near 59 cfs; below Green Mountain 107 cfs on Dec 26, about 43% of median, so rest the restricted lower Blue. In Silverthorne fish slower, deeper water with a mysis or midge larva and sparse emerger. Light snow possible this weekend; check roads and releases. Avoid redds. Other flies from Pat Dorsey's Dec 8 guide report.",
     "hatches": [
      {
       "bug": "Midges",
@@ -1176,7 +1176,7 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Mercury RS2",
+      "pattern": "RS2",
       "size": "#20–24",
       "color": null
      },
@@ -1682,20 +1682,20 @@
   "cheesman": [
    {
     "shop": "Angler's Covey",
-    "date": "2026-12-05",
+    "date": "2026-12-26",
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-cheesman-canyon/",
     "water": null,
-    "conditions": "About 103 cfs below Cheesman, gin-clear. Midges are the steady drift; light afternoon BWOs on calm or overcast days. Light fluoro tippet, long leaders, quiet indicators; spot fish in deeper troughs and adjust weight in small steps.",
+    "conditions": "About 94 cfs below Cheesman, low and extremely clear; trout hold tight in deeper troughs, pools and slow seams and spook easily. Midges carry the menu as larvae and pupae, morning into afternoon; a few mayflies or adult midges on mild or overcast afternoons. Long fluoro leaders, minimal indicators; sight fish before wading and work midday.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "steady drift"
+      "note": "larvae and pupae, morning into afternoon"
      },
      {
       "bug": "BWOs",
-      "role": "secondary",
-      "note": "light, calm or overcast afternoons"
+      "role": "also",
+      "note": "a few scattered mayflies, mild or overcast afternoons"
      }
     ],
     "flies": [
@@ -1881,10 +1881,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-23",
+    "date": "2026-12-26",
     "url": "https://bluequillangler.com/pages/river-page-cheesman-canyon-1",
     "water": null,
-    "conditions": "Release down to roughly 94 cfs below the dam on Dec 22 from about 114 cfs last weekend; verify before hiking in. Snow and cold can leave the Gill Trail slick. Fish deeper troughs and protected seams midday with small midges and sparse mayfly emergers; avoid redds. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "About 94 cfs below the dam on Dec 25, down from 105 cfs on Dec 8; verify the dam release before hiking in. Shaded parts of the Gill Trail may be slick after snow and freezing nights. Small midge larvae near the bottom in deeper troughs and seams, a sparse pupa higher if fish feed; avoid spawning gravel. Other flies from Pat Dorsey's Dec 8 guide report.",
     "hatches": [
      {
       "bug": "Midges",
@@ -1906,7 +1906,7 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Mercury RS2",
+      "pattern": "RS2",
       "size": "#20–24",
       "color": null
      },
@@ -2000,20 +2000,15 @@
   "elevenmile": [
    {
     "shop": "Angler's Covey",
-    "date": "2026-12-05",
+    "date": "2026-12-26",
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-elevenmile-canyon/",
-    "water": null,
-    "conditions": "About 79 cfs through the canyon, clear. Midge larvae and pupae in deep pools and seams; sporadic afternoon BWOs on cloudy or calm stretches. Long fine leaders, small yarn indicators; ride flies near the bottom without dragging.",
+    "water": "Near 38°F",
+    "conditions": "Steady around 80 cfs, clear through the gorge; upper canyon near the dam stays open while slower lower stretches toward Lake George ice along the margins. Midge larvae and pupae from late morning to early afternoon, occasional emerging adults in glassy pockets. Long leaders, light fluoro, subtle indicators; precise bottom drifts in pockets and tailouts.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "larvae and pupae"
-     },
-     {
-      "bug": "BWOs",
-      "role": "secondary",
-      "note": "sporadic, cloudy or calm afternoons"
+      "note": "larvae and pupae, late morning to early afternoon"
      }
     ],
     "flies": [
@@ -2099,10 +2094,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-23",
+    "date": "2026-12-26",
     "url": "https://bluequillangler.com/pages/river-page-11-mile-canyon",
     "water": null,
-    "conditions": "Steady winter water near 80 cfs on Dec 22 (secondary readings); check the canyon road and release after the storm, as snow may leave it slick. Fish deeper channels and protected seams with small midge larvae and pupae, sparse Baetis if fish feed higher; avoid shelf ice and spawning gravel. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "Steady releases near 80–82 cfs (81.7 cfs on Dec 24). Only the upper mile below the dam is open; lower sections are frozen, so check ice, the canyon road and connected habitat and don't crowd the few refuge pools. Small midge larvae or pupae in deeper runs and sheltered seams, sparse emergers if fish feed higher. Other flies from Pat Dorsey's Dec 8 guide report.",
     "hatches": [
      {
       "bug": "Midges",
@@ -2124,7 +2119,7 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Mercury RS2",
+      "pattern": "RS2",
       "size": "#20–24",
       "color": null
      },
@@ -2270,20 +2265,20 @@
   "dreamstream": [
    {
     "shop": "Angler's Covey",
-    "date": "2026-12-05",
+    "date": "2026-12-26",
     "url": "https://anglerscovey.com/fishing-locations/south-platte-river-dream-stream/",
-    "water": null,
-    "conditions": "About 76 cfs through the meadow, clear. Cold keeps trout in deep bends, undercuts and slow seams. Subsurface midges are the main food; BWOs possible on calm or overcast afternoons; scuds, worms and eggs still work. Approach quietly with long fine leaders and light rigs.",
+    "water": "Near 34°F",
+    "conditions": "Steady around 74 cfs, low and crystal clear; cold keeps trout in deep outside bends, undercuts and slow seams. Tiny midges dominate; a few late BWOs in quiet bends on milder or overcast days; scuds, worms and eggs still relevant. Long fine leaders, light rigs; work upstream midday and expect strong wind.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "subsurface"
+      "note": "sparse hatches when wind lays down"
      },
      {
       "bug": "BWOs",
-      "role": "secondary",
-      "note": "calm or overcast afternoons"
+      "role": "also",
+      "note": "a handful, milder or overcast stretches"
      },
      {
       "bug": "Scuds & sow bugs",
@@ -2525,10 +2520,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-23",
+    "date": "2026-12-26",
     "url": "https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream",
     "water": null,
-    "conditions": "Near 74 cfs on Dec 22, low end of its winter range. Cold and windy after the storm; check roads, release and wind. Target resident trout in deeper bends, undercut banks and gentle seams with a small midge larva and sparse emerger; avoid migratory or spawning fish and obey posted CPW restrictions. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "Near 74 cfs on Dec 25, a low winter flow; check releases and South Park wind before going. Target resident trout in deeper bends, undercut banks and soft seams with a small midge larva and sparse emerger; avoid spawning fish and redds and obey posted CPW restrictions. Other flies from Pat Dorsey's Dec 8 guide report.",
     "hatches": [
      {
       "bug": "Midges",
@@ -2550,7 +2545,7 @@
      },
      {
       "type": "Nymph",
-      "pattern": "Mercury RS2",
+      "pattern": "RS2",
       "size": "#20–24",
       "color": null
      },
@@ -2749,10 +2744,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-23",
+    "date": "2026-12-26",
     "url": "https://bluequillangler.com/pages/river-page-williams-fork",
     "water": null,
-    "conditions": "About 45 cfs below the reservoir early Dec 22, up from about 40 cfs but still well under the 81 cfs median, with late spawning and cold-weather concerns. Give it a voluntary rest and pick another tailwater; watch USGS 09038500. No current fly recommendation; flies are from Pat Dorsey's Dec 8 report.",
+    "conditions": "Near 50 cfs below the reservoir on Dec 26, about 62% of median and up from 27 cfs on Dec 8, but habitat recovery isn't confirmed. Keep giving it a voluntary rest and choose another tailwater; watch USGS 09038500 and leave refuge pools and spawning gravel alone. No current fly recommendation; flies are from Pat Dorsey's Dec 8 report.",
     "hatches": [
      {
       "bug": "Midges",
@@ -3386,5 +3381,5 @@
    }
   ]
  },
- "checked": "2026-12-26T13:47:14-07:00"
+ "checked": "2026-12-26T16:42:28-07:00"
 }
