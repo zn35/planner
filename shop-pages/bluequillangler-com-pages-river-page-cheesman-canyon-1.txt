@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-cheesman-canyon-1
-FETCHED: 2026-12-26T16:56:52+00:00
+FETCHED: 2026-12-26T20:56:22+00:00
 TITLE: River Page - Cheesman Canyon | The Blue Quill Angler
 
 Skip to content
@@ -42,11 +42,11 @@ ON THE WATER
 Current fishing report
 
 Report updated
-December 23, 2026
+December 26, 2026
 
-Cheesman Canyon's release appears to have decreased from its recent higher level. A December 22 public report indicated roughly 94 cfs below the dam, compared with approximately 114 cfs during the preceding weekend. Verify the current release before hiking in; the downstream Deckers gauge measures a different reach. Recent snow and sharply colder nights can leave the Gill Trail and shaded canyon approaches slick. Where safe access and sufficient connected habitat are confirmed, concentrate on deeper troughs and protected seams during midday. Small midges and sparse mayfly emergers remain sensible winter patterns. Adjust depth and weight gradually rather than repeatedly disturbing the same holding lie. Avoid redds and keep trout submerged during release.
+Cheesman Canyon remains a potential winter tailwater option where safe access and sufficient connected habitat exist. Secondary discharge readings on December 25 were approximately 94 cfs below Cheesman Dam, lower than the 105 cfs in Pat Dorsey's December 8 report. Verify the current dam release before hiking into the canyon rather than relying on downstream Trumbull measurements. Recent snow and freezing nights may leave shaded sections of the Gill Trail slippery. Concentrate on deeper troughs and protected seams, starting with small midge larvae near the bottom. If emerging insects or feeding trout are observed, consider a sparse midge pupa higher in the water column. Avoid spawning gravel and minimize handling in freezing conditions.
 Fishing tips
-Check current release and Gill Trail conditions. Try Mercury Black Beauty #20–22, Top Secret Midge #22 or Mercury RS2 #20–24.
+Check dam release and Gill Trail. Try Mercury Black Beauty #20–22, Top Secret Midge or RS2 #20–24.
 
 FROM OUR HEAD GUIDE
 
@@ -76,9 +76,9 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — Cheesman Canyon
-Colorado DWR • Updated Dec 26, 8:00 AM
+Colorado DWR • Updated Dec 26, 12:00 PM
 CURRENT FLOW
-94
+85
 CFS
 HISTORICAL REF.
 58
@@ -94,28 +94,28 @@ CFS
 75
 56
 Dec 21
-Dec 23
+Dec 24
 Dec 26
 5-Day Weather Outlook
 Sat, Dec 26
 ☁️
-44° / 25°
+45° / 25°
 Forecast outlook
 Sun, Dec 27
 ☁️
-50° / 26°
+50° / 25°
 Forecast outlook
 Mon, Dec 28
 ☁️
-40° / 14°
+42° / 21°
 Forecast outlook
 Tue, Dec 29
 ☁️
-39° / 22°
+41° / 22°
 Forecast outlook
 Wed, Dec 30
 ☁️
-45° / 21°
+43° / 19°
 Forecast outlook
 
 BUILD YOUR FLY BOX

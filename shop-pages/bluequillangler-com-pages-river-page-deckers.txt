@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-deckers
-FETCHED: 2026-12-26T16:57:11+00:00
+FETCHED: 2026-12-26T20:56:40+00:00
 TITLE: River Page - Deckers | The Blue Quill Angler
 
 Skip to content
@@ -40,11 +40,11 @@ ON THE WATER
 Current fishing report
 
 Report updated
-December 23, 2026
+December 26, 2026
 
-Deckers is running a little lower than it was over the weekend. Recent reports placed the Trumbull gauge near 100–102 cfs on December 21–22, down from about 119 cfs after the previous release increase. Check the current downstream gauge and actual holding-water depth before wading. Snow and overnight freezing temperatures may make shaded banks and roadside approaches slick. When access is safe, work the deeper runs and soft seams with a small, unobtrusive nymph rig, concentrating effort during midday rather than fishing in bitter early-morning conditions. Midges are a dependable starting point; sparse emergers can be useful if fish are feeding higher. Avoid concentrated trout, spawning gravel and shelf ice, and release fish gently.
+Deckers continues to offer potential winter opportunities where access and connected holding water are suitable. Secondary telemetry reported approximately 100 cfs near Trumbull at 7:45 a.m. December 26, broadly consistent with recent releases. Pat Dorsey's December 8 report recommends midge larvae and pupae, with small adults when trout are feeding at the surface. Start with a delicate nymph rig in deeper runs and softer current seams, adjusting depth and weight to actual conditions. Milder weather may provide more comfortable midday fishing, but shaded banks and roadside approaches can remain icy. Avoid shelf ice, spawning gravel and isolated pools containing concentrated trout. Keep fish submerged during release and verify current road and river conditions before departing.
 Fishing tips
-Mercury Black Beauty #20–22, Mercury RS2 #20–24 or Juju Baetis #20–22; verify access and current flow.
+Try Mercury Black Beauty #20–22, Top Secret Midge and RS2 #20–24; verify access.
 
 FROM OUR HEAD GUIDE
 
@@ -74,9 +74,9 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — Deckers
-USGS • Updated Dec 26, 8:45 AM
+USGS • Updated Dec 26, 12:45 PM
 CURRENT FLOW
-100
+104
 CFS
 HISTORICAL REF.
 128
@@ -92,12 +92,12 @@ CFS
 114
 97
 Dec 21
-Dec 23
+Dec 24
 Dec 26
 5-Day Weather Outlook
 Sat, Dec 26
 ☁️
-45° / 29°
+44° / 29°
 Forecast outlook
 Sun, Dec 27
 ☁️
@@ -105,15 +105,15 @@ Sun, Dec 27
 Forecast outlook
 Mon, Dec 28
 ☁️
-45° / 19°
+48° / 24°
 Forecast outlook
 Tue, Dec 29
 ☁️
-46° / 27°
+47° / 27°
 Forecast outlook
 Wed, Dec 30
 ☁️
-51° / 27°
+48° / 24°
 Forecast outlook
 
 BUILD YOUR FLY BOX
