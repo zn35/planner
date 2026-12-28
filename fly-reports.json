@@ -303,20 +303,15 @@
    },
    {
     "shop": "Golden Fly Shop",
-    "date": "2026-12-07",
+    "date": "2026-12-28",
     "url": "https://www.goldenflyshop.com/pages/deckers-south-platte",
     "water": null,
-    "conditions": "Very low releases from Cheesman, but still fishable. Midges are the last hatch of the year, with a sporadic BWO. Nymph tiny flies behind a jig, midge larva or egg on small tippet with excellent drifts; mid-day midge hatches are the best dry-fly chance.",
+    "conditions": "Very low releases, but still fishable, and fishing has been good the past week at Cheesman and Deckers. Midges are the last hatch of the year: nymph tiny flies behind a jig, midge larva or egg on small tippet with excellent drifts; mid-day midge hatches are the best dry-fly chance.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
       "note": "last hatch of the year; mid-day"
-     },
-     {
-      "bug": "BWOs",
-      "role": "also",
-      "note": "sporadic"
      }
     ],
     "flies": [
@@ -1235,20 +1230,15 @@
   "sbc": [
    {
     "shop": "Golden Fly Shop",
-    "date": "2026-12-07",
+    "date": "2026-12-28",
     "url": "https://www.goldenflyshop.com/pages/south-boulder-creek-fishing-report",
     "water": null,
-    "conditions": "Flows at a great level below Gross Reservoir. Midges are the last hatch of the year, with a sporadic BWO. Nymph small flies behind a jig, midge larva or egg; mid-day midge hatches are the best dry-fly chance.",
+    "conditions": "Flows at a great level below Gross Reservoir. Midges are the last hatch of the year: nymph small flies behind a jig, midge larva or egg; mid-day midge hatches are the best dry-fly chance.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
       "note": "last hatch of the year; mid-day"
-     },
-     {
-      "bug": "BWOs",
-      "role": "also",
-      "note": "sporadic"
      }
     ],
     "flies": [
@@ -2334,20 +2324,15 @@
    },
    {
     "shop": "Golden Fly Shop",
-    "date": "2026-12-07",
+    "date": "2026-12-28",
     "url": "https://www.goldenflyshop.com/pages/south-platte-dream-stream",
     "water": null,
-    "conditions": "Flows decent for the season but not high; they usually drop to about half, around 80 cfs. Lake-run fish are nearly gone, so numbers are low. Midges are the last hatch, with a sporadic BWO: nymph small bugs behind a jig, midge larva or egg, and watch for mid-day midge hatches.",
+    "conditions": "Flows decent for the season though not high; the shop notes they often run as low as half of current flows (it cites 90 cfs). Lake-run fish are nearly gone, so numbers are low. Midges are the last hatch: nymph small bugs behind a jig, midge larva or egg, and watch for mid-day midge hatches.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "last hatch; mid-day"
-     },
-     {
-      "bug": "BWOs",
-      "role": "also",
-      "note": "sporadic"
+      "note": "last hatch of the year; mid-day"
      }
     ],
     "flies": [
@@ -3302,7 +3287,7 @@
    },
    {
     "shop": "St. Peter's Fly Shop",
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "url": "https://stpetes.com/pages/big-thompson-fishing-report",
     "water": null,
     "conditions": "About 15 cfs below Lake Estes; the river above Lake Estes is icing up. Open water is best close to the dam, as the lower stretches will start to freeze. Nymph the slower, deeper pools near the dam with attractors; small midge nymphs and emergers a little farther down.",
@@ -3336,5 +3321,5 @@
    }
   ]
  },
- "checked": "2026-12-28T13:48:01-07:00"
+ "checked": "2026-12-28T16:47:31-07:00"
 }
