@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-williams-fork
-FETCHED: 2026-12-27T23:52:52+00:00
+FETCHED: 2026-12-28T17:14:17+00:00
 TITLE: River Page - Williams Fork | The Blue Quill Angler
 
 Skip to content
@@ -42,11 +42,11 @@ ON THE WATER
 Current fishing report
 
 Report updated
-December 26, 2026
+December 27, 2026
 
-The Williams Fork below Williams Fork Reservoir is showing some improvement compared with earlier in December, with secondary telemetry near 50 cfs on December 26. This is approximately 62% of the seasonal median and higher than the 27 cfs reported by Pat Dorsey on December 8, but sustained habitat recovery has not been confirmed. We continue to recommend giving this fishery a voluntary rest, consistent with Pat's conservation guidance. Milder air temperatures do not necessarily restore winter holding water. Choose another suitable tailwater until sufficient connected habitat is independently confirmed. Monitor the gauge below the reservoir and leave isolated refuge pools, concentrated trout and spawning gravel undisturbed. Once recovery is established, reassess winter fishing opportunities.
+There is a little good news on the Williams Fork below Williams Fork Reservoir. Recent flow readings are holding near 50 cfs, up from the very low releases we saw earlier in December. Unfortunately, that is still only about 60 percent of normal for this time of year. The higher flow is a step in the right direction, but we don't have enough evidence that the trout have regained the winter habitat they need. We are continuing to ask anglers to leave this stretch alone for now. Cold water, ice and limited cover can make a few open pools especially important to the fish. The warmer weather forecast for the week is not the same as a sustained increase in the reservoir release. Let's give these trout time to recover.
 Fishing tips
-Continue voluntary rest; monitor USGS 09038500 and verify habitat recovery.
+Voluntary rest remains our recommendation. Follow the gauge immediately below Williams Fork Reservoir (USGS 09038500), not the Parshall gauge. Wait for sustained improvement and adequate open water.
 
 FROM OUR HEAD GUIDE
 
@@ -76,7 +76,7 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 Williams Fork — Below Williams Fork Reservoir
-USGS • Updated Dec 27, 3:45 PM
+USGS • Updated Dec 28, 9:45 AM
 CURRENT FLOW
 50
 CFS
@@ -91,31 +91,31 @@ Recent readings
 Historical average
 CFS
 95
-72
+73
 50
-Dec 22
+Dec 23
 Dec 25
-Dec 27
+Dec 28
 5-Day Weather Outlook
-Sun, Dec 27
-☁️
-31° / 10°
-Forecast outlook
 Mon, Dec 28
 ☁️
-36° / 10°
+33° / 4°
 Forecast outlook
 Tue, Dec 29
 ☁️
-27° / 7°
+37° / 15°
 Forecast outlook
 Wed, Dec 30
 ☁️
-28° / 3°
+27° / 3°
 Forecast outlook
 Thu, Dec 31
 ☁️
-31° / 10°
+32° / 9°
+Forecast outlook
+Fri, Jan 1
+☁️
+34° / 13°
 Forecast outlook
 
 BUILD YOUR FLY BOX

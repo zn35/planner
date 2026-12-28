@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-11-mile-canyon
-FETCHED: 2026-12-27T23:51:18+00:00
+FETCHED: 2026-12-28T17:12:45+00:00
 TITLE: River Page - 11 Mile Canyon | The Blue Quill Angler
 
 Skip to content
@@ -42,11 +42,11 @@ ON THE WATER
 Current fishing report
 
 Report updated
-December 26, 2026
+December 27, 2026
 
-Eleven Mile Canyon has comparatively steady reported winter releases near 80–82 cfs, including a December 24 reservoir outflow report of 81.7 cfs. Pat Dorsey's December 8 report and more recent local reports identify the upper mile below the dam as the primary open-water area, with frozen lower sections. Verify present ice coverage, canyon road conditions and sufficient connected habitat before traveling. Do not concentrate fishing pressure in the few remaining refuge pools. Where safe and appropriate, work deeper runs and sheltered seams with small midge larvae or pupae, using sparse emergers if fish are visibly feeding higher. Avoid shelf ice and spawning gravel. Use sufficient tippet strength to land fish promptly and keep them submerged during release.
+Eleven Mile Canyon continues to have one of the more dependable flows in the area, with about 80 cfs reported near Lake George on December 27. That has changed very little over the past week. Much of the lower canyon has been iced over, so the upper canyon below the dam is most likely to have running water. Even there, look for enough open river to spread fishing pressure out. Small midge patterns and careful drifts through deeper channels are the best place to start. The forecast calls for several dry days, but the canyon road and rocks in shaded areas can stay slick long after a sunny afternoon. If the fish are refusing your flies, try a smaller size and adjust your depth before changing everything.
 Fishing tips
-Check upper canyon access and connected habitat; try Mercury Black Beauty, Top Secret Midge or RS2 #20–24.
+Check canyon road conditions and ice before driving in. Try Mercury Black Beauty #20–22, Top Secret Midge #22–24 and a small RS2. Leave crowded pools and spawning gravel alone.
 
 FROM OUR HEAD GUIDE
 
@@ -76,7 +76,7 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — 11 Mile Canyon
-Colorado DWR • Updated Dec 27, 3:00 PM
+Colorado DWR • Updated Dec 28, 8:00 AM
 CURRENT FLOW
 81
 CFS
@@ -93,29 +93,29 @@ CFS
 81
 81
 80
-Dec 22
+Dec 23
 Dec 25
-Dec 27
+Dec 28
 5-Day Weather Outlook
-Sun, Dec 27
-☀️
-40° / 4°
-Forecast outlook
 Mon, Dec 28
 ☁️
-38° / 9°
+41° / 10°
 Forecast outlook
 Tue, Dec 29
 ☁️
-29° / 9°
+40° / 9°
 Forecast outlook
 Wed, Dec 30
 ☁️
-35° / 5°
+34° / 6°
 Forecast outlook
 Thu, Dec 31
 ☁️
 35° / 14°
+Forecast outlook
+Fri, Jan 1
+☁️
+36° / 15°
 Forecast outlook
 
 BUILD YOUR FLY BOX
@@ -207,4 +207,4 @@ Copyright © 2026 The Blue Quill Angler.
 Site by Capital Commerce
 
 Country
-United States (USD $)
+Canada (USD $)

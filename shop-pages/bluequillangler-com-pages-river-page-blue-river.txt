@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-blue-river
-FETCHED: 2026-12-27T23:51:37+00:00
+FETCHED: 2026-12-28T17:13:03+00:00
 TITLE: River Page - Blue River | The Blue Quill Angler
 
 Skip to content
@@ -42,11 +42,11 @@ ON THE WATER
 Current fishing report
 
 Report updated
-December 26, 2026
+December 27, 2026
 
-The Blue River tailwaters continue to offer contrasting winter conditions. Recent discharge below Dillon remains near 59 cfs, while secondary telemetry below Green Mountain reported 107 cfs on December 26, approximately 43% of the seasonal median. Favor suitable connected holding water in Silverthorne rather than pressuring fish concentrated in restricted lower Blue reaches. Pat Dorsey's December 8 report recommends small winter patterns and slower, deeper holding water. In suitable areas, try a mysis shrimp or midge larva with a sparse emerger, adjusting weight carefully to the current. Avoid redds and minimize handling. Light mountain snow is possible this weekend, so check road conditions, current releases and actual river access before departing.
+The Blue below Dillon Dam is holding near 59 cfs, with water temperatures around 37°F on December 27. Fishing through Silverthorne remains an option, but the low, clear water makes it easy to spook trout. The lower Blue below Green Mountain Reservoir is around 104 cfs, well below its usual winter level, so give crowded or shallow stretches there a rest. A small mysis shrimp is worth trying close to Dillon Dam, while midges make up much of the winter menu. The best chance of finding active fish is usually during the warmer middle of the day. With some light mountain snow possible and icy banks likely, take your time getting to the water. Find a stretch with room to spread out rather than repeatedly working a single pool.
 Fishing tips
-Silverthorne: mysis #16–20, Mercury Black Beauty #20–22, RS2 #20–24. Rest restricted lower Blue habitat.
+Silverthorne: start with Mayer's Mysis Shrimp #16–18 or Mercury Blood Midge #18–22, followed by a Top Secret Midge #20–24. Use just enough weight and a quiet approach.
 
 FROM OUR HEAD GUIDE
 
@@ -76,12 +76,12 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 Blue River — Below Dillon
-USGS • Updated Dec 27, 4:15 PM
+USGS • Updated Dec 28, 9:15 AM
 CURRENT FLOW
 59
 CFS
 HISTORICAL REF.
-85
+84
 Historical average
 WATER TEMP
 37°
@@ -93,37 +93,37 @@ CFS
 85
 72
 59
-Dec 22
+Dec 23
 Dec 25
-Dec 27
+Dec 28
 5-Day Weather Outlook
-Sun, Dec 27
-🌤️
-33° / 6°
-Forecast outlook
 Mon, Dec 28
 ☁️
-35° / 8°
+32° / 3°
 Forecast outlook
 Tue, Dec 29
 ☁️
-34° / 6°
+40° / 16°
 Forecast outlook
 Wed, Dec 30
-🌡️
-38° / 4°
+☁️
+37° / 5°
 Forecast outlook
 Thu, Dec 31
 ☁️
-39° / 15°
+38° / 15°
+Forecast outlook
+Fri, Jan 1
+☁️
+43° / 18°
 Forecast outlook
 Blue River — Below Green Mountain Reservoir
-USGS • Updated Dec 27, 4:00 PM
+USGS • Updated Dec 28, 9:00 AM
 CURRENT FLOW
 105
 CFS
 HISTORICAL REF.
-272
+274
 Historical average
 WATER TEMP
 --
@@ -132,32 +132,32 @@ Fahrenheit
 Recent readings
 Historical average
 CFS
-282
-187
+275
+184
 93
-Dec 22
+Dec 23
 Dec 25
-Dec 27
+Dec 28
 5-Day Weather Outlook
-Sun, Dec 27
-☁️
-34° / 13°
-Forecast outlook
 Mon, Dec 28
 ☁️
-37° / 12°
+35° / 7°
 Forecast outlook
 Tue, Dec 29
 ☁️
-34° / 17°
+40° / 18°
 Forecast outlook
 Wed, Dec 30
 ☁️
-37° / 15°
+37° / 14°
 Forecast outlook
 Thu, Dec 31
 ☁️
-39° / 21°
+38° / 19°
+Forecast outlook
+Fri, Jan 1
+☁️
+40° / 22°
 Forecast outlook
 
 BUILD YOUR FLY BOX
