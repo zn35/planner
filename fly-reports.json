@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "rivers": {
   "deckers": [
    {
@@ -203,50 +203,39 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "url": "https://bluequillangler.com/pages/river-page-deckers",
     "water": null,
-    "conditions": "About 100 cfs near Trumbull on the morning of Dec 26, in line with recent releases. Milder midday weather but shaded banks and roadside approaches can be icy. Delicate nymph rig in deeper runs and soft seams: midge larvae and pupae, small adults if fish rise; avoid shelf ice, spawning gravel and pools of concentrated trout. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "Trumbull gauge about 88 cfs on Dec 27, down from about 100 the day before and below the usual 128 cfs. Look for trout where current slows over enough depth. Midges are the main focus: small larva near the bottom, pupa higher if fish feed up; fish late morning to early afternoon with light weight. Other flies from Pat Dorsey's Dec 8 guide report.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "sporadic hatches through the day"
-     },
-     {
-      "bug": "BWOs",
-      "role": "also",
-      "note": "sparse emergers"
+      "note": "larva near bottom, pupa higher"
      }
     ],
     "flies": [
      {
       "type": "Nymph",
-      "pattern": "Mercury Black Beauty",
-      "size": "#20–22",
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "RS2",
-      "size": "#20–24",
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Juju Baetis",
+      "pattern": "Mercury Blood Midge",
       "size": "#20–22",
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Top Secret Midge",
-      "size": "#20–22",
+      "size": "#20–24",
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Manhattan Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
       "size": "#20–22",
       "color": null
      },
@@ -278,12 +267,6 @@
       "type": "Nymph",
       "pattern": "Red Larva",
       "size": "#20–22",
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Mercury Blood Midge",
-      "size": "#20",
       "color": null
      },
      {
@@ -1151,45 +1134,39 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "url": "https://bluequillangler.com/pages/river-page-blue-river",
-    "water": null,
-    "conditions": "Below Dillon near 59 cfs; below Green Mountain 107 cfs on Dec 26, about 43% of median, so rest the restricted lower Blue. In Silverthorne fish slower, deeper water with a mysis or midge larva and sparse emerger. Light snow possible this weekend; check roads and releases. Avoid redds. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "water": "about 37°F below Dillon",
+    "conditions": "Below Dillon Dam near 59 cfs on Dec 27; low, clear water spooks trout through Silverthorne. Lower Blue below Green Mountain about 104 cfs, well below normal, so rest crowded or shallow stretches. Small mysis near the dam, midges otherwise; best in the warmer middle of the day. Light snow possible and icy banks. Other flies from Pat Dorsey's Dec 8 guide report.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "sporadic hatches through the day"
+      "note": "much of the winter menu"
      },
      {
       "bug": "Mysis",
       "role": "secondary",
-      "note": "Silverthorne"
+      "note": "close to Dillon Dam"
      }
     ],
     "flies": [
      {
       "type": "Nymph",
-      "pattern": "Mercury Black Beauty",
-      "size": "#20–22",
+      "pattern": "Mayer's Mysis Shrimp",
+      "size": "#16–18",
       "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "RS2",
-      "size": "#20–24",
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Mysis imitation",
-      "size": "#16–20",
+      "pattern": "Mercury Blood Midge",
+      "size": "#18–22",
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Top Secret Midge",
-      "size": "#20–22",
+      "size": "#20–24",
       "color": null
      },
      {
@@ -1226,12 +1203,6 @@
       "type": "Nymph",
       "pattern": "Red Larva",
       "size": "#20–22",
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Mercury Blood Midge",
-      "size": "#20",
       "color": null
      },
      {
@@ -1405,10 +1376,10 @@
    },
    {
     "shop": "Sunrise Anglers",
-    "date": "2026-12-16",
+    "date": "2026-12-28",
     "url": "https://fishingreports.orvis.com/west/colorado/boulder-creek",
     "water": "38°F",
-    "conditions": "Entering winter; the canyon will start to freeze, so pick sunny days. Middle stem at minimum flow with midges the norm until February; small browns rise, so slow down and hit your target. South Boulder below Gross Dam has ideal flows but an icy trail; midges, Baetis and Mysis at Walker. Nymph rig, dries with droppers in pockets, high-stick tight holes. Via the Orvis report page.",
+    "conditions": "Winter conditions with the canyon freezing up; pick sunny days. Middle stem at minimum flow with midges the norm until February; small browns rise, so slow down and hit your target. South Boulder below Gross Dam has ideal flows but an icy trail; midges, Baetis and Mysis at Walker. Nymph rig, dries with droppers in pockets, high-stick tight holes. Via the Orvis report page.",
     "hatches": [
      {
       "bug": "Midges",
@@ -1881,23 +1852,24 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "url": "https://bluequillangler.com/pages/river-page-cheesman-canyon-1",
     "water": null,
-    "conditions": "About 94 cfs below the dam on Dec 25, down from 105 cfs on Dec 8; verify the dam release before hiking in. Shaded parts of the Gill Trail may be slick after snow and freezing nights. Small midge larvae near the bottom in deeper troughs and seams, a sparse pupa higher if fish feed; avoid spawning gravel. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "Flow below Cheesman Dam dropped from about 94 to about 75 cfs late Dec 26 into the 27th, leaving fewer holding spots; expect clear water and shy fish. Fish deeper runs and quiet water beside the main current with small midge larvae, then a pupa as fish move up. Light indicator, adjust depth first. Gill Trail and shaded rocks may be icy; avoid spawning gravel. Other flies from Pat Dorsey's Dec 8 guide report.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "sporadic hatches"
-     },
-     {
-      "bug": "BWOs",
-      "role": "also",
-      "note": "sparse"
+      "note": "larvae before the hatch, pupae as fish move up"
      }
     ],
     "flies": [
+     {
+      "type": "Nymph",
+      "pattern": "Mercury Blood Midge",
+      "size": "#20–22",
+      "color": null
+     },
      {
       "type": "Nymph",
       "pattern": "Mercury Black Beauty",
@@ -1906,25 +1878,19 @@
      },
      {
       "type": "Nymph",
-      "pattern": "RS2",
+      "pattern": "Top Secret Midge",
       "size": "#20–24",
       "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Juju Baetis",
-      "size": "#20–22",
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Top Secret Midge",
-      "size": "#20–22",
-      "color": null
-     },
-     {
-      "type": "Nymph",
       "pattern": "Manhattan Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
       "size": "#20–22",
       "color": null
      },
@@ -1950,12 +1916,6 @@
       "type": "Nymph",
       "pattern": "Red Larva",
       "size": "#20–22",
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Mercury Blood Midge",
-      "size": "#20",
       "color": null
      },
      {
@@ -2094,20 +2054,15 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "url": "https://bluequillangler.com/pages/river-page-11-mile-canyon",
     "water": null,
-    "conditions": "Steady releases near 80–82 cfs (81.7 cfs on Dec 24). Only the upper mile below the dam is open; lower sections are frozen, so check ice, the canyon road and connected habitat and don't crowd the few refuge pools. Small midge larvae or pupae in deeper runs and sheltered seams, sparse emergers if fish feed higher. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "About 80 cfs near Lake George on Dec 27, little changed over the past week. Much of the lower canyon is iced over, so the upper canyon below the dam has the running water; spread out. Small midges with careful drifts through deeper channels; go smaller or adjust depth if refused. Check canyon road and ice; leave crowded pools and spawning gravel alone. Other flies from Pat Dorsey's Dec 8 guide report.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "sporadic hatches through the day"
-     },
-     {
-      "bug": "BWOs",
-      "role": "also",
-      "note": "sparse emergers"
+      "note": "small patterns in deeper channels"
      }
     ],
     "flies": [
@@ -2119,25 +2074,25 @@
      },
      {
       "type": "Nymph",
-      "pattern": "RS2",
-      "size": "#20–24",
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Juju Baetis",
-      "size": "#20–22",
-      "color": null
-     },
-     {
-      "type": "Nymph",
       "pattern": "Top Secret Midge",
-      "size": "#20–22",
+      "size": "#22–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": null,
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Manhattan Midge",
+      "size": "#20–22",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Juju Baetis",
       "size": "#20–22",
       "color": null
      },
@@ -2520,33 +2475,34 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "url": "https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream",
     "water": null,
-    "conditions": "Near 74 cfs on Dec 25, a low winter flow; check releases and South Park wind before going. Target resident trout in deeper bends, undercut banks and soft seams with a small midge larva and sparse emerger; avoid spawning fish and redds and obey posted CPW restrictions. Other flies from Pat Dorsey's Dec 8 guide report.",
+    "conditions": "Holding around 77–81 cfs on Dec 27; shallow flats offer little cover, so work deeper bends and slower runs. Short midday window, especially if the wind settles. Midges are most of the diet: small larva with a sparse pupa, low casts. Check South Park winds; leave spawning fish and redds alone. Other flies from Pat Dorsey's Dec 8 guide report.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "sporadic hatches through the day"
-     },
-     {
-      "bug": "BWOs",
-      "role": "also",
-      "note": "sparse"
+      "note": "short midday window"
      }
     ],
     "flies": [
      {
       "type": "Nymph",
-      "pattern": "Mercury Black Beauty",
+      "pattern": "Mercury Blood Midge",
       "size": "#20–22",
       "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "RS2",
+      "pattern": "Top Secret Midge",
       "size": "#20–24",
+      "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "RS2",
+      "size": null,
       "color": null
      },
      {
@@ -2583,12 +2539,6 @@
       "type": "Nymph",
       "pattern": "Red Larva",
       "size": "#20–22",
-      "color": null
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Mercury Blood Midge",
-      "size": "#20",
       "color": null
      },
      {
@@ -2744,10 +2694,10 @@
    },
    {
     "shop": "Blue Quill Angler",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "url": "https://bluequillangler.com/pages/river-page-williams-fork",
     "water": null,
-    "conditions": "Near 50 cfs below the reservoir on Dec 26, about 62% of median and up from 27 cfs on Dec 8, but habitat recovery isn't confirmed. Keep giving it a voluntary rest and choose another tailwater; watch USGS 09038500 and leave refuge pools and spawning gravel alone. No current fly recommendation; flies are from Pat Dorsey's Dec 8 report.",
+    "conditions": "Near 50 cfs below the reservoir, up from very low early-December releases but only about 60% of normal, with no evidence trout have regained winter habitat. The shop still asks for a voluntary rest; follow USGS 09038500 (not the Parshall gauge) and wait for sustained improvement. No current fly recommendation; flies are from Pat Dorsey's Dec 8 report.",
     "hatches": [
      {
       "bug": "Midges",
@@ -2982,10 +2932,10 @@
    },
    {
     "shop": "Sunrise Anglers",
-    "date": "2026-12-16",
+    "date": "2026-12-28",
     "url": "https://fishingreports.orvis.com/west/colorado/big-thompson",
     "water": "38°F",
-    "conditions": "Adams Tunnel back up to about 550 cfs. Below Lake Estes: midges, Baetis and dead eggs; odd Baetis hatch, more midges. Browns done spawning. Best sunrise to 2 pm: double dries on long leaders in big slicks, or indicator nymph. Tailrace below Estes Dam holds the most fish but is crowded. Via the Orvis report page.",
+    "conditions": "Adams Tunnel back up to about 550 cfs. Below Lake Estes: midges, dead eggs, small scuds and soft hackles, an odd Baetis hatch and more midges. Browns done spawning. Best sunrise to 2 pm: double dries on long leaders in larger slicks, or indicator nymph. Tailrace below Estes Dam holds the most fish but is crowded. Via the Orvis report page.",
     "hatches": [
      {
       "bug": "Midges",
@@ -3001,6 +2951,11 @@
       "bug": "Eggs",
       "role": "also",
       "note": "dead eggs"
+     },
+     {
+      "bug": "Scuds & sow bugs",
+      "role": "also",
+      "note": "small scuds"
      }
     ],
     "flies": [
@@ -3381,5 +3336,5 @@
    }
   ]
  },
- "checked": "2026-12-28T09:47:35-07:00"
+ "checked": "2026-12-28T13:48:01-07:00"
 }
