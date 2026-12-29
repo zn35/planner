@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-deckers
-FETCHED: 2026-12-29T17:10:06+00:00
+FETCHED: 2026-12-29T21:03:39+00:00
 TITLE: River Page - Deckers | The Blue Quill Angler
 
 Skip to content
@@ -74,9 +74,9 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — Deckers
-USGS • Updated Dec 29, 9:45 AM
+USGS • Updated Dec 29, 1:45 PM
 CURRENT FLOW
-64
+67
 CFS
 HISTORICAL REF.
 118
@@ -92,20 +92,20 @@ CFS
 97
 63
 Dec 24
-Dec 26
+Dec 27
 Dec 29
 5-Day Weather Outlook
 Tue, Dec 29
 ☁️
-54° / 30°
+53° / 30°
 Forecast outlook
 Wed, Dec 30
 ☁️
-53° / 30°
+55° / 30°
 Forecast outlook
 Thu, Dec 31
 ☁️
-51° / 31°
+50° / 33°
 Forecast outlook
 Fri, Jan 1
 ☁️
