@@ -4,15 +4,15 @@
   "deckers": [
    {
     "shop": "Flies & Lies",
-    "date": "2026-12-17",
+    "date": "2026-12-29",
     "url": "https://www.flies-n-lies.com/fishing-report",
     "water": null,
-    "conditions": "90 cfs below Cheesman Dam and at Trumbull, water clear. A midge game: fish deeper runs, slow seams and pockets, best from about 10 am and in sunny spots. Red, tan and black midges best; lead with a small Perdigon, leech or scud and trail a small midge or emerger, with occasional dry fly chances when midges hatch.",
+    "conditions": "55 cfs below Cheesman Dam and 65 cfs at Trumbull, water clear. Midges are the main food; red best, then tan and black. Fish small, subtle rigs with clean drifts through deeper runs, soft seams, slow riffles and pools; best window is the warmest part of the day, with midday midge dry fly chances on warmer days in Cheesman Canyon and along Y-Camp Road.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "red, tan and black; best from about 10 am"
+      "note": "red, then tan and black; midday on warmer days"
      }
     ],
     "flies": [
@@ -30,21 +30,21 @@
      },
      {
       "type": "Nymph",
-      "pattern": "UV Scud",
-      "size": "#16",
-      "color": "olive"
+      "pattern": "Walt's Worm",
+      "size": "#16–20",
+      "color": "tan"
      },
      {
       "type": "Nymph",
-      "pattern": "Mini Leech",
-      "size": "#16",
-      "color": "brown"
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Black Beauty",
-      "size": "#20–24",
+      "pattern": "Pure Midge",
+      "size": "#20–22",
       "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jujubee Midge",
+      "size": "#20–22",
+      "color": "olive"
      },
      {
       "type": "Nymph",
@@ -54,27 +54,21 @@
      },
      {
       "type": "Nymph",
-      "pattern": "UV Midge",
+      "pattern": "Top Secret Midge",
       "size": "#22–24",
-      "color": "brown"
+      "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Disco Midge",
-      "size": "#22",
+      "pattern": "Mercury Midge",
+      "size": "#20–22",
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Bling Midge",
       "size": "#22–24",
-      "color": "tan or grey"
-     },
-     {
-      "type": "Dry",
-      "pattern": "Fore and Aft",
-      "size": "#22–24",
-      "color": null
+      "color": "tan or black"
      },
      {
       "type": "Dry",
@@ -87,6 +81,12 @@
       "pattern": "Mole Fly",
       "size": "#22–24",
       "color": "brown"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#22–26",
+      "color": null
      },
      {
       "type": "Streamer",
@@ -1748,15 +1748,15 @@
    },
    {
     "shop": "Flies & Lies",
-    "date": "2026-12-17",
+    "date": "2026-12-29",
     "url": "https://www.flies-n-lies.com/fishing-report",
     "water": null,
-    "conditions": "Combined Deckers / Cheesman report. 90 cfs below Cheesman Dam and at Trumbull, water clear. A midge game: fish deeper runs, slow seams and pockets, best from about 10 am and in sunny spots. Red, tan and black midges best; lead with a small Perdigon, leech or scud and trail a small midge or emerger, with occasional dry fly chances when midges hatch.",
+    "conditions": "Combined Deckers / Cheesman report. 55 cfs below Cheesman Dam and 65 cfs at Trumbull, water clear. Midges are the main food; red best, then tan and black. Fish small, subtle rigs with clean drifts through deeper runs, soft seams, slow riffles and pools; best window is the warmest part of the day, with midday midge dry fly chances on warmer days in Cheesman Canyon and along Y-Camp Road.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
-      "note": "red, tan and black; best from about 10 am"
+      "note": "red, then tan and black; midday on warmer days"
      }
     ],
     "flies": [
@@ -1774,21 +1774,21 @@
      },
      {
       "type": "Nymph",
-      "pattern": "UV Scud",
-      "size": "#16",
-      "color": "olive"
+      "pattern": "Walt's Worm",
+      "size": "#16–20",
+      "color": "tan"
      },
      {
       "type": "Nymph",
-      "pattern": "Mini Leech",
-      "size": "#16",
-      "color": "brown"
-     },
-     {
-      "type": "Nymph",
-      "pattern": "Black Beauty",
-      "size": "#20–24",
+      "pattern": "Pure Midge",
+      "size": "#20–22",
       "color": null
+     },
+     {
+      "type": "Nymph",
+      "pattern": "Jujubee Midge",
+      "size": "#20–22",
+      "color": "olive"
      },
      {
       "type": "Nymph",
@@ -1798,27 +1798,21 @@
      },
      {
       "type": "Nymph",
-      "pattern": "UV Midge",
+      "pattern": "Top Secret Midge",
       "size": "#22–24",
-      "color": "brown"
+      "color": null
      },
      {
       "type": "Nymph",
-      "pattern": "Disco Midge",
-      "size": "#22",
+      "pattern": "Mercury Midge",
+      "size": "#20–22",
       "color": null
      },
      {
       "type": "Nymph",
       "pattern": "Bling Midge",
       "size": "#22–24",
-      "color": "tan or grey"
-     },
-     {
-      "type": "Dry",
-      "pattern": "Fore and Aft",
-      "size": "#22–24",
-      "color": null
+      "color": "tan or black"
      },
      {
       "type": "Dry",
@@ -1831,6 +1825,12 @@
       "pattern": "Mole Fly",
       "size": "#22–24",
       "color": "brown"
+     },
+     {
+      "type": "Dry",
+      "pattern": "Parachute Adams",
+      "size": "#22–26",
+      "color": null
      },
      {
       "type": "Streamer",
@@ -3321,5 +3321,5 @@
    }
   ]
  },
- "checked": "2026-12-29T09:47:33-07:00"
+ "checked": "2026-12-29T13:47:29-07:00"
 }
