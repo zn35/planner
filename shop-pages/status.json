@@ -1,104 +1,121 @@
 {
  "https://anglerscovey.com/fishing-locations/arkansas-river-pueblo": {
-  "ok": false,
-  "fetched": "2026-12-30T21:00:59+00:00",
+  "ok": true,
+  "fetched": "2026-12-30T23:53:22+00:00",
   "file": "anglerscovey-com-fishing-locations-arkansas-river-pueblo.txt",
-  "chars": 0,
-  "dates": [],
-  "error": "page did not load (title: 'One moment, please...', 51 chars)",
-  "last_ok": "2026-12-30T17:05:22+00:00"
+  "chars": 6471,
+  "dates": [
+   "12/26/2026",
+   "11/17/2026",
+   "11/17/2026"
+  ],
+  "error": null,
+  "last_ok": "2026-12-30T23:53:22+00:00"
  },
  "https://anglerscovey.com/fishing-locations/south-platte-river-cheesman-canyon/": {
-  "ok": false,
-  "fetched": "2026-12-30T21:01:41+00:00",
+  "ok": true,
+  "fetched": "2026-12-30T23:53:26+00:00",
   "file": "anglerscovey-com-fishing-locations-south-platte-river-cheesman-canyon.txt",
-  "chars": 0,
-  "dates": [],
-  "error": "page did not load (title: 'One moment, please...', 51 chars)",
-  "last_ok": "2026-12-30T17:05:29+00:00"
+  "chars": 7804,
+  "dates": [
+   "12/26/2026",
+   "10/25/2026",
+   "10/24/2026"
+  ],
+  "error": null,
+  "last_ok": "2026-12-30T23:53:26+00:00"
  },
  "https://anglerscovey.com/fishing-locations/south-platte-river-deckers/": {
-  "ok": false,
-  "fetched": "2026-12-30T21:02:23+00:00",
+  "ok": true,
+  "fetched": "2026-12-30T23:53:29+00:00",
   "file": "anglerscovey-com-fishing-locations-south-platte-river-deckers.txt",
-  "chars": 0,
-  "dates": [],
-  "error": "page did not load (title: 'One moment, please...', 51 chars)",
-  "last_ok": "2026-12-30T17:05:32+00:00"
+  "chars": 7024,
+  "dates": [
+   "12/26/2026",
+   "10/30/2026"
+  ],
+  "error": null,
+  "last_ok": "2026-12-30T23:53:29+00:00"
  },
  "https://anglerscovey.com/fishing-locations/south-platte-river-dream-stream/": {
-  "ok": false,
-  "fetched": "2026-12-30T21:03:05+00:00",
+  "ok": true,
+  "fetched": "2026-12-30T23:53:33+00:00",
   "file": "anglerscovey-com-fishing-locations-south-platte-river-dream-stream.txt",
-  "chars": 0,
-  "dates": [],
-  "error": "page did not load (title: 'One moment, please...', 51 chars)",
-  "last_ok": "2026-12-30T17:05:36+00:00"
+  "chars": 6162,
+  "dates": [
+   "12/26/2026",
+   "10/23/2026"
+  ],
+  "error": null,
+  "last_ok": "2026-12-30T23:53:33+00:00"
  },
  "https://anglerscovey.com/fishing-locations/south-platte-river-elevenmile-canyon/": {
-  "ok": false,
-  "fetched": "2026-12-30T21:03:47+00:00",
+  "ok": true,
+  "fetched": "2026-12-30T23:53:36+00:00",
   "file": "anglerscovey-com-fishing-locations-south-platte-river-elevenmile-canyon.txt",
-  "chars": 0,
-  "dates": [],
-  "error": "page did not load (title: 'One moment, please...', 51 chars)",
-  "last_ok": "2026-12-30T17:05:39+00:00"
+  "chars": 7530,
+  "dates": [
+   "12/26/2026",
+   "10-17-2026"
+  ],
+  "error": null,
+  "last_ok": "2026-12-30T23:53:36+00:00"
  },
  "https://bluequillangler.com/pages/river-page-11-mile-canyon": {
   "ok": true,
-  "fetched": "2026-12-30T21:04:30+00:00",
+  "fetched": "2026-12-30T23:53:41+00:00",
   "file": "bluequillangler-com-pages-river-page-11-mile-canyon.txt",
-  "chars": 7182,
+  "chars": 7181,
   "dates": [
    "December 27, 2026",
    "December 8, 2026",
    "December 8, 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:04:30+00:00"
+  "last_ok": "2026-12-30T23:53:41+00:00"
  },
  "https://bluequillangler.com/pages/river-page-blue-river": {
   "ok": true,
-  "fetched": "2026-12-30T21:04:48+00:00",
+  "fetched": "2026-12-30T23:53:59+00:00",
   "file": "bluequillangler-com-pages-river-page-blue-river.txt",
-  "chars": 7666,
+  "chars": 7667,
   "dates": [
    "December 27, 2026",
    "December 8, 2026",
    "December 8, 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:04:48+00:00"
+  "last_ok": "2026-12-30T23:53:59+00:00"
  },
  "https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream": {
   "ok": true,
-  "fetched": "2026-12-30T21:05:06+00:00",
+  "fetched": "2026-12-30T23:54:17+00:00",
   "file": "bluequillangler-com-pages-river-page-charlie-meyers-swa-dream-stream.txt",
-  "chars": 7337,
+  "chars": 7336,
   "dates": [
    "December 27, 2026",
    "December 8, 2026",
    "December 8, 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:05:06+00:00"
+  "last_ok": "2026-12-30T23:54:17+00:00"
  },
  "https://bluequillangler.com/pages/river-page-cheesman-canyon-1": {
   "ok": true,
-  "fetched": "2026-12-30T21:05:24+00:00",
+  "fetched": "2026-12-30T23:54:36+00:00",
   "file": "bluequillangler-com-pages-river-page-cheesman-canyon-1.txt",
-  "chars": 7655,
+  "chars": 7654,
   "dates": [
    "December 27, 2026",
    "December 8, 2026",
    "December 8, 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:05:24+00:00"
+  "last_ok": "2026-12-30T23:54:36+00:00"
  },
  "https://bluequillangler.com/pages/river-page-deckers": {
   "ok": true,
-  "fetched": "2026-12-30T21:05:42+00:00",
+  "fetched": "2026-12-30T23:54:54+00:00",
   "file": "bluequillangler-com-pages-river-page-deckers.txt",
   "chars": 6868,
   "dates": [
@@ -107,11 +124,11 @@
    "December 8, 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:05:42+00:00"
+  "last_ok": "2026-12-30T23:54:54+00:00"
  },
  "https://bluequillangler.com/pages/river-page-williams-fork": {
   "ok": true,
-  "fetched": "2026-12-30T21:06:01+00:00",
+  "fetched": "2026-12-30T23:55:12+00:00",
   "file": "bluequillangler-com-pages-river-page-williams-fork.txt",
   "chars": 6986,
   "dates": [
@@ -120,11 +137,11 @@
    "December 8, 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:06:01+00:00"
+  "last_ok": "2026-12-30T23:55:12+00:00"
  },
  "https://fishcolorado.com/pages/williams-fork-river": {
   "ok": true,
-  "fetched": "2026-12-30T21:06:19+00:00",
+  "fetched": "2026-12-30T23:55:30+00:00",
   "file": "fishcolorado-com-pages-williams-fork-river.txt",
   "chars": 3121,
   "dates": [
@@ -134,11 +151,11 @@
    "Dec 14, 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:06:19+00:00"
+  "last_ok": "2026-12-30T23:55:30+00:00"
  },
  "https://fishingreports.orvis.com/west/colorado/big-thompson": {
   "ok": true,
-  "fetched": "2026-12-30T21:06:26+00:00",
+  "fetched": "2026-12-30T23:55:39+00:00",
   "file": "fishingreports-orvis-com-west-colorado-big-thompson.txt",
   "chars": 3612,
   "dates": [
@@ -147,11 +164,11 @@
    "12/28/26"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:06:26+00:00"
+  "last_ok": "2026-12-30T23:55:39+00:00"
  },
  "https://fishingreports.orvis.com/west/colorado/blue-river": {
   "ok": true,
-  "fetched": "2026-12-30T21:06:51+00:00",
+  "fetched": "2026-12-30T23:55:44+00:00",
   "file": "fishingreports-orvis-com-west-colorado-blue-river.txt",
   "chars": 3701,
   "dates": [
@@ -160,11 +177,11 @@
    "12/28/26"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:06:51+00:00"
+  "last_ok": "2026-12-30T23:55:44+00:00"
  },
  "https://fishingreports.orvis.com/west/colorado/boulder-creek": {
   "ok": true,
-  "fetched": "2026-12-30T21:06:55+00:00",
+  "fetched": "2026-12-30T23:55:48+00:00",
   "file": "fishingreports-orvis-com-west-colorado-boulder-creek.txt",
   "chars": 4749,
   "dates": [
@@ -173,11 +190,11 @@
    "12/29/26"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:06:55+00:00"
+  "last_ok": "2026-12-30T23:55:48+00:00"
  },
  "https://fishingreports.orvis.com/west/colorado/south-platte-river-11-mile-canyon": {
   "ok": true,
-  "fetched": "2026-12-30T21:07:00+00:00",
+  "fetched": "2026-12-30T23:55:52+00:00",
   "file": "fishingreports-orvis-com-west-colorado-south-platte-river-11-mile-canyon.txt",
   "chars": 2875,
   "dates": [
@@ -186,22 +203,22 @@
    "12/23/26"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:07:00+00:00"
+  "last_ok": "2026-12-30T23:55:52+00:00"
  },
  "https://frontrangeanglers.com/pages/big-thompson-river": {
   "ok": true,
-  "fetched": "2026-12-30T21:07:04+00:00",
+  "fetched": "2026-12-30T23:55:55+00:00",
   "file": "frontrangeanglers-com-pages-big-thompson-river.txt",
   "chars": 3289,
   "dates": [
    "12-30-2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:07:04+00:00"
+  "last_ok": "2026-12-30T23:55:55+00:00"
  },
  "https://frontrangeanglers.com/pages/blue-river": {
   "ok": false,
-  "fetched": "2026-12-30T21:07:12+00:00",
+  "fetched": "2026-12-30T23:56:13+00:00",
   "file": "frontrangeanglers-com-pages-blue-river.txt",
   "chars": 0,
   "dates": [],
@@ -209,37 +226,37 @@
  },
  "https://frontrangeanglers.com/pages/south-boulder-creek": {
   "ok": true,
-  "fetched": "2026-12-30T21:07:54+00:00",
+  "fetched": "2026-12-30T23:56:56+00:00",
   "file": "frontrangeanglers-com-pages-south-boulder-creek.txt",
   "chars": 3524,
   "dates": [
    "12-30-2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:07:54+00:00"
+  "last_ok": "2026-12-30T23:56:56+00:00"
  },
  "https://rockymtanglers.com/river-reports/big-thompson-river/": {
   "ok": false,
-  "fetched": "2026-12-30T21:08:12+00:00",
+  "fetched": "2026-12-30T23:57:13+00:00",
   "file": "rockymtanglers-com-river-reports-big-thompson-river.txt",
   "chars": 0,
   "dates": [],
-  "error": "page did not load (title: 'Robot Challenge Screen', 184 chars)"
+  "error": "Page.goto: net::ERR_EMPTY_RESPONSE at https://rockymtanglers.com/river-reports/big-thompson-river/\nCall log:\n  - navigating to \"https://rockymtanglers.com/river-reports/big-thompson-river/\", waiting until \"domcontentloaded\"\n"
  },
  "https://stpetes.com/pages/big-thompson-fishing-report": {
   "ok": true,
-  "fetched": "2026-12-30T21:08:16+00:00",
+  "fetched": "2026-12-30T23:57:19+00:00",
   "file": "stpetes-com-pages-big-thompson-fishing-report.txt",
   "chars": 3435,
   "dates": [
    "12/30/2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:08:16+00:00"
+  "last_ok": "2026-12-30T23:57:19+00:00"
  },
  "https://thedriftflyshop.com/category/pueblo-tailwater/": {
   "ok": true,
-  "fetched": "2026-12-30T21:08:25+00:00",
+  "fetched": "2026-12-30T23:57:29+00:00",
   "file": "thedriftflyshop-com-category-pueblo-tailwater.txt",
   "chars": 2078,
   "dates": [
@@ -251,11 +268,11 @@
   "published": "2026-12-23T23:57:02",
   "modified": "2026-12-23T23:57:02",
   "source": "api",
-  "last_ok": "2026-12-30T21:08:25+00:00"
+  "last_ok": "2026-12-30T23:57:29+00:00"
  },
  "https://www.fishcolorado.com/pages/blue-river-silverthorne": {
   "ok": true,
-  "fetched": "2026-12-30T21:08:31+00:00",
+  "fetched": "2026-12-30T23:57:34+00:00",
   "file": "fishcolorado-com-pages-blue-river-silverthorne.txt",
   "chars": 3762,
   "dates": [
@@ -265,61 +282,61 @@
    "Dec 14, 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:08:31+00:00"
+  "last_ok": "2026-12-30T23:57:34+00:00"
  },
  "https://www.flies-n-lies.com/fishing-report": {
   "ok": true,
-  "fetched": "2026-12-30T21:08:38+00:00",
+  "fetched": "2026-12-30T23:57:40+00:00",
   "file": "flies-n-lies-com-fishing-report.txt",
   "chars": 3535,
   "dates": [
    "December 29th, 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:08:38+00:00"
+  "last_ok": "2026-12-30T23:57:40+00:00"
  },
  "https://www.goldenflyshop.com/pages/deckers-south-platte": {
   "ok": true,
-  "fetched": "2026-12-30T21:08:56+00:00",
+  "fetched": "2026-12-30T23:57:46+00:00",
   "file": "goldenflyshop-com-pages-deckers-south-platte.txt",
   "chars": 2372,
   "dates": [
    "Dec 28 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:08:56+00:00"
+  "last_ok": "2026-12-30T23:57:46+00:00"
  },
  "https://www.goldenflyshop.com/pages/south-boulder-creek-fishing-report": {
   "ok": true,
-  "fetched": "2026-12-30T21:09:15+00:00",
+  "fetched": "2026-12-30T23:58:04+00:00",
   "file": "goldenflyshop-com-pages-south-boulder-creek-fishing-report.txt",
   "chars": 2099,
   "dates": [
    "Dec 28 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:09:15+00:00"
+  "last_ok": "2026-12-30T23:58:04+00:00"
  },
  "https://www.goldenflyshop.com/pages/south-platte-dream-stream": {
   "ok": true,
-  "fetched": "2026-12-30T21:09:33+00:00",
+  "fetched": "2026-12-30T23:58:22+00:00",
   "file": "goldenflyshop-com-pages-south-platte-dream-stream.txt",
   "chars": 2347,
   "dates": [
    "Dec 28 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:09:33+00:00"
+  "last_ok": "2026-12-30T23:58:22+00:00"
  },
  "https://www.royalgorgeanglers.com/fishing-reports/arkansas-river-tailwater-report/": {
   "ok": true,
-  "fetched": "2026-12-30T21:09:51+00:00",
+  "fetched": "2026-12-30T23:58:40+00:00",
   "file": "royalgorgeanglers-com-fishing-reports-arkansas-river-tailwater-report.txt",
   "chars": 4698,
   "dates": [
    "December 29th, 2026"
   ],
   "error": null,
-  "last_ok": "2026-12-30T21:09:51+00:00"
+  "last_ok": "2026-12-30T23:58:40+00:00"
  }
 }
