@@ -1366,25 +1366,15 @@
    },
    {
     "shop": "Sunrise Anglers",
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "url": "https://fishingreports.orvis.com/west/colorado/boulder-creek",
     "water": "38°F",
-    "conditions": "Winter conditions with the canyon freezing up; pick sunny days. Middle stem at minimum flow with midges the norm until February; small browns rise, so slow down and hit your target. South Boulder below Gross Dam has ideal flows but an icy trail; midges, Baetis and Mysis at Walker. Nymph rig, dries with droppers in pockets, high-stick tight holes. Via the Orvis report page.",
+    "conditions": "Winter conditions with the canyon freezing up; pick days with sunshine. Middle stem at minimum flow with midges the norm until February; the smaller browns rise in the low water, so slow down and hit your target. South Boulder has an ice-covered trail but is worth the hike; avoid crowding other anglers. Nymph rig, dries with droppers in pockets, high-stick tight holes. Via the Orvis report page.",
     "hatches": [
      {
       "bug": "Midges",
       "role": "main",
       "note": "the norm until February"
-     },
-     {
-      "bug": "BWOs",
-      "role": "secondary",
-      "note": "Baetis at Walker"
-     },
-     {
-      "bug": "Mysis",
-      "role": "also",
-      "note": "at Walker"
      }
     ],
     "flies": [
@@ -3287,10 +3277,10 @@
    },
    {
     "shop": "St. Peter's Fly Shop",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "url": "https://stpetes.com/pages/big-thompson-fishing-report",
     "water": null,
-    "conditions": "About 15 cfs below Lake Estes; the river above Lake Estes is icing up. Open water is best close to the dam, as the lower stretches will start to freeze. Nymph the slower, deeper pools near the dam with attractors; small midge nymphs and emergers a little farther down.",
+    "conditions": "About 8 cfs below Lake Estes; the river above Lake Estes is icing up. Open water is best close to the dam, as the lower stretches will start to freeze. Nymph the slower, deeper pools near the dam with attractors; small midge nymphs and emergers a little farther down.",
     "hatches": [],
     "flies": [
      {
@@ -3321,5 +3311,5 @@
    }
   ]
  },
- "checked": "2026-12-30T13:52:00-07:00"
+ "checked": "2026-12-30T16:47:00-07:00"
 }
