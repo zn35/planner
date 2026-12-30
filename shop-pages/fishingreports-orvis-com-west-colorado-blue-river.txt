@@ -1,5 +1,5 @@
 URL: https://fishingreports.orvis.com/west/colorado/blue-river
-FETCHED: 2026-12-29T23:57:13+00:00
+FETCHED: 2026-12-30T17:07:49+00:00
 TITLE: Blue River | CO Fly Fishing Reports & Conditions
 
 Skip to main content
@@ -46,6 +46,7 @@ Breckenridge Outfitters's Tip of the Week
 Below Dillon Dam has been fishing well and north of Silverthorne as well
 
 Directions open in app
+Water Flow Data
 Orvis-Endorsed guides nearby
 Breckenridge Outfitters
 Sunrise Anglers
@@ -158,7 +159,6 @@ Minnesota
 Missouri
 Montana
 New Hampshire
-New Jersey
 New Mexico
 New York
 Ohio
