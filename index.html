@@ -142,6 +142,7 @@ td.cmp{white-space:normal;min-width:130px}td.cmp small{display:inline}td.cmp .fc
 .tr{font-size:12.5px;line-height:1.6;color:var(--ink2)}.tr b{font-weight:600;color:var(--ink)}.tr .u{color:light-dark(#b42318,#f39a90)}.tr .d{color:light-dark(#1a5aa6,#8dbaf2)}
 .tr.air{border-top:1px dashed var(--line);margin-top:4px;padding-top:2px;cursor:help}
 .fchip.ok{background:light-dark(#e1f3ea,#12301f);color:light-dark(#0b6b47,#7cd8ae)}
+.bigchg{color:var(--red);font-weight:700}td.cmp small.chgs{display:block;margin-top:3px}.chgs .ttip{white-space:nowrap}
 .fchip.chg{background:light-dark(#fdecd9,#3a2614);color:light-dark(#99470a,#f2a35e)}
 .fchip.mute{background:var(--grid);color:var(--ink2)}
 .fchip.up{background:light-dark(#fde4e1,#3b1a17);color:light-dark(#a3231a,#f39a90)}
@@ -402,7 +403,7 @@ tr.toprow td:first-child{padding-left:10px}
 <li><b>Days:</b> the page opens on tomorrow; add days in the calendar. “Weather day”, the highlighted bar at the top of Compare rivers, sets the day for that table and for every weather card. Each chart also has its own row of day buttons to pick a different day for just that one; “↺ back to …” returns it to the central day, and picking a new central day resets them all.</li>
 <li><b>Cards:</b> one per river above each chart, in the river's line color. Weather cards give the average for the chosen day inside the fishing window, with the lowest and highest hour in brackets. Flow cards always show the latest reading.</li>
 <li><b>Percentile bar:</b> where the latest flow sits among every daily flow within a week either side of today's date over the last 20 years. Shaded = 10th to 90th percentile, tick = median, dot = now. Rebuilt every Monday and Thursday from USGS and DWR daily records.</li>
-<li><b>Steady / changed:</b> how long the flow has stayed within 10% of its current level. Only a change of 10% or more (and over 3 cfs) in the last 24 hours is highlighted, with an arrow and the percent. Smaller changes count as steady; they still show in plain text in the 24, 48 and 72 hour line.</li>
+<li><b>Steady / changed:</b> how long the flow has stayed within 10% of its current level. Only a change of 10% or more (and over 3 cfs) in the last 24 hours is highlighted, with an arrow and the percent. Smaller changes count as steady; they still show in plain text in the 24, 48 and 72 hour line. Any of those three turns red when it is 10% or more (and over 3 cfs), so a big change just before a steady spell stands out.</li>
 <li><b>Bad readings:</b> zero or negative values, and one or two readings that jump to 3× (or below a third of) the level on both sides and then snap back, are hidden and counted. A real release change lasts, so it is never hidden.</li>
 <li><b>Daily high trend:</b> the chosen day's high against the average high of the 2 days just before it, weighted 2 to 1 toward yesterday (so an odd day two days back can't hide a big change since yesterday), which are named on the card and shaded grey on the small line. Every high is worked out the same way as the numbers on the card above it: the warmest hour inside the fishing window (or inside the hours shown, with no window), from the forecast source shown on the chart. So the chosen day's high is always the top of the card's range, and the earlier days' highs are what their own cards show when you pick them. Past days use the same models' hourly values from Open-Meteo (best match stands in for the NWS office forecast, which has no past hours). ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
 <li><b>Overnight low trend:</b> the coldest hour of the night leading into the chosen day (6 pm the evening before through 9 am), against the 2 nights before it (weighted 2 to 1 toward last night), from the same forecast source as the chart. Cold, clear nights pull the water down and push the morning bite later; cloudy, mild nights do the opposite. ↑ warmer or ↓ colder when the gap is 6°F or more, otherwise “about the same”.</li>
@@ -1124,13 +1125,12 @@ function flowInfo(L){
   const lvl = med(vv.slice(Math.max(0,i-2), i+1));
   const back = h => { const c = i-h; if (c<0) return null; return med(vv.slice(Math.max(0,c-2), c+3)); };
   const pc = h => { const b = back(h); return b ? (lvl-b)/b*100 : null; };
-  const c24 = pc(24), c48 = pc(48), c72 = pc(72);
   const fp = x => x==null ? '–' : (x>=0.5 ? '+' : x<=-0.5 ? '−' : '±') + Math.abs(Math.round(x)) + '%';
   // "1 pm yesterday", "3 am today", "6 pm Mon"
   const when = t => { const d0 = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()), dd = Math.round((d0 - new Date(t.getFullYear(), t.getMonth(), t.getDate()))/864e5);
     return fmtH(t.getHours()) + ' ' + (dd===0 ? 'today' : dd===1 ? 'yesterday' : DOW[t.getDay()]); };
   const chg = h => { const b = back(h), c = pc(h), t = i-h>=0 ? ftimes[i-h] : null;
-    return `<span class="ttip" tabindex="0" data-tip="${b!=null ? `Now vs ${h} hours ago (${esc(when(t))}): about ${Math.round(b)} cfs then, about ${Math.round(lvl)} cfs now` : `No gauge reading ${h} hours ago`}">${h}h ${fp(c)}</span>`; };
+    return `<span class="ttip${b!=null && !near(b) ? ' bigchg' : ''}" tabindex="0" data-tip="${b!=null ? `Now vs ${h} hours ago (${esc(when(t))}): about ${Math.round(b)} cfs then, about ${Math.round(lvl)} cfs now` : `No gauge reading ${h} hours ago`}">${h}h ${fp(c)}</span>`; };
   // Steady: how long the flow has stayed within FLOW_CHG % (or 3 cfs) of its current level. A single stray hour is
   // ignored, and so is a short wobble: only when the level before it (median of 6 hours) also differs by FLOW_CHG % is it a shift.
   const near = x => Math.abs(lvl-x) <= 3 || Math.round(Math.abs(lvl-x)/x*100) < FLOW_CHG;
@@ -1154,7 +1154,7 @@ function flowInfo(L){
   else chip = `<span class="fchip ${dys>=3?'ok':'mute'}" tabindex="0" data-tip="Steady: no shift of ${FLOW_CHG}% or more (changes of 3 cfs or less don't count) for ${dys} day${dys>1?'s':''}; before that it was about ${Math.round(pre)} cfs.">Steady ${dys} day${dys>1?'s':''}</span>`;
   out += `<div>${chip}</div><small>${chg(24)} · ${chg(48)} · ${chg(72)}</small>`;
   if (L.flow.bad) out += `<small>${L.flow.bad} bad reading${L.flow.bad>1?'s':''} hidden</small>`;
-  return {html: out, compact: `<b>${esc(Math.round(now))} cfs</b> <small>${H && H.pct!=null ? esc(ordinal(H.pct))+' pct · ' : ''}</small>${chip}${(!brk || hrs>=24) && c24!=null && Math.abs(c24)>=0.5 ? ` <small>${chg(24)}</small>` : ''}`};
+  return {html: out, compact: `<b>${esc(Math.round(now))} cfs</b> <small>${H && H.pct!=null ? esc(ordinal(H.pct))+' pct · ' : ''}</small>${chip}<small class="chgs">${chg(24)} · ${chg(48)} · ${chg(72)}</small>`};
 }
 function airNote(L, dk){
   if (!AIR || !AIR.rivers) return null;
