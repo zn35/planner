@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "rivers": {
   "deckers": [
    {
@@ -3277,10 +3277,10 @@
    },
    {
     "shop": "St. Peter's Fly Shop",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "url": "https://stpetes.com/pages/big-thompson-fishing-report",
     "water": null,
-    "conditions": "About 8 cfs below Lake Estes; the river above Lake Estes is icing up. Open water is best close to the dam, as the lower stretches will start to freeze. Nymph the slower, deeper pools near the dam with attractors; small midge nymphs and emergers a little farther down.",
+    "conditions": "15 cfs below Lake Estes; the river above Lake Estes is icing up. Open water is best close to the dam, as the lower stretches will start to freeze. Nymph the slower, deeper pools near the dam with attractors; small midge nymphs and emergers a little farther down.",
     "hatches": [],
     "flies": [
      {
@@ -3311,5 +3311,5 @@
    }
   ]
  },
- "checked": "2026-12-31T09:47:25-07:00"
+ "checked": "2026-12-31T13:47:34-07:00"
 }
