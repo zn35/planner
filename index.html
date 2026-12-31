@@ -1504,6 +1504,8 @@ const FLY = (() => {
   const food = f => { for (const [re, n] of FOOD) if (re.test(f.pattern)) return n; return f.type==='Streamer' ? 'Streamers' : null; };
   // A general entry like "Caddis larva (no pattern named)" counts toward its food group, not as a fly pattern.
   const generic = f => /no pattern named/i.test(f.pattern);
+  // The "(no pattern named)" tag is only for the counting above; it is never shown on the page.
+  const noTag = t => String(t||'').replace(/\s*\(no pattern named\)/ig, '').replace(/\s*No (specific )?patterns? named\./ig, '').trim();
   // Hatches: what each shop says is in the water now (insects and other food), each marked main, secondary or also.
   const ROLE_RANK = {main:0, secondary:1, also:2}, ROLE_NAME = {main:'Main', secondary:'Secondary', also:'Sparse'};
   // The summary column uses only reports from the last SUM_DAYS days; older ones still show in their own column.
@@ -1619,8 +1621,8 @@ const FLY = (() => {
     h += `<tr><th class="rh">Report</th>` +
       (multi ? `<td class="topc"><span class="fd">Badges: how many of the ${nr} recent shops list the fly. <span class="ttip hw" tabindex="0" data-tip="Only reports from the last ${SUM_DAYS} days count here; older ones still show in their own column. Flies: similar patterns count together (Mercury RS2 and CDC RS2 count as RS2), and a shop that names only a food, such as &quot;midges&quot;, counts as backing the patterns other shops name for that food (dashed badges); ties go to the fresher reports. Hatches: the badge counts every recent shop that mentions the food, in its hatch line or with a fly for it on its list (the same counting as the weekly food strip below). The role comes from hatch lines only, fresher reports counting more (weight halves about every 10 days): main 1, secondary 0.6, also 0.3, not named 0; a weighted average of 0.7 or more is Main, 0.4 to 0.7 Secondary, below that Sparse. Foods no shop names in a hatch line show as Fly list.">How it counts</span></span></td>` : '') +
       list.map(r => { const ck = tab+'|'+r.shop+'|cond';
-        return `<td>` + (r.conditions ? `<div class="cond${expanded.has(ck)?' full':''}">${e(r.conditions)}</div>` +
-          (r.conditions.length > 120 ? `<button class="lnk" data-x="${e(ck)}">${expanded.has(ck)?'less':'more'}</button>` : '') : '<span class="none">–</span>') + '</td>'; }).join('') + '</tr>';
+        const cond = noTag(r.conditions); return `<td>` + (cond ? `<div class="cond${expanded.has(ck)?' full':''}">${e(cond)}</div>` +
+          (cond.length > 120 ? `<button class="lnk" data-x="${e(ck)}">${expanded.has(ck)?'less':'more'}</button>` : '') : '<span class="none">–</span>') + '</td>'; }).join('') + '</tr>';
     // Hatches row: what is in the water now, per shop; the summary column tallies it across shops.
     if (list.some(r => r.hatches && r.hatches.length)){
       const {n: hv, list: hs} = hatchSum(recent);
@@ -1643,7 +1645,7 @@ const FLY = (() => {
         h += `<td><ul class="fl">` + vis.map(f => {
           const extra = [f.size, f.color].filter(Boolean).join(' · ');
           const c = count[f.type+'|'+family(f)] || 0;
-          return `<li>${e(f.pattern)}${c>=2?` <span class="bdg${c===n?' all':''}" title="On ${c} of ${n} shops' lists">${c}/${n}</span>`:''}${extra?` <small>${e(extra)}</small>`:''}</li>`; }).join('') + '</ul>' +
+          return `<li>${e(noTag(f.pattern))}${c>=2?` <span class="bdg${c===n?' all':''}" title="On ${c} of ${n} shops' lists">${c}/${n}</span>`:''}${extra?` <small>${e(extra)}</small>`:''}</li>`; }).join('') + '</ul>' +
           (fl.length > SHOW ? `<button class="lnk" data-x="${e(tk)}">${all ? 'show fewer' : '+ '+(fl.length-SHOW)+' more'}</button>` : '') + '</td>';
       }
       h += '</tr>';
