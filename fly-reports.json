@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "rivers": {
   "deckers": [
    {
@@ -720,25 +720,30 @@
   "blue": [
    {
     "shop": "Cutthroat Anglers",
-    "date": "2026-12-15",
+    "date": "2026-12-31",
     "url": "https://www.fishcolorado.com/pages/blue-river-silverthorne",
     "water": "40°F out of the dam",
-    "conditions": "Low and clear at 59 cfs, settled in the low 60s; can stain after snow. Technical. Mysis near the dam; #18–24 Baetis, egg and midge patterns downstream through town. Skip bigger nymphs, use one small split shot, and sight fish: picky fish may take 20–30 drifts.",
+    "conditions": "Low and clear at 59 cfs, settled in the low 60s. Technical. Mysis near the dam; #18–24 Baetis, egg and midge patterns can do as well or better downstream through town, and small leeches have been very productive. Sight fish, adjust weight and indicator depth to each fish; picky fish may take 20–30 drifts.",
     "hatches": [
-     {
-      "bug": "Mysis",
-      "role": "main",
-      "note": "near the dam"
-     },
      {
       "bug": "Midges",
       "role": "main",
       "note": null
      },
      {
+      "bug": "Mysis",
+      "role": "main",
+      "note": "near the dam"
+     },
+     {
       "bug": "BWOs",
-      "role": "secondary",
+      "role": "main",
       "note": "#18–24, downstream through town"
+     },
+     {
+      "bug": "Leeches",
+      "role": "main",
+      "note": "small, as attractor nymph"
      },
      {
       "bug": "Eggs",
@@ -2552,20 +2557,35 @@
   "williamsfork": [
    {
     "shop": "Cutthroat Anglers",
-    "date": "2026-12-18",
+    "date": "2026-12-31",
     "url": "https://fishcolorado.com/pages/williams-fork-river",
     "water": "In the 30s°F",
-    "conditions": "Flows up a bit to about 40 cfs, clear; the shop now calls it a good option. Focus on deeper slow water, drop-offs and seams with a light nymph rig of Baetis nymphs and midges; small dries can work, and stripped leeches and buggers are worth a try.",
+    "conditions": "Flows up a bit to 55 cfs, clear; a good option with the increase. Focus on deeper slow water, drop-offs and seams with a light nymph rig of Baetis nymphs, midges, leeches and small stones; small dries can work, and stripped leeches and buggers are worth a try.",
     "hatches": [
-     {
-      "bug": "BWOs",
-      "role": "main",
-      "note": "Baetis nymphs"
-     },
      {
       "bug": "Midges",
       "role": "main",
       "note": null
+     },
+     {
+      "bug": "BWOs",
+      "role": "main",
+      "note": "Baetis"
+     },
+     {
+      "bug": "Stoneflies",
+      "role": "main",
+      "note": "small"
+     },
+     {
+      "bug": "Caddis",
+      "role": "main",
+      "note": "larva"
+     },
+     {
+      "bug": "Leeches",
+      "role": "main",
+      "note": "and small fish"
      }
     ],
     "flies": [
@@ -3311,5 +3331,5 @@
    }
   ]
  },
- "checked": "2026-12-31T16:47:30-07:00"
+ "checked": "2027-01-01T09:47:43-07:00"
 }
