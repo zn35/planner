@@ -1,5 +1,5 @@
 URL: https://fishingreports.orvis.com/west/colorado/blue-river
-FETCHED: 2027-01-01T01:30:51+00:00
+FETCHED: 2027-01-01T22:23:36+00:00
 TITLE: Blue River | CO Fly Fishing Reports & Conditions
 
 Skip to main content
@@ -142,7 +142,6 @@ West
 SEARCH BY STATE:
 Alaska
 Arkansas
-California
 Colorado
 Connecticut
 Florida

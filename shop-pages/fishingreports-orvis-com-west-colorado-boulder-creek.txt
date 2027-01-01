@@ -1,5 +1,5 @@
 URL: https://fishingreports.orvis.com/west/colorado/boulder-creek
-FETCHED: 2027-01-01T01:30:55+00:00
+FETCHED: 2027-01-01T22:23:40+00:00
 TITLE: Boulder Creek | CO Fly Fishing Reports & Conditions
 
 Skip to main content
@@ -144,7 +144,6 @@ West
 SEARCH BY STATE:
 Alaska
 Arkansas
-California
 Colorado
 Connecticut
 Florida
