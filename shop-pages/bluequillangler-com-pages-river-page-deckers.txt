@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-deckers
-FETCHED: 2026-12-31T17:09:30+00:00
+FETCHED: 2027-01-01T01:30:01+00:00
 TITLE: River Page - Deckers | The Blue Quill Angler
 
 Skip to content
@@ -74,7 +74,7 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — Deckers
-USGS • Updated Dec 31, 9:45 AM
+USGS • Updated Dec 31, 5:45 PM
 CURRENT FLOW
 72
 CFS
@@ -92,20 +92,20 @@ CFS
 95
 63
 Dec 26
-Dec 28
+Dec 29
 Dec 31
 5-Day Weather Outlook
 Thu, Dec 31
 ☁️
-59° / 36°
+58° / 36°
 Forecast outlook
 Fri, Jan 1
 ☁️
-61° / 37°
+61° / 36°
 Forecast outlook
 Sat, Jan 2
 🌧️
-50° / 32°
+51° / 35°
 Forecast outlook
 Sun, Jan 3
 🌧️
@@ -113,7 +113,7 @@ Sun, Jan 3
 Forecast outlook
 Mon, Jan 4
 ☁️
-45° / 29°
+46° / 30°
 Forecast outlook
 
 BUILD YOUR FLY BOX
@@ -124,9 +124,9 @@ Selected by the Blue Quill Angler team for fishing Deckers. See the fishing repo
 
 Top Secret Midge
 SHOP FLY
-Manhattan Midge
-SHOP FLY
 Dorseys Mercury Flashback Black Beauty
+SHOP FLY
+Manhattan Midge
 SHOP FLY
 Top Secret Baetis
 SHOP FLY
@@ -142,7 +142,7 @@ Mole Fly
 SHOP FLY
 Improved Sparkle Dun Pmd
 SHOP FLY
-RS2 Copper Rib Foam Emerger
+Jig Buckskin
 SHOP FLY
 Elk Hair Caddis
 SHOP FLY
