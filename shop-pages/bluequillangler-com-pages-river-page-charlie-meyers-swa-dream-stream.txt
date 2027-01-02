@@ -1,5 +1,5 @@
 URL: https://bluequillangler.com/pages/river-page-charlie-meyers-swa-dream-stream
-FETCHED: 2027-01-01T22:22:10+00:00
+FETCHED: 2027-01-02T03:34:05+00:00
 TITLE: River Page - Charlie Meyers SWA (Dream Stream) | The Blue Quill Angler
 
 Skip to content
@@ -76,7 +76,7 @@ River conditions
 Flow readings update separately from the fishing report. Check the reading time shown below.
 
 South Platte River — Dream Stream
-Colorado DWR • Updated Jan 1, 1:00 PM
+Colorado DWR • Updated Jan 1, 7:00 PM
 CURRENT FLOW
 74
 CFS
@@ -98,24 +98,24 @@ Dec 30
 Jan 1
 5-Day Weather Outlook
 Fri, Jan 1
-☁️
-49° / 17°
+🌤️
+48° / 17°
 Forecast outlook
 Sat, Jan 2
-🌧️
-42° / 14°
+☁️
+42° / 15°
 Forecast outlook
 Sun, Jan 3
 ☁️
-32° / 12°
+31° / 12°
 Forecast outlook
 Mon, Jan 4
 ☁️
-32° / 10°
+32° / 11°
 Forecast outlook
 Tue, Jan 5
 ☁️
-33° / 9°
+34° / 9°
 Forecast outlook
 
 BUILD YOUR FLY BOX
